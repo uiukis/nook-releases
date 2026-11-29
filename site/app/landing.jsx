@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, Apple, Check, ChevronUp, Download, FileImage, Mo
 import features from './story-features.json';
 import { mountStory } from './scroll-controller';
 import { NibGlyph } from './nib';
+import { OrbitSection } from './orbit';
 import { NibPlayground } from './nib-playground';
 import { NibAgent } from './nib-agent';
 import introBrand from './intro-brand.json';
@@ -99,7 +100,7 @@ export function Landing({releases, basePath}) {
     <noscript><style>{'.intro-overlay{display:none!important}'}</style></noscript>
     <div className="nib-traveler" aria-hidden="true"><NibGlyph /><span className="nib-cargo"><FileImage size={24} /></span></div>
     <div className="site-content"><a className="skip" href="#features">Pular para os recursos</a><TravelingNotch basePath={basePath} /><div id="top" />
-      <header className="site-header shell"><a className="wordmark" href="#top" aria-label="Nook, início">Nook</a><nav aria-label="Navegação principal"><a href="#features">Recursos</a><a href="#platforms">Mac e Windows</a></nav><DownloadButton>Baixar beta</DownloadButton></header>
+      <header className="site-header shell"><a className="wordmark" href="#top" aria-label="Nook, início">Nook</a><nav aria-label="Navegação principal"><a href="#features">Recursos</a><a href="#orbit">Órbita</a><a href="#platforms">Mac e Windows</a></nav><DownloadButton>Baixar beta</DownloadButton></header>
       <main>
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy"><AnimatedHeading as="h1" id="hero-title">Seu dia.<br />{' '}No seu<br /><span className="notch-word">notch.<i aria-hidden="true" /></span></AnimatedHeading><p>Música, arquivos e agentes de IA. Tudo perto, sem sair do que você está fazendo.</p>
@@ -117,6 +118,7 @@ export function Landing({releases, basePath}) {
           </div>
           <div className="nib-copy"><span className="chapter-label">Conheça o Nib</span><AnimatedHeading id="nib-title">Seu dia tem<br />companhia.</AnimatedHeading><p>Enquanto os agentes trabalham, ele acompanha. Precisou de você? Ele chama. Terminou? Dá pra ver na carinha dele.</p><div className="mood-buttons" role="group" aria-label="Humores do Nib">{moods.map(([id,label])=><button key={id} type="button" data-mood={id} aria-pressed={id==='idle'}>{label}</button>)}</div><p className="companion-invitation">Escolha um momento. Ele tem um jeito pra cada um.</p></div>
         </section>
+        <OrbitSection><span className="chapter-label">Órbita</span><AnimatedHeading id="orbit-title">Suas cotas<br />na beirada<br />da tela.</AnimatedHeading></OrbitSection>
         <section className="platforms shell" id="platforms" aria-labelledby="platform-title"><div className="platforms-heading"><AnimatedHeading id="platform-title">Mac ou Windows.<br />Tem um lugar pra ele.</AnimatedHeading><p>O mesmo espírito, com as possibilidades de cada sistema.<br />Sem precisar ter uma tela com notch.</p></div><div className="platform-columns">
           <article><Apple size={27} aria-hidden="true" /><h3>Feito pra se sentir em casa no Mac.</h3><p>Notch físico ou virtual, player completo, cotas, calendário e todas as integrações do Nook.</p><span>macOS 14 ou superior</span><DownloadButton className="text-action">Baixar para Mac</DownloadButton></article>
           <article><Monitor size={25} aria-hidden="true" /><h3>O topo da sua tela, agora no Windows.</h3><p>Notch nativo, agentes, mídia, Estante, transferência e ferramentas do dia a dia. Com instalador x64 e ARM64.</p><span>Windows 10 (2004+) ou 11</span><DownloadButton className="text-action">Baixar para Windows</DownloadButton></article>
