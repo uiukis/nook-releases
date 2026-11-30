@@ -204,13 +204,10 @@ const stopDownloadMotion=bindDialogMotion({gsap,dialog:download,reduced});
 document.querySelectorAll('[data-download]').forEach(button=>listen(button,'click',()=>download.showModal()));
 listen(document.querySelector('.close-dialog'),'click',()=>download.close());
 listen(download,'click',event=>{if(event.target!==download)return;const box=download.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)download.close();});
-const originalNib=document.querySelector('.big-nib').innerHTML;
+
 const messages={idle:'Pode deixar comigo.',working:'Tô cuidando disso.',waiting:'Preciso de você aqui.',done:'Prontinho!',sleeping:'Um respiro também faz bem.'};
 const playMood=button=>{
- const mood=button.dataset.mood;const character=document.querySelector('.big-nib');character.dataset.mood=mood;character.innerHTML=originalNib;
- const svg=character.querySelector('svg'),eyes=svg.querySelector('g');
- if(mood==='done'||mood==='sleeping'){eyes.replaceChildren();const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',mood==='done'?'M3.75 6.5q.75-1.2 1.5 0m2.5 0q.75-1.2 1.5 0':'M3.8 6.4h1.4m2.6 0h1.4');path.setAttribute('fill','none');path.setAttribute('stroke','#272130');path.setAttribute('stroke-width','.45');path.setAttribute('stroke-linecap','round');eyes.append(path);}
- if(mood==='waiting'){const mouth=document.createElementNS('http://www.w3.org/2000/svg','ellipse');[['cx','6.5'],['cy','8'],['rx','.45'],['ry','.55'],['fill','#272130']].forEach(([key,value])=>mouth.setAttribute(key,value));svg.lastElementChild.replaceWith(mouth);}
+ const mood=button.dataset.mood;const character=document.querySelector('.big-nib');character.dataset.mood=mood;
  document.querySelector('.nib-bubble').textContent=messages[mood];document.querySelectorAll('[data-mood]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
  moodMotion?.kill();moodMotion=NookMotion.companion(gsap,{character,shadow:document.querySelector('.nib-shadow'),particles:[...document.querySelectorAll('.companion-effects i')],bar:document.querySelector('.task-progress i')},mood);if(reduced())moodMotion.progress(1);else moodMotion.play(0);
 };

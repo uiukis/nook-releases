@@ -1,14 +1,14 @@
 'use client';
 
-import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight, Apple, Check, ChevronUp, Download, FileImage, Monitor, Music2, Settings, X } from 'lucide-react';
 import features from './story-features.json';
 import { mountStory } from './scroll-controller';
 import { NibGlyph } from './nib';
 import { OrbitSection } from './orbit';
-import { NibPlayground } from './nib-playground';
+import { NotchHero } from './notch-hero';
 import { NibAgent } from './nib-agent';
-import introBrand from './intro-brand.json';
+import { NibBuddy } from './nib-buddy';
 
 const repo = 'https://github.com/uiukis/nook-releases';
 const moods = [['idle', 'De boa'], ['working', 'Trabalhando'], ['waiting', 'Precisa de você'], ['done', 'Tudo pronto'], ['sleeping', 'Descansando']];
@@ -38,13 +38,6 @@ function DownloadButton({children = 'Baixar a beta', className = 'button'}) {
   return <button type="button" className={className} data-download=""><Download size={19} aria-hidden="true" />{children}</button>;
 }
 
-function IntroCanvas() {
-  const canvas=useRef(null);
-  // The editable SVG subtree is owned by the motion runtime after hydration.
-  // Browser theme extensions cannot change a server/client HTML comparison.
-  useLayoutEffect(()=>{const node=canvas.current;node.innerHTML=introBrand.html;return ()=>node.replaceChildren();},[]);
-  return <div ref={canvas} className="intro-canvas" aria-hidden="true" />;
-}
 
 function TravelingNotch({basePath}) {
   return <aside className="scroll-notch" aria-label="Demonstração do Nook" data-mode="closed" data-docked="false" data-presence="hidden" aria-hidden="true" inert><div className="notch-arrival">
@@ -93,11 +86,19 @@ export function Landing({releases, basePath}) {
   useEffect(() => mountStory(), []);
   return <>
     <div className="intro-overlay" aria-label="Abertura do Nook" data-intro-state="pending">
-      <style dangerouslySetInnerHTML={{__html:introBrand.css}} />
-      <IntroCanvas />
+      <div className="intro-stage" aria-hidden="true">
+        <div className="intro-glow" /><div className="intro-floor"><i className="intro-ring" /><i className="intro-ring" /></div>
+        <div className="intro-word">{[...'nook'].map((letter, i) => <span key={i}>{letter}</span>)}</div>
+        <div className="intro-line">{'Seu dia. No seu notch.'.split(' ').map((word, i) => <span key={i}>{word}</span>)}</div>
+      </div>
       <button className="skip-intro" type="button">Pular abertura <ArrowRight size={16} aria-hidden="true" /></button>
     </div>
-    <noscript><style>{'.intro-overlay{display:none!important}'}</style></noscript>
+    <div className="intro-notch" aria-hidden="true" hidden>
+      <div className="intro-face" data-face="music"><span className="l"><i />Entre janelas</span><span className="r">tocando<span className="intro-bars"><b /><b /><b /><b /></span></span></div>
+      <div className="intro-face" data-face="ask"><span className="l"><i />Claude pede</span><span className="r">api</span><code>npm run test -- --watch=false</code><em>Revisar</em></div>
+      <div className="intro-face" data-face="done"><span className="l"><i />api pronto</span><span className="r">2 min</span></div>
+    </div>
+    <noscript><style>{'.intro-overlay,.intro-notch{display:none!important}'}</style></noscript>
     <div className="nib-traveler" aria-hidden="true"><NibGlyph /><span className="nib-cargo"><FileImage size={24} /></span></div>
     <div className="site-content"><a className="skip" href="#features">Pular para os recursos</a><TravelingNotch basePath={basePath} /><div id="top" />
       <header className="site-header shell"><a className="wordmark" href="#top" aria-label="Nook, início">Nook</a><nav aria-label="Navegação principal"><a href="#features">Recursos</a><a href="#orbit">Órbita</a><a href="#platforms">Mac e Windows</a></nav><DownloadButton>Baixar beta</DownloadButton></header>
@@ -106,7 +107,7 @@ export function Landing({releases, basePath}) {
           <div className="hero-copy"><AnimatedHeading as="h1" id="hero-title">Seu dia.<br />{' '}No seu<br /><span className="notch-word">notch.<i aria-hidden="true" /></span></AnimatedHeading><p>Música, arquivos e agentes de IA. Tudo perto, sem sair do que você está fazendo.</p>
             <div className="hero-actions"><DownloadButton /><a className="button button-outline" href="#features">Explorar recursos</a></div><div className="hero-compatibility"><span><Apple size={14} aria-hidden="true" />macOS</span><span><Monitor size={14} aria-hidden="true" />Windows</span></div>
           </div>
-          <NibPlayground />
+          <NotchHero basePath={basePath} />
         </section>
         <FeatureChapters />
         <NibAgent />
@@ -128,6 +129,7 @@ export function Landing({releases, basePath}) {
       <footer className="shell"><a className="wordmark" href="#top" aria-label="Nook, início">Nook</a><span>Feito por Wilker Quirino.</span><a href={repo}>Versões e suporte</a></footer>
       <nav className="chapter-nav" aria-label="Navegar pelos recursos">{features.map(feature => <a href={'#chapter-' + feature.id} data-chapter-link={feature.id} aria-label={feature.label} key={feature.id}><span className="chapter-nav-label">{feature.label}</span><i aria-hidden="true" /></a>)}</nav>
       <a className="mobile-chapter-next" href="#chapter-files" aria-label="Ir para o próximo recurso"><span className="mobile-chapter-label">Música</span><span className="mobile-chapter-count">1 / 9</span><ArrowDown size={14} aria-hidden="true" /></a>
+      <NibBuddy />
       <Downloads releases={releases} />
       <script id="feature-data" type="application/json" dangerouslySetInnerHTML={{__html: JSON.stringify(features).replaceAll('<', '\\u003c')}} />
     </div>

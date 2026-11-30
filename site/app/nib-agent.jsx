@@ -181,7 +181,7 @@ export function NibAgent() {
 
       <div className={styles.speech} aria-live="polite"><span key={kick + key}>{speech}</span></div>
       <div className={styles.nib} data-mood={mood} aria-hidden="true">
-        <span className={styles.pose} key={kick + mood}><Nib mood={mood} size="100%" /></span>
+        <span className={styles.pose} key={kick + mood}><Nib id="agent" mood={mood} size="100%" /></span>
       </div>
     </div>
 

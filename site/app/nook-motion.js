@@ -61,6 +61,8 @@
   tl.fromTo('#brand-nib',{x:738,y:381,scale:1},{motionPath:{path:[{x:738,y:381},{x:865,y:235},{x:intro.landing.x,y:intro.landing.y}],curviness:1.1},duration:.31,ease:'power1.inOut',immediateRender:false},.96);
   tl.to('#brand-nib-body',{rotation:0,duration:.08,ease:'power2.out'},1.19);
   land(1.27,'#brand-k');
+  tl.fromTo('#brand-left-hand',{x:0,y:0},{x:3,y:-.8,duration:.2,ease:'power2.inOut',immediateRender:false},1.02);
+  tl.to('#brand-wave-hand',{x:-3,y:-.8,duration:.2,ease:'power2.inOut'},1.02);
   tl.timeScale(.8);
   return gsap.timeline({paused:true}).add(tl.paused(false),0).set('#brand-nib',{rotation:0},intro.duration);
  }
@@ -106,7 +108,7 @@
  }
  function surface(gsap,{path,frame,face,width,height},open){
   const tl=gsap.timeline({paused:true}),duration=open?native.open:native.close;
-  const d=open?outline(width,width,height,29*Math.min(1,width/740)):outline(width,Math.min(width,native.closedWidth),native.closedHeight,12,6);
+  const d=open?outline(width,width,height,29*Math.min(1,width/660)):outline(width,Math.min(width,native.closedWidth),native.closedHeight,12,6);
   tl.to(path,{attr:{d},duration,ease:open?native.openEase:native.closeEase},0);
   tl.to(frame,{opacity:open?1:0,duration:open?.18:.12,ease:'power1.out'},open?.1:0);
   tl.to(face,{opacity:open?0:1,duration:open?.12:.13,ease:'power1.out'},open?0:.08);

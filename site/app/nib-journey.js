@@ -9,7 +9,7 @@ export function createNibJourney({gsap,root,home,traveler,reduced,onScreen,onVis
  const landAt=.64,openAt=.82;
  const companion=document.querySelector('.big-nib'),companionHome=document.querySelector('.companion-home');
  const docks=new Map([...document.querySelectorAll('[data-dock]')].map(node=>[node.dataset.dock,node]));
- let occupied=null,route=null,routeKey=null,signature=null,surfaceSeek=null,interaction=null,manualClosed=null,width=740,height=320,fit=1,flying=false,place='home',disposed=false;
+ let occupied=null,route=null,routeKey=null,signature=null,surfaceSeek=null,interaction=null,manualClosed=null,width=660,height=290,fit=1,flying=false,place='home',disposed=false;
  const box=node=>{const b=node.getBoundingClientRect();return {left:b.left+scrollX,top:b.top+scrollY,width:b.width,height:b.height};};
  const opacity=(node,value)=>gsap.set(node,{opacity:value});
  const model=()=>({path,frame,face,width,height});
@@ -86,9 +86,9 @@ export function createNibJourney({gsap,root,home,traveler,reduced,onScreen,onVis
   route.progress(p,true);actors();
  }
  function measure(){
-  width=Math.min(740,docks.values().next().value.getBoundingClientRect().width-40);fit=Math.min(1,width/740);height=320*fit;
+  width=Math.min(660,docks.values().next().value.getBoundingClientRect().width-40);fit=Math.min(1,width/660);height=290*fit;
   root.style.width=width+'px';root.style.setProperty('--native-fit',fit);root.style.setProperty('--open-height',height+'px');document.body.style.setProperty('--demo-height',height+'px');
-  docks.forEach(node=>{const w=Math.min(360,node.getBoundingClientRect().width-40),svg=node.querySelector('.dock-outline');svg.setAttribute('viewBox',`0 0 ${w} 36`);svg.querySelector('path').setAttribute('d',NookMotion.outline(w,w,36,12,6));});
+  docks.forEach(node=>{const w=Math.max(0,Math.min(360,node.getBoundingClientRect().width-40)),svg=node.querySelector('.dock-outline');svg.setAttribute('viewBox',`0 0 ${w} 36`);svg.querySelector('path').setAttribute('d',NookMotion.outline(w,w,36,12,6));});
   route?.kill();route=null;routeKey=null;signature=null;surfaceSeek?.kill();surfaceSeek=null;interaction?.kill();interaction=null;overlayGeometry();
  }
  function stops(){
