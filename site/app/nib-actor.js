@@ -28,7 +28,7 @@ export function installNibActor({ reduced, onScene, onLand }) {
   const bubble = document.createElement('span');
   bubble.className = 'nib-say';
   actor.appendChild(bubble);
-  let raf = 0, scene = null, flight = null, at = { x: 0, y: 0, size: 80 }, quietAt = 0, hint = null, started = false;
+  let raf = 0, scene = null, flight = null, at = { x: 0, y: 0, size: 80 }, quietAt = 0, hint = null, started = false, diving = false;
 
   const sizeFor = () => innerWidth < 900 ? 58 : 84;
   const words = selector => [...document.querySelectorAll(selector + ' .motion-word')];
@@ -113,11 +113,20 @@ export function installNibActor({ reduced, onScene, onLand }) {
     }
     const next = current();
     if (next !== scene) leave(next, now);
+    // A aba da Órbita aberta chama o Nib para a água (orbit-tide.js); fechada, ele volta para o lugar da cena.
+    const dive = window.nookDive || null;
+    if (Boolean(dive) !== diving) {
+      diving = Boolean(dive);
+      flight = { from: { ...at }, stops: [], index: 0, begin: now, length: diving ? 550 : 460 };
+      bubble.dataset.on = 'false';
+      actor.dataset.flying = 'true';
+      canvas.dataset.nib = diving ? 'done' : 'idle';
+    }
 
     let pos;
     if (flight) {
       const hop = flight.stops[flight.index];
-      const goal = (hop && flight.index < flight.stops.length - 1 ? onWord(hop, sizeFor()) : target(scene)) || at;
+      const goal = dive || (hop && flight.index < flight.stops.length - 1 ? onWord(hop, sizeFor()) : target(scene)) || at;
       const u = reduced() ? 1 : clamp((now - flight.begin) / flight.length, 0, 1), k = ease(u);
       const lift = Math.sin(Math.PI * u) * clamp(Math.abs(goal.x - flight.from.x) * .22 + 40, 46, 150);
       pos = { x: flight.from.x + (goal.x - flight.from.x) * k, y: flight.from.y + (goal.y - flight.from.y) * k - lift, size: flight.from.size + (goal.size - flight.from.size) * k };
@@ -125,8 +134,14 @@ export function installNibActor({ reduced, onScene, onLand }) {
       if (u >= 1) {
         if (hop) bounce(hop);
         if (flight.index < flight.stops.length - 1) { thump(); flight.from = { ...pos }; flight.index++; flight.begin = now; flight.length = 330; }
-        else { cargo.style.opacity = '0'; arrive(now); }
+        else {
+          cargo.style.opacity = '0';
+          if (dive) { flight = null; actor.dataset.flying = 'false'; thump(); } else arrive(now);
+        }
       }
+    } else if (dive) {
+      pos = dive;
+      canvas.dataset.nib = dive.mood;
     } else {
       pos = target(scene) || at;
       if (scene.seat) canvas.dataset.nib = seatMood(scene);
@@ -138,7 +153,7 @@ export function installNibActor({ reduced, onScene, onLand }) {
     // mesmo rolando depressa ele não sai da janela
     // no celular a tela fica presa no topo: ele espera logo abaixo dela, sem cobrir o painel
     let floor = pos.size / 2 + 4;
-    const stage = scene.title && innerWidth <= 900 ? document.querySelector('.story-stage')?.getBoundingClientRect() : null;
+    const stage = !dive && scene.title && innerWidth <= 900 ? document.querySelector('.story-stage')?.getBoundingClientRect() : null;
     if (stage && stage.top <= 1 && stage.bottom > 0) floor = stage.bottom + pos.size * .45;
     const x = clamp(pos.x, pos.size / 2, innerWidth - pos.size / 2), y = clamp(pos.y, floor, innerHeight - pos.size / 2);
     actor.style.transform = `translate3d(${x - pos.size / 2}px, ${y - pos.size / 2}px, 0) scale(${pos.size / 80})`;
