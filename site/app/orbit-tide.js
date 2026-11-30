@@ -13,7 +13,7 @@ export const caption = window => window.left === 0 ? 'volta ' + window.label : w
 
 const CROSS_SECONDS = 1.1, OPEN_SECONDS = 1.25, CLOSE_SECONDS = .6, DIVE_FROM = .18, SPLASH_AT = .62, HOP_SECONDS = .48, FLIGHT_SECONDS = .45;
 const TUBE = 86, SPLIT = 52, OPEN_HEIGHT = 232, REST_HEIGHT = 170, NECK = 70;
-const STATE = { working: '#9eb9ee', waiting: '#ffd60a', done: '#6fe3a5', error: '#ff6b6b' };
+const STATE = { working: '#4fb4ff', waiting: '#ffd60a', done: '#6fe3a5', error: '#ff6b6b' };
 const STATE_SECONDS = { done: 3.4, error: 5 };
 const clamp = v => Math.max(0, Math.min(1, v));
 const span = (v, a, b) => clamp((v - a) / (b - a));
@@ -21,7 +21,7 @@ const inOut = v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
 const out = v => 1 - Math.pow(1 - v, 3);
 const back = v => 1 + 2.5 * Math.pow(v - 1, 3) + 1.5 * Math.pow(v - 1, 2);
 const mix = (a, b, t) => a + (b - a) * t;
-const tone = left => left > 45 ? '#94d5b5' : left > 18 ? '#e6c18b' : '#ec9caa';
+const tone = left => left > 45 ? '#3ee08f' : left > 18 ? '#ffc23d' : '#ff5c6c';
 const mood = left => left > 18 ? 'idle' : left > 0 ? 'worried' : 'sleeping';
 const level = left => {
   const low = OPEN_HEIGHT / 2 - 46, high = -OPEN_HEIGHT / 2 + 78;
@@ -40,7 +40,9 @@ export function startTide(canvas, options, moved) {
   cursor.onload = () => { const g = white.getContext('2d'); g.drawImage(cursor, 0, 0, 48, 48); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, 48, 48); };
   cursor.src = cursorMark;
 
-  const n = ACCOUNTS.length, restWidth = 14 + n * 24;
+  // Fechada, cada conta tem uma coluna da mesma largura.
+  const CELL = 32;
+  const n = ACCOUNTS.length, restWidth = 12 + n * CELL;
   let raf = 0, p = 0, last = 0, W = 0, H = 0, S = 1;
   let hover = false, pointed = null, pointedLong = false, widen = ACCOUNTS.map(() => 0);
   let height = .5, press = null, drag = null, flight = null, ripple = null, crossing = null;
@@ -176,13 +178,17 @@ export function startTide(canvas, options, moved) {
     function current(x, y0, y1, now, resting) {
       const time = still ? 0 : age, color = STATE[activity];
       if (activity === 'working') {
-        const head = now + (still ? 0 : Math.sin(time * 5) * 2);
-        line(x, head, y1, color, 6);
+        // Brilho passando: o traço mantém a cor e duas faixas de luz sobem por ele, como quem carrega.
+        const top = resting > 0 ? now : y0;
+        line(x, top, y1, resting > 0 ? tone(resting) : color, 6, resting > 0 ? 1 : .25);
         if (still) return;
-        c.save(); c.beginPath(); c.roundRect(x - 3, head - 3, 6, y1 - head + 6, 3); c.clip();
-        for (let s = 0; s < 4; s++) { const u = (time * .9 + s / 4) % 1, y = mix(y1 + 8, head - 4, u); line(x, y, y + 9, '#fff', 6, .75 * Math.sin(Math.PI * u)); }
+        c.save(); c.beginPath(); c.roundRect(x - 3, top - 3, 6, y1 - top + 6, 3); c.clip();
+        for (const offset of [0, .5]) {
+          const u = (time * .8 + offset) % 1, y = mix(y1 + 24, top - 24, u), glow = c.createLinearGradient(0, y - 14, 0, y + 14);
+          glow.addColorStop(0, color + '00'); glow.addColorStop(.5, '#ffffff'); glow.addColorStop(1, color + '00');
+          c.fillStyle = glow; c.fillRect(x - 3, y - 14, 6, 28);
+        }
         c.restore();
-        for (let b = 0; b < 4; b++) { const u = (time * .7 + b * .27) % 1; ring(x + Math.sin(u * 7 + b) * 4, head - 6 - u * 30, 1 + u * 2.2, 1 + u * 2.2, '#cfe0ff', (1 - u) * .9, 1); }
       } else if (activity === 'waiting') {
         line(x, now, y1, color, 6);
         const k = time % 1.5, jump = still || k >= .9 ? 0 : Math.abs(Math.sin(k / .9 * Math.PI * 2)) * (1 - k / .9 * .5), y = now - jump * 24;
@@ -208,8 +214,9 @@ export function startTide(canvas, options, moved) {
     ACCOUNTS.forEach((account, i) => {
       const { short, long } = account, tube = list[i], near = first[i], middle = near + tube / 2, mine = i === focus, split = widen[i];
       // De onde sai: os traços da pista, cheios conforme quanto resta.
-      const lx = 19 + column(i) * 24, thick = lx - 3, thin = lx + 6;
-      const y0 = cy - REST_HEIGHT / 2 + 48, y1 = cy + REST_HEIGHT / 2 - 28, filled = left => mix(y1, y0, left / 100);
+      // As duas barras juntas, centradas embaixo do logo e do número; a fina à esquerda.
+      const lx = 6 + CELL * (column(i) + .5), thick = lx + (right ? -2.75 : 2.75), thin = lx + (right ? 4.5 : -4.5);
+      const y0 = cy - REST_HEIGHT / 2 + 60, y1 = cy + REST_HEIGHT / 2 - 28, filled = left => mix(y1, y0, left / 100);
       const faded = 1 - span(p, .1, .3);
       if (faded > 0) {
         c.save(); c.globalAlpha = faded;
@@ -217,7 +224,9 @@ export function startTide(canvas, options, moved) {
         if (i === 0 && activity !== 'idle') current(X(thick), y0, y1, filled(short.left), short.left);
         else if (short.left > 0) line(X(thick), filled(short.left), y1, tone(short.left), 6, faded);
         line(X(thin), y0, y1, '#ffffff1c', 2.5, faded);
-        line(X(thin), filled(long.left), y1, long.left === 0 ? '#ec9caa66' : tone(long.left), 2.5, faded);
+        line(X(thin), filled(long.left), y1, long.left === 0 ? '#ff5c6c66' : tone(long.left), 2.5, faded);
+        // Quanto resta, embaixo do logo. As barras carregam a cor.
+        c.globalAlpha = 1 - span(p, .05, .25); text(short.left + '%', X(lx), cy - REST_HEIGHT / 2 + 47, 10, '#fff', 800);
         c.restore();
       }
       // Aonde chega: a água. Dividido, a janela curta fica na metade da esquerda.
@@ -250,12 +259,11 @@ export function startTide(canvas, options, moved) {
       // Logo e números chegam um de cada vez.
       const come = span(p, .34 + i * .08, .7 + i * .08), drop = (1 - back(come)) * -28;
       const iconY = mix(cy - REST_HEIGHT / 2 + 30, cy - OPEN_HEIGHT / 2 + 32, morph) + (come > 0 && come < 1 ? drop * .35 : 0);
-      const bob = i === 0 && activity === 'working' && !still ? Math.sin(age * 2.4) * 1.5 * (1 - morph) : 0;
-      logo(account.id, X(mix(lx, middle, morph)), iconY + bob, mix(13, 18, morph));
+      logo(account.id, X(mix(lx, middle, morph)), iconY, mix(13, 18, morph));
       if (come <= 0) return;
       const counted = out(span(p, .3 + i * .05, .8 + i * .05)), number = window => Math.round(window.left * counted) + '%';
       const openTop = cy - OPEN_HEIGHT / 2, arrive = span(p, .72 + i * .05, .92 + i * .05), footer = bottom - 28 + (1 - out(span(p, .72, 1))) * 8;
-      const ink = window => window.left === 0 ? '#ec9caa' : '#f3f1e9';
+      const ink = window => window.left === 0 ? '#ff5c6c' : '#f3f1e9';
       const together = 1 - Math.min(1, split * 2), apart = Math.max(0, split * 2 - 1);
       c.globalAlpha = span(come, 0, .5) * together; text(number(short), X(middle), openTop + 64 + drop, 25, '#fff', 800, 'Bricolage');
       c.globalAlpha = arrive * together; text(short.left === 0 ? caption(short) : `${short.title} · ${short.label}`, X(middle), footer, 11, ink(short));

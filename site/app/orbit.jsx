@@ -43,7 +43,7 @@ export function OrbitSection({ children }) {
   return <section className="orbit-section shell" id="orbit" aria-labelledby="orbit-title">
     <div className="orbit-copy">
       {Children.toArray(children)}
-      <p>Fechada, cada conta tem dois traços que mostram quanto resta. Ao abrir, eles viram água; aponte para uma conta e o tubo se divide em duas janelas. Quando o agente trabalha, uma correnteza sobe pelo traço.</p>
+      <p>Fechada, cada conta tem dois traços que mostram quanto resta. Ao abrir, eles viram água; aponte para uma conta e o tubo se divide em duas janelas. Quando o agente trabalha, um brilho sobe pela barra.</p>
       <div className="mood-buttons" role="group" aria-label="Estado do agente na Órbita">{states.map(([id, label]) => <button key={id} type="button" aria-pressed={state === id} onClick={() => { setState(id); setReplay(value => value + 1); }}>{label}</button>)}</div>
       <p className="orbit-hint">Passe o mouse ou toque na aba. Segure e arraste para mudar de lugar, ou use o botão direito para ela atravessar.</p>
       <p className="orbit-note">No Windows, a leitura de cotas cobre o Codex.</p>
