@@ -1,7 +1,8 @@
 'use client';
 
 import { Children, cloneElement, isValidElement, useEffect, useRef } from 'react';
-import { ArrowDown, ArrowRight, Apple, ChevronUp, Download, FileImage, Monitor, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ChevronUp, Download, FileImage, X } from 'lucide-react';
+import { AppleLogo, WindowsLogo } from './brand-icons';
 import features from './story-features.json';
 import { mountStory } from './scroll-controller';
 import { NibGlyph } from './nib';
@@ -65,7 +66,7 @@ function FeatureChapters({basePath}) {
 }
 
 function Downloads({releases}) {
-  const packages = [[Apple, 'macOS', 'Apple Silicon e Intel · ' + releases.macos.version, releases.macos.download], [Monitor, 'Windows · Intel/AMD', 'Instalador x64 · ' + releases.windows.version, releases.windows.x64], [Monitor, 'Windows · ARM64', 'Para PCs com processador ARM · ' + releases.windows.version, releases.windows.arm64]];
+  const packages = [[AppleLogo, 'macOS', 'Apple Silicon e Intel · ' + releases.macos.version, releases.macos.download], [WindowsLogo, 'Windows · Intel/AMD', 'Instalador x64 · ' + releases.windows.version, releases.windows.x64], [WindowsLogo, 'Windows · ARM64', 'Para PCs com processador ARM · ' + releases.windows.version, releases.windows.arm64]];
   return <dialog className="download-dialog" id="download-dialog" aria-labelledby="download-heading">
     <button className="close-dialog" type="button" aria-label="Fechar downloads"><X size={20} aria-hidden="true" /></button>
     <span className="dialog-nib"><NibGlyph /></span><AnimatedHeading id="download-heading">Vem pro seu notch.</AnimatedHeading><p>Escolha o pacote para o seu computador.</p>
@@ -98,7 +99,7 @@ export function Landing({releases, basePath}) {
       <main>
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy"><AnimatedHeading as="h1" id="hero-title">Seu dia.<br />{' '}No seu<br /><span className="notch-word">notch.<i aria-hidden="true" /></span></AnimatedHeading><p>Música, arquivos e agentes de IA. Tudo perto, sem sair do que você está fazendo.</p>
-            <div className="hero-actions"><DownloadButton /><a className="button button-outline" href="#features">Explorar recursos</a></div><div className="hero-compatibility"><span><Apple size={14} aria-hidden="true" />macOS</span><span><Monitor size={14} aria-hidden="true" />Windows</span></div>
+            <div className="hero-actions"><DownloadButton /><a className="button button-outline" href="#features">Explorar recursos</a></div><div className="hero-compatibility"><span><AppleLogo size={14} aria-hidden="true" />macOS</span><span><WindowsLogo size={14} aria-hidden="true" />Windows</span></div>
           </div>
           <NotchHero basePath={basePath} />
         </section>
@@ -114,8 +115,8 @@ export function Landing({releases, basePath}) {
         </section>
         <OrbitSection><span className="chapter-label">Órbita</span><AnimatedHeading id="orbit-title">Suas cotas<br />na beirada<br />da tela.</AnimatedHeading></OrbitSection>
         <section className="platforms shell" id="platforms" aria-labelledby="platform-title"><div className="platforms-heading"><AnimatedHeading id="platform-title">Mac ou Windows.<br />Tem um lugar pra ele.</AnimatedHeading><p>O mesmo espírito, com as possibilidades de cada sistema.<br />Sem precisar ter uma tela com notch.</p></div><div className="platform-columns">
-          <article><Apple size={27} aria-hidden="true" /><h3>Feito pra se sentir em casa no Mac.</h3><p>Notch físico ou virtual, player completo, cotas, calendário e todas as integrações do Nook.</p><span>macOS 14 ou superior</span><DownloadButton className="text-action">Baixar para Mac</DownloadButton></article>
-          <article><Monitor size={25} aria-hidden="true" /><h3>O topo da sua tela, agora no Windows.</h3><p>Notch nativo, agentes, mídia, Estante, transferência e ferramentas do dia a dia. Com instalador x64 e ARM64.</p><span>Windows 10 (2004+) ou 11</span><DownloadButton className="text-action">Baixar para Windows</DownloadButton></article>
+          <article><AppleLogo size={27} aria-hidden="true" /><h3>Feito pra se sentir em casa no Mac.</h3><p>Notch físico ou virtual, player completo, cotas, calendário e todas as integrações do Nook.</p><span>macOS 14 ou superior</span><DownloadButton className="text-action">Baixar para Mac</DownloadButton></article>
+          <article><WindowsLogo size={25} aria-hidden="true" /><h3>O topo da sua tela, agora no Windows.</h3><p>Notch nativo, agentes, mídia, Estante, transferência e ferramentas do dia a dia. Com instalador x64 e ARM64.</p><span>Windows 10 (2004+) ou 11</span><DownloadButton className="text-action">Baixar para Windows</DownloadButton></article>
         </div><p className="honesty-note">A demonstração usa a interface do Mac com dados de exemplo. As notas de cada recurso mostram as diferenças no Windows.</p></section>
         <section className="closing shell" id="downloads"><span className="closing-nib"><NibGlyph /></span><AnimatedHeading>Abre espaço<br />pro seu dia.</AnimatedHeading><DownloadButton /><p>Instaladores públicos. Sem conta, sem login.</p></section>
       </main>

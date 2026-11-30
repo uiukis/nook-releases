@@ -1,12 +1,13 @@
 'use client';
 
 import { Children, useEffect, useRef, useState } from 'react';
+import { brandPaths } from './brand-marks';
 
 // The Órbita as the apps draw it: sizes of the tab and how far it clings to the edge while pulled.
 const W = 60, H = 168, F = 16, R = 24, REACH = 70;
 const providers = [
-  { id: 'claude', name: 'Claude', mark: '✳', brand: '#d97757', session: 53, week: 18 },
-  { id: 'codex', name: 'Codex', mark: '◎', brand: '#3fc799', session: 88, week: null },
+  { id: 'claude', name: 'Claude', brand: '#d97757', session: 53, week: 18 },
+  { id: 'codex', name: 'Codex', brand: '#3fc799', session: 88, week: null },
 ];
 const states = [['working', 'Trabalhando'], ['idle', 'Parado'], ['waiting', 'Precisa de você']];
 
@@ -38,7 +39,7 @@ function Ring({ provider }) {
   return <svg viewBox="0 0 40 40" aria-hidden="true">
     {provider.week === null ? <Arc used={provider.session} radius={18} width={3} /> : <><Arc used={provider.week} radius={19} width={1.75} /><Arc used={provider.session} radius={15.5} width={3.5} /></>}
     <circle className="orbit-disc" cx="20" cy="20" r="12" fill={provider.brand} />
-    <text x="20" y="25" textAnchor="middle" fontSize="15" fill="#fff">{provider.mark}</text>
+    <path d={brandPaths[provider.id]} transform="translate(12.5 12.5) scale(.625)" fill="#fff" />
   </svg>;
 }
 
@@ -146,7 +147,7 @@ function Stage({ state }) {
     <div className="orbit-stage" ref={stage} onMouseLeave={() => setOpen(null)}>
       <div className="orbit-lines" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i key={i} />)}</div>
       {shown && <div className="orbit-card" data-side={side} style={{ top: cardY }} role="status">
-        <p className="orbit-card-title"><span style={{ color: shown.brand }}>{shown.mark}</span>Uso do {shown.name}</p>
+        <p className="orbit-card-title"><span style={{ color: shown.brand }}><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={brandPaths[shown.id]} /></svg></span>Uso do {shown.name}</p>
         <Window label={shown.week === null ? 'Semana' : 'Sessão (5 h)'} used={shown.session} renews={shown.week === null ? 'sex. 04:00' : '20:20'} />
         {shown.week !== null && <Window label="Semana" used={shown.week} renews="sex. 04:00" />}
       </div>}

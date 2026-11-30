@@ -4,6 +4,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const engine=await readFile(new URL('./demo/engine.html',import.meta.url),'utf8');
 const embed=await readFile(new URL('./demo/embed.js',import.meta.url),'utf8');
-const out=engine.replace('/*EMBED*/',()=>embed);
-if(out===engine)throw Error('Missing embed marker in demo engine.');
+const brands=(await readFile(new URL('../app/brand-marks.js',import.meta.url),'utf8')).replaceAll('export const','const');
+if(!engine.includes('/*EMBED*/')||!engine.includes('/*BRANDS*/'))throw Error('Missing embed or brand marker in demo engine.');
+const out=engine.replace('/*BRANDS*/',()=>brands).replace('/*EMBED*/',()=>embed);
 await writeFile(new URL('../public/preview/index.html',import.meta.url),out);
