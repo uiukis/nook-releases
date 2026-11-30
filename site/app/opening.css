@@ -17,7 +17,7 @@
 .intro-word,.intro-line{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap}
 .intro-word{top:calc(var(--top) + 130px * var(--s));font:800 calc(220px * var(--s))/1.18 Bricolage,Instrument,sans-serif;letter-spacing:-.06em;color:#d6c5f6}
 .intro-line{top:calc(var(--top) + 385px * var(--s));font:500 calc(44px * var(--s))/1.4 Instrument,sans-serif;color:#f3f1e9}
-.intro-word span,.intro-line span{display:inline-block;opacity:0}.intro-line span{margin:0 .16em}
+.intro-word span,.intro-line span{display:inline-block;opacity:0}.intro-word .intro-slot{width:.575em;height:.552em;margin:0 .008em;vertical-align:baseline}.intro-line span{margin:0 .16em}
 .intro-notch{position:fixed;top:0;left:50%;z-index:111;background:#000;overflow:hidden;color:#f3f1e9;animation:intro-failsafe 1ms 8s forwards;--s:.5}
 .intro-notch[hidden]{display:none}
 .intro-face{position:absolute;left:50%;top:0;width:1000px;height:200px;margin-left:-500px;transform-origin:50% 0;scale:var(--s);opacity:0;font:700 29px/36px Bricolage,Instrument,sans-serif}

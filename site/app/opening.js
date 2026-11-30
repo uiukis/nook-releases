@@ -18,7 +18,7 @@ export function runIntro({gsap,home,traveler,reduced,onDone,textMotion}) {
   const mood=(name,from)=>{if(from)nib.dataset.nibFrom=from;else delete nib.dataset.nibFrom;nib.dataset.nib=name;};
   function tidy(){
     notch.hidden=true;overlay.hidden=true;mood('idle');
-    gsap.set(squash,{clearProps:'transform,transformOrigin'});gsap.set(traveler,{opacity:0});
+    gsap.set(squash,{clearProps:'transform,transformOrigin'});
   }
   function complete(){
     if(disposed||finished)return;finished=true;
@@ -37,7 +37,7 @@ export function runIntro({gsap,home,traveler,reduced,onDone,textMotion}) {
     const place=(x,y,size)=>({x:x-size/2,y:y-size/2,scale:size/80});
     const stage=overlay.querySelector('.intro-stage');
     stage.style.setProperty('--s',s);stage.style.setProperty('--top',top+'px');notch.style.setProperty('--s',s);
-    const letters=stage.querySelectorAll('.intro-word span'),phrase=stage.querySelectorAll('.intro-line span');
+    const letters=stage.querySelectorAll('.intro-word span:not(.intro-slot)'),phrase=stage.querySelectorAll('.intro-line span');
     const tl=gsap.timeline({paused:true});
     const morph=(at,w,h,r=36,ease='back.out(1.35)',duration=.34)=>tl.to(notch,{width:w*s,height:h*s,borderBottomLeftRadius:r*s,borderBottomRightRadius:r*s,duration,ease},at);
     const face=(name,on,off)=>{
@@ -74,6 +74,10 @@ export function runIntro({gsap,home,traveler,reduced,onDone,textMotion}) {
     /* 5 · o nome e a frase */
     morph(3.62,380,80,32,'power3.inOut',.28);
     tl.fromTo(letters,{opacity:0,y:70*s,filter:'blur(14px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.4,stagger:.06,ease:'expo.out',immediateRender:true},3.55);
+    // o Nib sobe para a vaga do segundo "o": o corpo dele ocupa 20 das 27 partes da caixa
+    const slot=stage.querySelector('.intro-slot').getBoundingClientRect(),big=slot.width*27/20;
+    tl.call(mood,['idle','idle'],3.6);
+    tl.to(traveler,{...place(slot.left+slot.width/2,slot.top+slot.height/2,big),duration:.46,ease:'back.out(1.4)'},3.62);
     tl.fromTo(phrase,{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.18,stagger:.07,ease:'power2.out',immediateRender:true},3.8);
     /* 6 · entrega: o notch vira o do Mac do topo, o Nib voa para o lugar dele e a página monta */
     tl.to([...letters,...phrase],{opacity:0,y:-40*s,filter:'blur(12px)',duration:.2,stagger:.008,ease:'power2.in'},4.3);
@@ -88,7 +92,7 @@ export function runIntro({gsap,home,traveler,reduced,onDone,textMotion}) {
     tl.to(notch,visible
       ?{left:target.notch.left+target.notch.width/2,y:target.notch.top,width:target.notch.width,height:target.notch.height,borderBottomLeftRadius:20,borderBottomRightRadius:20,duration:.6,ease:'expo.inOut'}
       :{y:-200*s,duration:.4,ease:'power3.in'},4.4);
-    const end=target.nib,from={x:middle,y:top+680*s};
+    const end=target.nib,from={x:slot.left+slot.width/2,y:slot.top+slot.height/2};
     tl.to(traveler,{motionPath:{path:[{x:from.x-180*s,y:from.y-180*s},{x:(from.x+end.left)/2,y:Math.min(from.y,end.top)-120*s},{x:end.left,y:end.top}],curviness:1.2},scale:end.width/80,duration:.66,ease:'power2.inOut'},4.4);
     tl.call(complete,null,5.1);
     return tl;

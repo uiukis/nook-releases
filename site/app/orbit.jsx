@@ -177,7 +177,7 @@ export function OrbitSection({ children }) {
       <p>Um anel por conta, preso na lateral. Por dentro, a sessão; por fora, a semana. A cor muda conforme a cota acaba, e o círculo respira enquanto o agente trabalha.</p>
       <div className="mood-buttons" role="group" aria-label="Estado do agente na Órbita">{states.map(([id, label]) => <button key={id} type="button" aria-pressed={state === id} onClick={() => setState(id)}>{label}</button>)}</div>
       <p className="orbit-hint">Passe o mouse ou toque num anel. Puxe a aba para o outro lado.</p>
-      <p className="orbit-note">Chega na próxima beta. No Windows, a leitura de cotas cobre o Codex.</p>
+      <p className="orbit-note">No Windows, a leitura de cotas cobre o Codex.</p>
     </div>
     <Stage state={state} />
   </section>;

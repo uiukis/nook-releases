@@ -123,23 +123,41 @@ function drawNib(cv,mood,t,a,move,tau){
 
 /* os nomes usados pela página para as poses do Nib */
 const POSE={sleeping:'nap'};
-/* O Nib que mora no notch dos capítulos assume o comportamento de cada recurso, e só troca depois de pousar. */
-const CHAPTER={music:'dance',files:'done',usage:'worried',agents:'working',clipboard:'idle',tools:'sleeping',system:'worried',mole:'working',approvals:'waiting'};
+/* Passar o mouse deixa curioso; ficar é carinho; clicar faz pular ou acenar; dois cliques, girar. */
+const PET_AFTER=1.4;
+const touch=new WeakMap();
+let click=null;
+function under(cv,x,y){
+ const box=cv.getBoundingClientRect(),size=box.width/1.63;
+ return Math.hypot(x-(box.left+box.width/2),y-(box.top+box.height/2))<size*.46;
+}
+function reaction(cv,mood,a){
+ // o que está voando, o da abertura e o pedido de permissão não se distraem
+ if(cv.closest('.nib-traveler')?.dataset.flying==='true'||document.body.dataset.intro!=='done'||mood==='waiting')return mood;
+ let state=touch.get(cv);if(!state)touch.set(cv,state={});
+ if(click&&!click.used&&under(cv,click.x,click.y)){
+  click.used=true;
+  state.antic=click.twice?'spin':state.last==='hop'?'wave':'hop';state.last=state.antic;
+  state.until=a+(state.antic==='spin'?1:state.antic==='wave'?2.4:1.4);
+ }
+ if(state.antic&&a<state.until)return state.antic;
+ state.antic=null;
+ if(!under(cv,mouse.x,mouse.y)){state.since=null;return mood}
+ state.since??=a;
+ return a-state.since<PET_AFTER?'curious':'pet';
+}
 /* Quem é remontado pela página usa data-nib-id para continuar de onde estava. */
 const states=new WeakMap(),named=new Map();
 let running=false;
 function frame(ms){
  const a=ms/1000;
  document.querySelectorAll('canvas[data-nib]').forEach((cv,i)=>{
+  if(cv.checkVisibility&&!cv.checkVisibility({visibilityProperty:true}))return;
   const box=cv.getBoundingClientRect();
   if(!box.width||box.bottom<0||box.top>innerHeight)return;
   let mood=cv.closest('.big-nib')?.dataset.mood||cv.dataset.nib||'idle';
-  const notch=cv.closest('.scroll-notch');
-  if(notch){
-   const landed=!document.body.classList.contains('flight-active')&&notch.dataset.mode==='open';
-   mood=(landed?CHAPTER[notch.dataset.at]:states.get(cv)?.mood)||'idle';
-  }
   const id=cv.dataset.nibId,store=id?named:states,key=id||cv;
+  if(!reduce)mood=reaction(cv,mood,a);
   const name=POSE[mood]||mood;
   let state=store.get(key);
   if(!state){state={mood,at:a,move:null};store.set(key,state)}
@@ -155,6 +173,7 @@ function frame(ms){
   drawNib(cv,name,reduce?1:t,reduce?0:a+(cv.closest('.nib-traveler,.nib-home')?0:i*.9),state.move,age);
   state.pose=cv._pose;state.color=cv._c;
  });
+ click=null;
  requestAnimationFrame(frame);
 }
 export function startNib(){
@@ -163,5 +182,7 @@ export function startNib(){
  const media=matchMedia('(prefers-reduced-motion: reduce)');
  reduce=media.matches;media.addEventListener('change',()=>{reduce=media.matches});
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY}},{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4});
+ addEventListener('click',e=>{if(e.detail)click={x:e.clientX,y:e.clientY,twice:e.detail>1}},true);
  requestAnimationFrame(frame);
 }

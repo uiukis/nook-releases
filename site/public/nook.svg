@@ -1,25 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1D63"/><stop offset="1" stop-color="#150F32"/></linearGradient>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF0FF"/><stop offset="1" stop-color="#D1C7F5"/></linearGradient>
-    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25262C"/><stop offset="1" stop-color="#0B0B0E"/></linearGradient>
+    <radialGradient id="pearl" cx="-4" cy="-15" r="17" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="0.5" stop-color="#F4F3FB"/><stop offset="1" stop-color="#C9C8DC"/></radialGradient>
+    <linearGradient id="bounce" x1="0" y1="-8" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C7B8ED" stop-opacity="0"/><stop offset="1" stop-color="#C7B8ED" stop-opacity="0.85"/></linearGradient>
+    <radialGradient id="pool"><stop offset="0" stop-color="#C7B8ED" stop-opacity="0.85"/><stop offset="1" stop-color="#C7B8ED" stop-opacity="0"/></radialGradient>
   </defs>
   <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
-  <g clip-path="url(#tile)">
-    <g id="letter" transform="translate(512 480) scale(0.9) translate(-512 -512)">
-      <polygon points="290,330 410,330 734,694 614,694" fill="#A98BFF"/>
-      <rect x="270" y="290" width="140" height="800" rx="70" fill="#EDE4FF"/>
-      <rect x="614" y="-70" width="140" height="814" rx="70" fill="#EDE4FF"/>
-    </g>
-    <g id="robot" transform="translate(-131 0)">
-      <rect x="702.0" y="712" width="192.0" height="168.0" rx="72.0" fill="url(#body)" stroke="#fff" stroke-opacity="0.6" stroke-width="5.0"/>
-      <ellipse cx="734.0" cy="815.0" rx="16.0" ry="9.0" fill="#FF8C9E" opacity="0.45"/>
-      <ellipse cx="862.0" cy="815.0" rx="16.0" ry="9.0" fill="#FF8C9E" opacity="0.45"/>
-      <rect x="745.0" y="761.0" width="26.0" height="38.0" rx="13.0" fill="#211C30"/>
-      <circle cx="754.0" cy="770.0" r="5.6" fill="#fff" opacity="0.9"/>
-      <rect x="825.0" y="761.0" width="26.0" height="38.0" rx="13.0" fill="#211C30"/>
-      <circle cx="834.0" cy="770.0" r="5.6" fill="#fff" opacity="0.9"/>
-      <path d="M782.0 810.0 Q798.0 828.0 814.0 810.0" fill="none" stroke="#211C30" stroke-width="8.0" stroke-linecap="round"/>
-    </g>
+  <ellipse cx="512" cy="778" rx="300" ry="70" fill="url(#pool)"/>
+  <g transform="translate(512 750) scale(27)">
+    <rect x="-10" y="-19" width="20" height="19" rx="9.4" fill="url(#pearl)"/>
+    <rect x="-10" y="-19" width="20" height="19" rx="9.4" fill="url(#bounce)"/>
+    <ellipse cx="-4.4" cy="-15.2" rx="3.4" ry="2.2" fill="#fff" opacity="0.9"/>
+    <rect x="-5.1" y="-13" width="3" height="5" rx="1.5" fill="#221C31"/>
+    <rect x="2.1" y="-13" width="3" height="5" rx="1.5" fill="#221C31"/>
+    <circle cx="-4" cy="-11.8" r="0.65" fill="#fff"/><circle cx="3.2" cy="-11.8" r="0.65" fill="#fff"/>
   </g>
 </svg>

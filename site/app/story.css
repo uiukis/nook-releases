@@ -1,0 +1,51 @@
+/* Capítulos: o texto rola de um lado; do outro, uma tela de Mac fica parada com um único notch. */
+.story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.story-chapter { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 0 60px; scroll-margin-top: 0; }
+.story-chapter h2 { margin: 78px 0 18px; font-size: clamp(38px, 3.8vw, 56px); line-height: 1.12; letter-spacing: -.035em; }
+.story-chapter > p { max-width: 44ch; color: var(--muted); line-height: 1.75; }
+.story-chapter .chapter-details { margin-top: 26px; }
+.story-chapter .chapter-label { color: #d6c5f6; }
+.story-stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.story-screen { container-type: inline-size; position: relative; height: min(520px, 72vh); border-radius: 28px; overflow: hidden; border: 10px solid #050507; box-shadow: 0 0 0 1px #4a4755, 0 40px 90px -40px #000; background: #27232f url('../public/wallpaper.png') center 60% / cover no-repeat; }
+.story-menubar { display: flex; justify-content: space-between; height: 32px; padding: 6px 14px; font-size: 11px; color: #e9e7f2c4; background: #0000004d; }
+.story-notch { --open-w: min(660px, 100cqw - 24px); position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(var(--closed, 300px), 100% - 24px); height: 40px; background: #000; border-radius: 0 0 20px 20px; overflow: hidden; box-shadow: 0 22px 50px -14px #000d; transition: width .46s cubic-bezier(.3, 1.4, .5, 1), height .46s cubic-bezier(.3, 1.3, .5, 1), border-radius .3s; }
+.story-notch[data-open='true'] { width: var(--open-w); height: calc(var(--open-w) * 290 / 660); border-radius: 0 0 28px 28px; }
+.story-face { position: absolute; inset: 0 0 auto; height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 18px; border: 0; background: none; color: #f3f1e9; font: 700 13px Bricolage, Instrument, sans-serif; white-space: nowrap; cursor: pointer; transition: opacity .2s .1s; }
+.story-left { display: flex; align-items: center; gap: 9px; }
+.story-left i { width: 15px; height: 15px; border-radius: 50%; border: 2.5px solid var(--tone, #c7b8ed); transition: border-color .3s; }
+.story-right { color: var(--tone, #c7b8ed); transition: color .3s; }
+.story-panel { position: absolute; left: 0; top: 0; width: var(--open-w); height: calc(var(--open-w) * 290 / 660); opacity: 0; pointer-events: none; transition: opacity .14s; }
+.story-panel iframe { display: block; width: 100%; height: 100%; border: 0; color-scheme: light; }
+.story-close { position: absolute; left: 50%; bottom: 6px; translate: -50% 0; width: 46px; height: 20px; display: grid; place-items: center; border: 0; border-radius: 10px; background: #ffffff14; color: #cfc9dc; cursor: pointer; }
+.story-notch[data-open='true'] .story-face { opacity: 0; pointer-events: none; transition-delay: 0s; }
+.story-notch[data-open='true'] .story-panel { opacity: 1; pointer-events: auto; transition: opacity .25s .16s; }
+.story-hint { font-size: 12px; color: var(--muted); text-align: center; }
+.story-face:focus-visible, .story-close:focus-visible { outline: 3px solid #d6c5f6; outline-offset: -3px; }
+@media (min-width: 901px) { .story-chapter > * { transition: opacity .35s; } .story-chapter[data-active='false'] > * { opacity: .28; } }
+@media (max-width: 900px) {
+  .story { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .story-stage { order: -1; position: sticky; top: 0; height: auto; z-index: 14; padding: 8px 0 10px; background: var(--paper); gap: 0; }
+  .story-screen { height: 250px; border-width: 6px; border-radius: 18px; }
+  .story-menubar, .story-hint { display: none; }
+  .story-chapter { min-height: 92vh; justify-content: flex-start; padding: 70px 0 40px; scroll-margin-top: 260px; }
+  .story-chapter h2 { margin-top: 54px; font-size: 36px; }
+}
+
+/* Um Nib só: os outros lugares guardam o espaço, mas não desenham um segundo. */
+body.nib-actor-on .nib-home canvas, body.nib-actor-on [data-nib-seat] canvas, body.nib-actor-on .big-nib canvas, body.nib-actor-on .closing-nib canvas { visibility: hidden; }
+.big-nib.big-nib { opacity: 1; }
+body[data-intro=done] .nib-traveler.nib-traveler { position: fixed; z-index: 60; will-change: auto; pointer-events: none; }
+body:not([data-intro=done]) .nib-say { display: none; }
+.nib-say { position: absolute; top: calc(30px - 12px * var(--unscale, 1)); left: 76px; scale: var(--unscale, 1); transform-origin: 0 50%; width: max-content; max-width: 260px; padding: 5px 12px; border-radius: 4px 14px 14px 14px; background: #d6c5f6; color: #2b2039; font: 600 12px/1.45 ui-monospace, Menlo, monospace; opacity: 0; transition: opacity .2s; }
+.nib-say[data-on='true'] { opacity: 1; }
+.nib-say[data-side='top'] { margin-left: calc(var(--shift, 0px) * var(--unscale, 1)); left: 50%; top: auto; bottom: calc(80px - 6px * var(--unscale, 1)); translate: -50% 0; transform-origin: 50% 100%; border-radius: 14px; }
+.nib-say[data-side='left'] { left: auto; right: 76px; transform-origin: 100% 50%; border-radius: 14px 4px 14px 14px; }
+@media (prefers-reduced-motion: reduce) { .story-notch, .story-chapter > * { transition: none; } }
+/* a logo: o segundo "o" é o Nib, do tamanho da letra e apoiado na linha de base */
+.logo { display: inline-block; white-space: nowrap; }
+.logo-o { display: inline-block; width: .575em; height: .552em; margin: 0 .008em; vertical-align: baseline; }
+.logo-o svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.logo-eyes rect { transform-box: fill-box; transform-origin: center; }
+.wordmark:hover .logo-eyes rect, .wordmark:focus-visible .logo-eyes rect { animation: logo-blink .45s ease-in-out; }
+@keyframes logo-blink { 50% { transform: scaleY(.12); } }
+@media (prefers-reduced-motion: reduce) { .wordmark:hover .logo-eyes rect { animation: none; } }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ChevronUp } from 'lucide-react';
-import { Nib, NibGlyph } from './nib';
+import { Nib } from './nib';
 import styles from './notch-hero.module.css';
 
 // Um Mac com o notch vivo: ele muda de largura com a situação, abre no painel de verdade e o Nib acompanha.
@@ -81,13 +81,12 @@ export function NotchHero({ basePath }) {
         <button type="button" className={styles.face} onClick={() => expand(true)} aria-label={`Abrir o notch: ${scene.left}, ${scene.right}`} aria-expanded={open} tabIndex={open ? -1 : 0}>
           <span className={styles.row} key={scene.id}>
             <span className={styles.left}><i style={{ borderColor: scene.tone }} />{scene.left}</span>
-            <span className={styles.right} style={{ color: scene.tone }}>{scene.right}<span className={styles.mini}><Nib id="mini" mood={scene.mood} size={26} /></span></span>
+            <span className={styles.right} style={{ color: scene.tone }}>{scene.right}</span>
           </span>
           {scene.extra && <span className={styles.extra}><code>{scene.extra}</code><b>Revisar</b></span>}
         </button>
         <div className={styles.panel}>
           {mounted && <iframe ref={frame} src={basePath + '/preview/?embed=1#music'} title="Painel aberto do Nook, demonstração" onLoad={send} tabIndex={open ? 0 : -1} />}
-          <span className={styles.resident} aria-hidden="true"><NibGlyph /></span>
           <button type="button" className={styles.close} onClick={() => expand(false)} aria-label="Recolher o notch" tabIndex={open ? 0 : -1}><ChevronUp size={16} aria-hidden="true" /></button>
         </div>
       </div>

@@ -2,6 +2,7 @@ import './site.css';
 import './opening.css';
 import './native-motion.css';
 import './orbit.css';
+import './story.css';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const metadata = {
