@@ -179,7 +179,7 @@ export function startTide(canvas, options, moved) {
     const tight = ACCOUNTS.reduce((best, account, i) => Math.min(account.short.left, account.long.left) < Math.min(ACCOUNTS[best].short.left, ACCOUNTS[best].long.left) ? i : best, 0);
     const focus = pointed ?? tight;
 
-    // Mini maré: em uso, a conta é um tubo largo com a mesma água e bolhas da aba aberta, no nível que resta.
+    // Mini maré: em uso, a conta é um tubo largo com a mesma água da aba aberta, no nível que resta.
     function miniTide(centre, y0, y1, left) {
       const from = centre - 14, to = centre + 14, top = y0 - 4, bottom = y1 + 4, level = mix(bottom, y0, left / 100), time = still ? 0 : t;
       c.save(); c.beginPath(); c.roundRect(from, top, 28, bottom - top + 2, 9); c.fillStyle = '#ffffff14'; c.fill(); c.clip();
@@ -193,10 +193,6 @@ export function startTide(canvas, options, moved) {
         c.beginPath();
         for (let x = from; x <= to; x++) x === from ? c.moveTo(x, surface(x)) : c.lineTo(x, surface(x));
         c.strokeStyle = '#ffffff88'; c.lineWidth = 1.2; c.stroke();
-        if (!still) for (let b = 0; b < 3; b++) {
-          const u = (time * (.45 + b * .1) + b * .37) % 1, y = bottom - (bottom - level - 5) * u;
-          if (y > level + 3) ring(from + 7 + b * 7, y, 1.2 + (b % 2), 1.2 + (b % 2), '#ffffff', .7 * (1 - u), .9);
-        }
       }
       c.restore();
     }
@@ -259,7 +255,8 @@ export function startTide(canvas, options, moved) {
           for (let d = a; d < b; d += 3) c.lineTo(X(d), surface(d));
           c.lineTo(X(b), surface(b)); c.lineTo(X(b), bottom + 24); c.closePath();
           const fill = c.createLinearGradient(0, base - 10, 0, bottom + 20);
-          fill.addColorStop(0, account.color + alpha); fill.addColorStop(1, account.color + '22');
+          // A mesma cor da barra fechada: pelo quanto resta.
+          fill.addColorStop(0, tone(window.left) + alpha); fill.addColorStop(1, tone(window.left) + '22');
           c.globalAlpha = span(morph, 0, .5); c.fillStyle = fill; c.fill(); c.globalAlpha = 1;
         };
         const strong = mine ? 'dd' : '80';
@@ -268,13 +265,6 @@ export function startTide(canvas, options, moved) {
           pour(short, ...shortRange, mine && pointedLong ? '73' : strong, i);
           pour(long, right ? start : end - half, right ? start + half : end, mine && pointedLong ? 'dd' : '66', i + 3);
         } else pour(short, start, end, strong, i);
-        if (!still && p > .3 && short.left > 0) {
-          for (let b = 0; b < 4; b++) {
-            const cycle = (t * (.45 + b * .09) + b * .37 + i * .21) % 1, surface = cy + level(short.left);
-            const by = bottom - 18 - (bottom - 18 - surface - 8) * cycle, bx = start + (end - start) * (.18 + .21 * b) + Math.sin(t * 3 + b) * 3;
-            if (by > surface + 5) ring(X(bx), by, 1.5 + (b % 3), 1.5 + (b % 3), '#fff', (1 - cycle) * (p < 1 ? .55 : .2), 1);
-          }
-        }
       }
       // Logo e números chegam um de cada vez.
       const come = span(p, .34 + i * .08, .7 + i * .08), drop = (1 - back(come)) * -28;
@@ -309,7 +299,7 @@ export function startTide(canvas, options, moved) {
       splashAt = t;
       for (let i = 0; i < 14; i++) {
         const a = -Math.PI * (.12 + .76 * i / 13);
-        drops.push({ d: target.d + Math.cos(a) * 10, y: target.y + 17, vd: Math.cos(a) * (55 + (i % 3) * 30), vy: Math.sin(a) * (150 + (i % 4) * 35), born: t, color: account.color, r: 1.6 + (i % 3) * .8 });
+        drops.push({ d: target.d + Math.cos(a) * 10, y: target.y + 17, vd: Math.cos(a) * (55 + (i % 3) * 30), vy: Math.sin(a) * (150 + (i % 4) * 35), born: t, color: tone(window_.left), r: 1.6 + (i % 3) * .8 });
       }
     };
     if (open && before < SPLASH_AT && p >= SPLASH_AT && !still) splash();
