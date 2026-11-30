@@ -41,8 +41,10 @@ export function startTide(canvas, options, moved) {
   cursor.src = cursorMark;
 
   // Fechada, cada conta tem uma coluna da mesma largura.
-  const CELL = 32;
-  const n = ACCOUNTS.length, restWidth = 12 + n * CELL;
+  // Em uso, a coluna da conta alarga: vira uma mini maré.
+  const CELL = 32, WIDE = 42;
+  const n = ACCOUNTS.length;
+  let restWidth = 12 + n * CELL;
   let raf = 0, p = 0, last = 0, W = 0, H = 0, S = 1;
   let hover = false, pointed = null, pointedLong = false, widen = ACCOUNTS.map(() => 0);
   let height = .5, press = null, drag = null, flight = null, ripple = null, crossing = null;
@@ -92,6 +94,9 @@ export function startTide(canvas, options, moved) {
     // Concluído e erro duram pouco, como nos apps; depois o traço volta ao normal.
     const age = t - stateSince;
     const activity = STATE_SECONDS[state] && age > STATE_SECONDS[state] ? 'idle' : state;
+    // O agente de demonstração é o primeiro (Claude).
+    const working = activity === 'working';
+    restWidth = 12 + n * CELL + (working ? WIDE - CELL : 0);
 
     const open = !drag && !flight && (keep || hover), before = p;
     p = still ? Number(open) : clamp(p + (open ? dt / OPEN_SECONDS : -dt / (drag ? .25 : CLOSE_SECONDS)));
@@ -174,23 +179,32 @@ export function startTide(canvas, options, moved) {
     const tight = ACCOUNTS.reduce((best, account, i) => Math.min(account.short.left, account.long.left) < Math.min(ACCOUNTS[best].short.left, ACCOUNTS[best].long.left) ? i : best, 0);
     const focus = pointed ?? tight;
 
+    // Mini maré: em uso, a conta é um tubo largo com a mesma água e bolhas da aba aberta, no nível que resta.
+    function miniTide(centre, y0, y1, left) {
+      const from = centre - 14, to = centre + 14, top = y0 - 4, bottom = y1 + 4, level = mix(bottom, y0, left / 100), time = still ? 0 : t;
+      c.save(); c.beginPath(); c.roundRect(from, top, 28, bottom - top + 2, 9); c.fillStyle = '#ffffff14'; c.fill(); c.clip();
+      if (left > 0) {
+        const surface = x => still ? level : level + Math.sin(x * .22 + time * 3.1) * 2.4 + Math.sin(x * .4 - time * 4.3) * 1.1;
+        c.beginPath(); c.moveTo(from, bottom + 8);
+        for (let x = from; x <= to; x++) c.lineTo(x, surface(x));
+        c.lineTo(to, bottom + 8); c.closePath();
+        const fill = c.createLinearGradient(0, level - 4, 0, bottom);
+        fill.addColorStop(0, tone(left)); fill.addColorStop(1, tone(left) + '55'); c.fillStyle = fill; c.fill();
+        c.beginPath();
+        for (let x = from; x <= to; x++) x === from ? c.moveTo(x, surface(x)) : c.lineTo(x, surface(x));
+        c.strokeStyle = '#ffffff88'; c.lineWidth = 1.2; c.stroke();
+        if (!still) for (let b = 0; b < 3; b++) {
+          const u = (time * (.45 + b * .1) + b * .37) % 1, y = bottom - (bottom - level - 5) * u;
+          if (y > level + 3) ring(from + 7 + b * 7, y, 1.2 + (b % 2), 1.2 + (b % 2), '#ffffff', .7 * (1 - u), .9);
+        }
+      }
+      c.restore();
+    }
+
     // Correnteza: o traço grosso da primeira conta enquanto o agente faz alguma coisa.
     function current(x, y0, y1, now, resting) {
       const time = still ? 0 : age, color = STATE[activity];
-      if (activity === 'working') {
-        // A mesma água da aba aberta, balançando no nível que resta: nunca parece que está enchendo.
-        const level = resting > 0 ? now : y1 - 3, tint = resting > 0 ? tone(resting) : color + '59';
-        if (still) { line(x, level, y1, tint, 6); return; }
-        const half = 4, floor = y1 + 3;
-        const surface = at => level - 1 + Math.sin((at - x) * .7 + time * 5.5) * 2.1 + Math.sin((at - x) * 1.1 - time * 3.4) * .45;
-        c.save(); c.beginPath(); c.roundRect(x - half, y0 - 3, half * 2, floor - y0 + 3, half); c.clip();
-        c.beginPath(); c.moveTo(x - half, floor);
-        for (let at = x - half; at <= x + half; at += .25) c.lineTo(at, surface(at));
-        c.lineTo(x + half, floor); c.closePath(); c.fillStyle = tint; c.fill();
-        c.beginPath();
-        for (let at = x - half; at <= x + half; at += .25) at === x - half ? c.moveTo(at, surface(at)) : c.lineTo(at, surface(at));
-        c.strokeStyle = '#ffffffbf'; c.lineWidth = 1.2; c.stroke(); c.restore();
-      } else if (activity === 'waiting') {
+      if (activity === 'waiting') {
         line(x, now, y1, color, 6);
         const k = time % 1.5, jump = still || k >= .9 ? 0 : Math.abs(Math.sin(k / .9 * Math.PI * 2)) * (1 - k / .9 * .5), y = now - jump * 24;
         if (!still && k < 1.2) for (const s of [.45, .9]) { const u = (k - s) / .5; if (u > 0 && u < 1) ring(x, now, 4 + u * 17, 2 + u * 7, color, 1 - u, 2); }
@@ -216,23 +230,28 @@ export function startTide(canvas, options, moved) {
       const { short, long } = account, tube = list[i], near = first[i], middle = near + tube / 2, mine = i === focus, split = widen[i];
       // De onde sai: os traços da pista, cheios conforme quanto resta.
       // As duas barras juntas, centradas embaixo do logo e do número; a fina à esquerda.
-      const lx = 6 + CELL * (column(i) + .5), thick = lx + (right ? -2.75 : 2.75), thin = lx + (right ? 4.5 : -4.5);
+      const tank = working && i === 0, slot = column(i);
+      const lx = 6 + [...Array(n).keys()].filter(other => column(other) < slot).reduce((sum, other) => sum + (working && other === 0 ? WIDE : CELL), 0) + (tank ? WIDE : CELL) / 2;
+      const thick = lx + (right ? -2.75 : 2.75), thin = lx + (right ? 4.5 : -4.5);
       const y0 = cy - REST_HEIGHT / 2 + 60, y1 = cy + REST_HEIGHT / 2 - 28, filled = left => mix(y1, y0, left / 100);
       const faded = 1 - span(p, .1, .3);
       if (faded > 0) {
         c.save(); c.globalAlpha = faded;
-        line(X(thick), y0, y1, '#ffffff1c', 6, faded);
-        if (i === 0 && activity !== 'idle') current(X(thick), y0, y1, filled(short.left), short.left);
-        else if (short.left > 0) line(X(thick), filled(short.left), y1, tone(short.left), 6, faded);
-        line(X(thin), y0, y1, '#ffffff1c', 2.5, faded);
-        line(X(thin), filled(long.left), y1, long.left === 0 ? '#ff5c6c66' : tone(long.left), 2.5, faded);
+        if (tank) miniTide(X(lx), y0, y1, short.left);
+        else {
+          line(X(thick), y0, y1, '#ffffff1c', 6, faded);
+          if (i === 0 && activity !== 'idle') current(X(thick), y0, y1, filled(short.left), short.left);
+          else if (short.left > 0) line(X(thick), filled(short.left), y1, tone(short.left), 6, faded);
+          line(X(thin), y0, y1, '#ffffff1c', 2.5, faded);
+          line(X(thin), filled(long.left), y1, long.left === 0 ? '#ff5c6c66' : tone(long.left), 2.5, faded);
+        }
         // Quanto resta, embaixo do logo. As barras carregam a cor.
         c.globalAlpha = 1 - span(p, .05, .25); text(short.left + '%', X(lx), cy - REST_HEIGHT / 2 + 47, 10, '#fff', 800);
         c.restore();
       }
       // Aonde chega: a água. Dividido, a janela curta fica na metade da esquerda.
       if (morph > 0) {
-        const start = mix(thick - 3, near, morph), end = mix(thick + 3, near + tube, morph), half = (end - start) * split / 2;
+        const start = mix(tank ? lx - 14 : thick - 3, near, morph), end = mix(tank ? lx + 14 : thick + 3, near + tube, morph), half = (end - start) * split / 2;
         const pour = (window, a, b, alpha, phase) => {
           const base = mix(filled(window.left), cy + level(window.left), morph);
           const surface = d => base + (Math.sin(d * .075 + t * 3.1 + phase * 2) + .5 * Math.sin(d * .16 - t * 4.3)) * slosh * morph * .75;
