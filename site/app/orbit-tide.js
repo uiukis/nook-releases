@@ -178,17 +178,18 @@ export function startTide(canvas, options, moved) {
     function current(x, y0, y1, now, resting) {
       const time = still ? 0 : age, color = STATE[activity];
       if (activity === 'working') {
-        // Brilho passando: o traço mantém a cor e duas faixas de luz sobem por ele, como quem carrega.
-        const top = resting > 0 ? now : y0;
-        line(x, top, y1, resting > 0 ? tone(resting) : color, 6, resting > 0 ? 1 : .25);
-        if (still) return;
-        c.save(); c.beginPath(); c.roundRect(x - 3, top - 3, 6, y1 - top + 6, 3); c.clip();
-        for (const offset of [0, .5]) {
-          const u = (time * .8 + offset) % 1, y = mix(y1 + 24, top - 24, u), glow = c.createLinearGradient(0, y - 14, 0, y + 14);
-          glow.addColorStop(0, color + '00'); glow.addColorStop(.5, '#ffffff'); glow.addColorStop(1, color + '00');
-          c.fillStyle = glow; c.fillRect(x - 3, y - 14, 6, 28);
-        }
-        c.restore();
+        // A mesma água da aba aberta, balançando no nível que resta: nunca parece que está enchendo.
+        const level = resting > 0 ? now : y1 - 3, tint = resting > 0 ? tone(resting) : color + '59';
+        if (still) { line(x, level, y1, tint, 6); return; }
+        const half = 4, floor = y1 + 3;
+        const surface = at => level - 1 + Math.sin((at - x) * .7 + time * 5.5) * 2.1 + Math.sin((at - x) * 1.1 - time * 3.4) * .45;
+        c.save(); c.beginPath(); c.roundRect(x - half, y0 - 3, half * 2, floor - y0 + 3, half); c.clip();
+        c.beginPath(); c.moveTo(x - half, floor);
+        for (let at = x - half; at <= x + half; at += .25) c.lineTo(at, surface(at));
+        c.lineTo(x + half, floor); c.closePath(); c.fillStyle = tint; c.fill();
+        c.beginPath();
+        for (let at = x - half; at <= x + half; at += .25) at === x - half ? c.moveTo(at, surface(at)) : c.lineTo(at, surface(at));
+        c.strokeStyle = '#ffffffbf'; c.lineWidth = 1.2; c.stroke(); c.restore();
       } else if (activity === 'waiting') {
         line(x, now, y1, color, 6);
         const k = time % 1.5, jump = still || k >= .9 ? 0 : Math.abs(Math.sin(k / .9 * Math.PI * 2)) * (1 - k / .9 * .5), y = now - jump * 24;
