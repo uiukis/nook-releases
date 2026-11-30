@@ -10,11 +10,11 @@ Os instaladores são públicos: não é necessário entrar no GitHub para baixar
 
 | Sistema | Download | Versão do app |
 | --- | --- | --- |
-| Windows 10 (2004+) ou Windows 11, Intel/AMD | [Instalador x64](https://github.com/uiukis/nook-releases/releases/download/v0.11.1-beta/Nook-win-x64-Setup.exe) | 0.11.1-beta |
-| Windows em ARM64 | [Instalador ARM64](https://github.com/uiukis/nook-releases/releases/download/v0.11.1-beta/Nook-win-arm64-Setup.exe) | 0.11.1-beta |
-| macOS 14+, Apple Silicon ou Intel | [Nook-macOS.dmg](https://github.com/uiukis/nook-releases/releases/download/v0.11.1-beta/Nook-macOS.dmg) | 0.11.0-beta |
+| Windows 10 (2004+) ou Windows 11, Intel/AMD | [Instalador x64](https://github.com/uiukis/nook-releases/releases/download/v0.12.0-beta/Nook-win-x64-Setup.exe) | 0.12.0-beta |
+| Windows em ARM64 | [Instalador ARM64](https://github.com/uiukis/nook-releases/releases/download/v0.12.0-beta/Nook-win-arm64-Setup.exe) | 0.12.0-beta |
+| macOS 14+, Apple Silicon ou Intel | [Nook-macOS.dmg](https://github.com/uiukis/nook-releases/releases/download/v0.12.0-beta/Nook-macOS.dmg) | 0.12.0-beta |
 
-[O que mudou nesta versão](https://github.com/uiukis/nook-releases/releases/tag/v0.11.1-beta) · [Somas SHA-256 dos downloads](https://github.com/uiukis/nook-releases/releases/download/v0.11.1-beta/SHA256SUMS.txt)
+[O que mudou nesta versão](https://github.com/uiukis/nook-releases/releases/tag/v0.12.0-beta) · [Somas SHA-256 dos downloads](https://github.com/uiukis/nook-releases/releases/download/v0.12.0-beta/SHA256SUMS.txt)
 
 ## Instalar no Windows
 
@@ -32,7 +32,7 @@ A beta ainda não tem assinatura de distribuição. Alguns PCs gerenciados e con
 2. Ejete a imagem de disco e abra o Nook em Aplicativos.
 3. A beta ainda não é notarizada pela Apple. Se houver um aviso de verificação, consulte o [guia da Apple para abrir apps de desenvolvedores não identificados](https://support.apple.com/pt-br/102445).
 
-Para atualizar, encerre o Nook antes de substituir a cópia em Aplicativos. Esta release mantém o mesmo pacote macOS 0.11.0-beta.
+Para atualizar, encerre o Nook antes de substituir a cópia em Aplicativos.
 
 ## Sobre este repositório
 
