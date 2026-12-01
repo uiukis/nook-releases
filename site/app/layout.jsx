@@ -6,7 +6,7 @@ import './story.css';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const metadata = {
-  metadataBase: new URL('https://nook-notch-beta.vercel.app'),
+  metadataBase: new URL('https://nook-notch.vercel.app'),
   title: 'Nook — Seu dia. No seu notch.',
   description: 'Música, arquivos, cotas e agentes de IA no seu notch. Experimente todas as funcionalidades e baixe a beta pública para macOS ou Windows.',
   icons: { icon: basePath + '/nook.svg' },

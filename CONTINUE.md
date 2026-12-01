@@ -4,7 +4,7 @@
 
 ## Prompt para colar no Codex
 
-Continue o desenvolvimento do site do Nook neste repositório: https://github.com/uiukis/nook-releases, branch main. Leia este arquivo, site/README.md, site/AGENTS.md e site/nook-intro/REVIEW.md antes de alterar algo. Entre em site/, use Node 22 ou 24, execute npm ci, node scripts/sync-motion.mjs e npm run dev. O site publicado é https://nook-notch-beta.vercel.app/.
+Continue o desenvolvimento do site do Nook neste repositório: https://github.com/uiukis/nook-releases, branch main. Leia este arquivo, site/README.md, site/AGENTS.md e site/nook-intro/REVIEW.md antes de alterar algo. Entre em site/, use Node 22 ou 24, execute npm ci, node scripts/sync-motion.mjs e npm run dev. O site publicado é https://nook-notch.vercel.app/.
 
 Preserve a identidade aprovada: fundo carvão #151618, lilás #d6c5f6, Bricolage Grotesque nos títulos, Instrument Sans nos textos e a logo/Nib existentes. O usuário prefere linguagem natural, ações diretas e nenhuma pausa desnecessária para confirmação.
 
