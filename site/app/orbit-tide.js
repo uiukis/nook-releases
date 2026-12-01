@@ -1,5 +1,5 @@
 // A Órbita como os apps a desenham. Fechada: uma Pista por conta, o traço grosso para a janela curta e o fino para a
-// longa, cheios conforme quanto resta. Aberta: uma Maré, um tubo por conta, que se divide em dois sob o ponteiro.
+// longa, cheios com o que já foi usado (o número diz quanto resta). Aberta: uma Maré, um tubo por conta, que se divide em dois sob o ponteiro.
 // Dá para arrastar a aba como uma gota; ao soltar, ela vai para a lateral mais próxima, na altura em que ficou. Com o agente em ação, a Correnteza anima o traço.
 // O Nib não é desenhado aqui: o único Nib da página vem quando é chamado, e este arquivo só diz onde (window.nookDive).
 import { brandPaths, cursorMark } from './brand-marks';
@@ -7,12 +7,12 @@ import { brandPaths, cursorMark } from './brand-marks';
 export const ACCOUNTS = [
   { id: 'claude', name: 'Claude', color: '#d97757', short: { title: '5 h', left: 62, label: '20:20' }, long: { title: 'Semana', left: 18, label: 'sex.' } },
   { id: 'cursor', name: 'Grok Build', color: '#b9bcc8', short: { title: 'Auto', left: 41, label: 'dia 6' }, long: { title: 'API', left: 0, label: 'dia 6' } },
-  { id: 'codex', name: 'Codex', color: '#9fb4d8', short: { title: '5 h', left: 12, label: 'acaba 18:25' }, long: { title: 'Semana', left: 54, label: 'sex.' } },
+  { id: 'codex', name: 'Codex', color: '#9fb4d8', short: { title: '5 h', left: 12, label: '18:25' }, long: { title: 'Semana', left: 54, label: 'sex.' } },
 ];
-export const caption = window => window.left === 0 ? 'volta ' + window.label : window.label;
+export const caption = window => window.left === 0 ? 'volta ' + window.label : '↻ ' + window.label;
 
 const CROSS_SECONDS = 1.1, OPEN_SECONDS = 1.25, CLOSE_SECONDS = .6, DIVE_FROM = .18, SPLASH_AT = .62, HOP_SECONDS = .48, FLIGHT_SECONDS = .45;
-const TUBE = 86, SPLIT = 52, OPEN_HEIGHT = 232, REST_HEIGHT = 170, NECK = 70;
+const TUBE = 94, SPLIT = 62, OPEN_HEIGHT = 232, REST_HEIGHT = 170, NECK = 70;
 const STATE = { working: '#4fb4ff', waiting: '#ffd60a', done: '#6fe3a5', error: '#ff6b6b' };
 const STATE_SECONDS = { done: 3.4, error: 5 };
 const clamp = v => Math.max(0, Math.min(1, v));
@@ -23,9 +23,10 @@ const back = v => 1 + 2.5 * Math.pow(v - 1, 3) + 1.5 * Math.pow(v - 1, 2);
 const mix = (a, b, t) => a + (b - a) * t;
 const tone = left => left > 45 ? '#3ee08f' : left > 18 ? '#ffc23d' : '#ff5c6c';
 const mood = left => left > 18 ? 'idle' : left > 0 ? 'worried' : 'sleeping';
+// A água e as barras mostram o que já foi usado; `left` é o que resta.
 const level = left => {
-  const low = OPEN_HEIGHT / 2 - 46, high = -OPEN_HEIGHT / 2 + 78;
-  return left === 0 ? OPEN_HEIGHT / 2 + 14 : low - (low - high) * left / 100;
+  const used = 100 - left, low = OPEN_HEIGHT / 2 - 46, high = -OPEN_HEIGHT / 2 + 78;
+  return used === 0 ? OPEN_HEIGHT / 2 + 14 : low - (low - high) * used / 100;
 };
 
 // `options()` devolve o que a página decide a cada quadro: { keep, side, state }; `moved(side)` avisa a troca de lado.
@@ -179,11 +180,11 @@ export function startTide(canvas, options, moved) {
     const tight = ACCOUNTS.reduce((best, account, i) => Math.min(account.short.left, account.long.left) < Math.min(ACCOUNTS[best].short.left, ACCOUNTS[best].long.left) ? i : best, 0);
     const focus = pointed ?? tight;
 
-    // Mini maré: em uso, a conta é um tubo largo com a mesma água da aba aberta, no nível que resta.
+    // Mini maré: em uso, a conta é um tubo largo com a mesma água da aba aberta, no nível já usado.
     function miniTide(centre, y0, y1, left) {
-      const from = centre - 14, to = centre + 14, top = y0 - 4, bottom = y1 + 4, level = mix(bottom, y0, left / 100), time = still ? 0 : t;
+      const from = centre - 14, to = centre + 14, top = y0 - 4, bottom = y1 + 4, level = mix(bottom, y0, Math.max(5, 100 - left) / 100), time = still ? 0 : t;
       c.save(); c.beginPath(); c.roundRect(from, top, 28, bottom - top + 2, 9); c.fillStyle = '#ffffff14'; c.fill(); c.clip();
-      if (left > 0) {
+      {
         const surface = x => still ? level : level + Math.sin(x * .22 + time * 3.1) * 2.4 + Math.sin(x * .4 - time * 4.3) * 1.1;
         c.beginPath(); c.moveTo(from, bottom + 8);
         for (let x = from; x <= to; x++) c.lineTo(x, surface(x));
@@ -206,7 +207,7 @@ export function startTide(canvas, options, moved) {
         if (!still && k < 1.2) for (const s of [.45, .9]) { const u = (k - s) / .5; if (u > 0 && u < 1) ring(x, now, 4 + u * 17, 2 + u * 7, color, 1 - u, 2); }
         disc(x, y, 5.5, color); disc(x - 1.5, y - 1.8, 1.4, '#fff');
       } else if (activity === 'done') {
-        if (resting > 0) line(x, now, y1, tone(resting), 6);
+        if (resting < 100) line(x, now, y1, tone(resting), 6);
         const front = mix(y1, y0, still ? 1 : inOut(clamp(time / 1.1)));
         line(x, front, y1, color, 6, time < 2.4 ? 1 : 1 - (time - 2.4) / .8);
         if (!still && time > 1.1 && time < 1.9) {
@@ -224,12 +225,12 @@ export function startTide(canvas, options, moved) {
 
     ACCOUNTS.forEach((account, i) => {
       const { short, long } = account, tube = list[i], near = first[i], middle = near + tube / 2, mine = i === focus, split = widen[i];
-      // De onde sai: os traços da pista, cheios conforme quanto resta.
+      // De onde sai: os traços da pista, cheios com o que já foi usado.
       // As duas barras juntas, centradas embaixo do logo e do número; a fina à esquerda.
       const tank = working && i === 0, slot = column(i);
       const lx = 6 + [...Array(n).keys()].filter(other => column(other) < slot).reduce((sum, other) => sum + (working && other === 0 ? WIDE : CELL), 0) + (tank ? WIDE : CELL) / 2;
       const thick = lx + (right ? -2.75 : 2.75), thin = lx + (right ? 4.5 : -4.5);
-      const y0 = cy - REST_HEIGHT / 2 + 60, y1 = cy + REST_HEIGHT / 2 - 28, filled = left => mix(y1, y0, left / 100);
+      const y0 = cy - REST_HEIGHT / 2 + 60, y1 = cy + REST_HEIGHT / 2 - 28, filled = left => mix(y1, y0, (100 - left) / 100);
       const faded = 1 - span(p, .1, .3);
       if (faded > 0) {
         c.save(); c.globalAlpha = faded;
@@ -237,9 +238,9 @@ export function startTide(canvas, options, moved) {
         else {
           line(X(thick), y0, y1, '#ffffff1c', 6, faded);
           if (i === 0 && activity !== 'idle') current(X(thick), y0, y1, filled(short.left), short.left);
-          else if (short.left > 0) line(X(thick), filled(short.left), y1, tone(short.left), 6, faded);
+          else if (short.left < 100) line(X(thick), filled(short.left), y1, tone(short.left), 6, faded);
           line(X(thin), y0, y1, '#ffffff1c', 2.5, faded);
-          line(X(thin), filled(long.left), y1, long.left === 0 ? '#ff5c6c66' : tone(long.left), 2.5, faded);
+          line(X(thin), filled(long.left), y1, tone(long.left), 2.5, faded);
         }
         // Quanto resta, embaixo do logo. As barras carregam a cor.
         c.globalAlpha = 1 - span(p, .05, .25); text(short.left + '%', X(lx), cy - REST_HEIGHT / 2 + 47, 10, '#fff', 800);
@@ -275,12 +276,12 @@ export function startTide(canvas, options, moved) {
       const openTop = cy - OPEN_HEIGHT / 2, arrive = span(p, .72 + i * .05, .92 + i * .05), footer = bottom - 28 + (1 - out(span(p, .72, 1))) * 8;
       const ink = window => window.left === 0 ? '#ff5c6c' : '#f3f1e9';
       const together = 1 - Math.min(1, split * 2), apart = Math.max(0, split * 2 - 1);
-      c.globalAlpha = span(come, 0, .5) * together; text(number(short), X(middle), openTop + 64 + drop, 25, '#fff', 800, 'Bricolage');
-      c.globalAlpha = arrive * together; text(short.left === 0 ? caption(short) : `${short.title} · ${short.label}`, X(middle), footer, 11, ink(short));
+      c.globalAlpha = span(come, 0, .5) * together; text(short.title, X(middle), openTop + 55 + drop, 10.5, '#cfcad9'); text(number(short), X(middle), openTop + 76 + drop, 25, '#fff', 800, 'Bricolage');
+      c.globalAlpha = arrive * together; text(caption(short), X(middle), footer, 11, ink(short));
       if (apart > 0) {
         [[short, right ? .75 : .25], [long, right ? .25 : .75]].forEach(([window, across]) => {
           const x = X(near + tube * across);
-          c.globalAlpha = apart; text(window.title, x, openTop + 56, 10.5, '#cfcad9'); text(number(window), x, openTop + 75, 19, '#fff', 800, 'Bricolage');
+          c.globalAlpha = apart; text(window.title, x, openTop + 55, 10.5, '#cfcad9'); text(number(window), x, openTop + 76, 19, '#fff', 800, 'Bricolage');
           text(caption(window), x, footer, 10, ink(window));
         });
       }
@@ -292,7 +293,7 @@ export function startTide(canvas, options, moved) {
     const account = ACCOUNTS[focus], long = pointedLong && pointed === focus, window_ = long ? account.long : account.short;
     const tubeEnd = pointed === focus ? TUBE + SPLIT : TUBE;
     const across = pointed !== focus ? .5 : long === !right ? .75 : .25;
-    const target = { d: first[focus] + (pointed === focus ? tubeEnd : list[focus]) * across, y: cy + Math.min(level(window_.left) - 17, OPEN_HEIGHT / 2 - 62) };
+    const target = { d: first[focus] + (pointed === focus ? tubeEnd : list[focus]) * across, y: cy + Math.min(Math.max(level(window_.left) - 17, -8), OPEN_HEIGHT / 2 - 62) };
 
     // O mergulho: gotas e uma onda onde o Nib cai.
     const splash = () => {
