@@ -6,7 +6,7 @@ import { brandPaths, cursorMark } from './brand-marks';
 
 export const ACCOUNTS = [
   { id: 'claude', name: 'Claude', color: '#d97757', short: { title: '5 h', left: 62, label: '20:20' }, long: { title: 'Semana', left: 18, label: 'sex.' } },
-  { id: 'cursor', name: 'Cursor', color: '#b9bcc8', short: { title: 'Auto', left: 41, label: 'dia 6' }, long: { title: 'API', left: 0, label: 'dia 6' } },
+  { id: 'cursor', name: 'Grok Build', color: '#b9bcc8', short: { title: 'Auto', left: 41, label: 'dia 6' }, long: { title: 'API', left: 0, label: 'dia 6' } },
   { id: 'codex', name: 'Codex', color: '#9fb4d8', short: { title: '5 h', left: 12, label: 'acaba 18:25' }, long: { title: 'Semana', left: 54, label: 'sex.' } },
 ];
 export const caption = window => window.left === 0 ? 'volta ' + window.label : window.label;
@@ -34,7 +34,7 @@ export function startTide(canvas, options, moved) {
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('reduce-motion');
   const logos = {};
   for (const id of ['claude', 'codex']) logos[id] = new Path2D(brandPaths[id]);
-  // O logo do Cursor é escuro: pinta de branco uma vez.
+  // O logo do Grok Build é escuro: pinta de branco uma vez.
   const cursor = new Image(), white = document.createElement('canvas');
   white.width = white.height = 48;
   cursor.onload = () => { const g = white.getContext('2d'); g.drawImage(cursor, 0, 0, 48, 48); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, 48, 48); };

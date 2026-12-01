@@ -63,7 +63,7 @@
     "title": "Saiba quanto ainda dá pra criar.",
     "text": "Suas janelas de uso, o próximo horário de renovação e aquela conta que está perto do limite. Em uma olhada.",
     "details": [
-      "Claude, Codex, Cursor e Antigravity no Mac",
+      "Claude, Codex, Grok Build e Antigravity no Mac",
       "Limites, renovação e histórico"
     ],
     "win": "A leitura de cotas no Windows cobre o Codex.",
@@ -95,7 +95,7 @@
       "Atividade e contexto por projeto",
       "Trabalhando, esperando e concluído"
     ],
-    "win": "Windows acompanha Codex, Claude Code e Cursor. Mac inclui Antigravity.",
+    "win": "Windows acompanha Codex, Claude Code e Grok Build. Mac inclui Antigravity.",
     "states": [
       [
         "default",
