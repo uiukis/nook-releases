@@ -1,5 +1,5 @@
 // A Órbita como os apps a desenham. Fechada: uma Pista por conta, o traço grosso para a janela curta e o fino para a
-// longa, cheios com o que já foi usado (o número diz quanto resta). Aberta: uma Maré, um tubo por conta, que se divide em dois sob o ponteiro.
+// longa, cheios com o que já foi usado, o mesmo que o número diz. Aberta: uma Maré, um tubo por conta, que se divide em dois sob o ponteiro.
 // Dá para arrastar a aba como uma gota; ao soltar, ela vai para a lateral mais próxima, na altura em que ficou. Com o agente em ação, a Correnteza anima o traço.
 // O Nib não é desenhado aqui: o único Nib da página vem quando é chamado, e este arquivo só diz onde (window.nookDive).
 import { brandPaths, cursorMark } from './brand-marks';
@@ -23,7 +23,7 @@ const back = v => 1 + 2.5 * Math.pow(v - 1, 3) + 1.5 * Math.pow(v - 1, 2);
 const mix = (a, b, t) => a + (b - a) * t;
 const tone = left => left > 45 ? '#3ee08f' : left > 18 ? '#ffc23d' : '#ff5c6c';
 const mood = left => left > 18 ? 'idle' : left > 0 ? 'worried' : 'sleeping';
-// A água e as barras mostram o que já foi usado; `left` é o que resta.
+// A água, as barras e os números mostram o que já foi usado; `left` (o que resta) decide a cor.
 const level = left => {
   const used = 100 - left, low = OPEN_HEIGHT / 2 - 46, high = -OPEN_HEIGHT / 2 + 78;
   return used === 0 ? OPEN_HEIGHT / 2 + 14 : low - (low - high) * used / 100;
@@ -242,8 +242,8 @@ export function startTide(canvas, options, moved) {
           line(X(thin), y0, y1, '#ffffff1c', 2.5, faded);
           line(X(thin), filled(long.left), y1, tone(long.left), 2.5, faded);
         }
-        // Quanto resta, embaixo do logo. As barras carregam a cor.
-        c.globalAlpha = 1 - span(p, .05, .25); text(short.left + '%', X(lx), cy - REST_HEIGHT / 2 + 47, 10, '#fff', 800);
+        // Quanto já foi usado, embaixo do logo. As barras carregam a cor.
+        c.globalAlpha = 1 - span(p, .05, .25); text(100 - short.left + '%', X(lx), cy - REST_HEIGHT / 2 + 47, 10, '#fff', 800);
         c.restore();
       }
       // Aonde chega: a água. Dividido, a janela curta fica na metade da esquerda.
@@ -272,16 +272,16 @@ export function startTide(canvas, options, moved) {
       const iconY = mix(cy - REST_HEIGHT / 2 + 30, cy - OPEN_HEIGHT / 2 + 32, morph) + (come > 0 && come < 1 ? drop * .35 : 0);
       logo(account.id, X(mix(lx, middle, morph)), iconY, mix(13, 18, morph));
       if (come <= 0) return;
-      const counted = out(span(p, .3 + i * .05, .8 + i * .05)), number = window => Math.round(window.left * counted) + '%';
+      const counted = out(span(p, .3 + i * .05, .8 + i * .05)), number = window => Math.round((100 - window.left) * counted) + '%';
       const openTop = cy - OPEN_HEIGHT / 2, arrive = span(p, .72 + i * .05, .92 + i * .05), footer = bottom - 28 + (1 - out(span(p, .72, 1))) * 8;
       const ink = window => window.left === 0 ? '#ff5c6c' : '#f3f1e9';
       const together = 1 - Math.min(1, split * 2), apart = Math.max(0, split * 2 - 1);
-      c.globalAlpha = span(come, 0, .5) * together; text(short.title, X(middle), openTop + 55 + drop, 10.5, '#cfcad9'); text(number(short), X(middle), openTop + 76 + drop, 25, '#fff', 800, 'Bricolage');
+      c.globalAlpha = span(come, 0, .5) * together; text(short.title, X(middle), openTop + 55 + drop, 10.5, '#cfcad9'); text(number(short), X(middle), openTop + 76 + drop, 25, '#fff', 800, 'Bricolage'); text('usado', X(middle), openTop + 95 + drop, 10, '#f3f1f8');
       c.globalAlpha = arrive * together; text(caption(short), X(middle), footer, 11, ink(short));
       if (apart > 0) {
         [[short, right ? .75 : .25], [long, right ? .25 : .75]].forEach(([window, across]) => {
           const x = X(near + tube * across);
-          c.globalAlpha = apart; text(window.title, x, openTop + 55, 10.5, '#cfcad9'); text(number(window), x, openTop + 76, 19, '#fff', 800, 'Bricolage');
+          c.globalAlpha = apart; text(window.title, x, openTop + 55, 10.5, '#cfcad9'); text(number(window), x, openTop + 76, 19, '#fff', 800, 'Bricolage'); text('usado', x, openTop + 95, 10, '#f3f1f8');
           text(caption(window), x, footer, 10, ink(window));
         });
       }
@@ -293,7 +293,7 @@ export function startTide(canvas, options, moved) {
     const account = ACCOUNTS[focus], long = pointedLong && pointed === focus, window_ = long ? account.long : account.short;
     const tubeEnd = pointed === focus ? TUBE + SPLIT : TUBE;
     const across = pointed !== focus ? .5 : long === !right ? .75 : .25;
-    const target = { d: first[focus] + (pointed === focus ? tubeEnd : list[focus]) * across, y: cy + Math.min(Math.max(level(window_.left) - 17, -8), OPEN_HEIGHT / 2 - 62) };
+    const target = { d: first[focus] + (pointed === focus ? tubeEnd : list[focus]) * across, y: cy + Math.min(Math.max(level(window_.left) - 17, 6), OPEN_HEIGHT / 2 - 62) };
 
     // O mergulho: gotas e uma onda onde o Nib cai.
     const splash = () => {
