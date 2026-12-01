@@ -30,7 +30,13 @@ A beta ainda não tem assinatura de distribuição. Alguns PCs gerenciados e con
 
 1. Abra o arquivo `.dmg` e arraste o Nook para Aplicativos.
 2. Ejete a imagem de disco e abra o Nook em Aplicativos.
-3. A beta ainda não é notarizada pela Apple. Se houver um aviso de verificação, consulte o [guia da Apple para abrir apps de desenvolvedores não identificados](https://support.apple.com/pt-br/102445).
+3. **Só na primeira instalação:** a beta não tem a assinatura de distribuição da Apple (assinatura local, sem notarização), então o Mac pode dizer que não consegue verificar o Nook ou que o app está danificado. Abra o **Terminal**, rode esta linha e depois abra o Nook:
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Nook.app
+   ```
+
+   Ela só retira a marca de "baixado da internet" do Nook e não pede senha. Use apenas com o Nook baixado das releases deste projeto. Sem Terminal: feche o aviso, vá em **Ajustes do Sistema → Privacidade e Segurança** e escolha **Abrir Mesmo Assim**. [Guia da Apple para a primeira abertura](https://support.apple.com/pt-br/102445)
 
 Para atualizar, encerre o Nook antes de substituir a cópia em Aplicativos.
 
