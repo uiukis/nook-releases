@@ -28,7 +28,7 @@ export function installNibActor({ reduced, onScene, onLand }) {
   const bubble = document.createElement('span');
   bubble.className = 'nib-say';
   actor.appendChild(bubble);
-  let raf = 0, scene = null, flight = null, at = { x: 0, y: 0, size: 80 }, quietAt = 0, hint = null, started = false, diving = false;
+  let raf = 0, scene = null, flight = null, at = { x: 0, y: 0, size: 80 }, quietAt = 0, hint = null, started = false, diving = false, parked = false;
 
   const sizeFor = () => innerWidth < 900 ? 58 : 84;
   const words = selector => [...document.querySelectorAll(selector + ' .motion-word')];
@@ -49,13 +49,33 @@ export function installNibActor({ reduced, onScene, onLand }) {
     const top = all[0].getBoundingClientRect().top;
     return all.filter(word => Math.abs(word.getBoundingClientRect().top - top) < 12);
   }
-  function target(item) {
+  function perch(item) {
     if (item.seat) {
       const node = document.querySelector(item.seat);
       return node?.getBoundingClientRect().width ? seatOf(node) : null;
     }
     const line = firstLine(item);
     return line.length ? onWord(line[line.length - 1], sizeFor()) : null;
+  }
+  // no celular a tela de demonstração fica presa no topo e esconde o que passa por baixo
+  function ceiling(item) {
+    const stage = item.title && innerWidth <= 900 ? document.querySelector('.story-stage')?.getBoundingClientRect() : null;
+    return stage && stage.top <= 1 && stage.bottom > 0 ? stage.bottom : 0;
+  }
+  // Quando o lugar dele sai por cima, ele não vai junto por cima do texto: espera num canto livre.
+  function parking(item) {
+    const chapter = item.title?.startsWith('#chapter-');
+    const top = ceiling(item);
+    if (chapter && innerWidth <= 900 && top) return { x: innerWidth - 30, y: top - 24, size: 40 };
+    const screen = chapter && innerWidth > 900 ? document.querySelector('.story-screen')?.getBoundingClientRect() : null;
+    // sentado na quina de cima da tela de demonstração
+    if (screen && screen.top >= 40 && screen.top < innerHeight * .6) return { x: screen.right - 46, y: screen.top - 18, size: 58 };
+    return { x: innerWidth - 42, y: innerHeight - 38, size: 48 };
+  }
+  function target(item) {
+    const spot = perch(item);
+    if (!spot) return null;
+    return spot.y < ceiling(item) + spot.size * .42 ? { ...parking(item), parked: true } : spot;
   }
   const seatMood = item => {
     const node = document.querySelector(item.seat);
@@ -72,11 +92,13 @@ export function installNibActor({ reduced, onScene, onLand }) {
   }
 
   function leave(next, now) {
-    const line = next.title ? firstLine(next) : [];
+    const away = Boolean(target(next)?.parked);
+    const line = next.title && !away ? firstLine(next) : [];
     // até três palavras da primeira linha, terminando na última
     const stops = line.length > 2 ? [line[0], line[Math.floor(line.length / 2)], line[line.length - 1]] : line;
     flight = { from: { ...at }, stops, index: 0, begin: now, length: 520 };
     scene = next;
+    parked = away;
     hint = null;
     bubble.dataset.on = 'false';
     actor.dataset.flying = 'true';
@@ -96,7 +118,7 @@ export function installNibActor({ reduced, onScene, onLand }) {
     actor.dataset.flying = 'false';
     thump();
     canvas.dataset.nib = scene.seat ? seatMood(scene) : scene.mood;
-    if (scene.say) { bubble.textContent = scene.say; bubble.dataset.on = 'true'; quietAt = now + 3600; }
+    if (scene.say && !parked) { bubble.textContent = scene.say; bubble.dataset.on = 'true'; quietAt = now + 3600; }
     onLand?.(scene.id);
   }
 
@@ -121,6 +143,17 @@ export function installNibActor({ reduced, onScene, onLand }) {
       bubble.dataset.on = 'false';
       actor.dataset.flying = 'true';
       canvas.dataset.nib = diving ? 'done' : 'idle';
+    }
+
+    // saiu ou voltou para o lugar da cena: vai num pulo, sem se arrastar pela borda
+    const away = Boolean(target(scene)?.parked);
+    if (!dive && away !== parked) {
+      parked = away;
+      bubble.dataset.on = 'false';
+      if (!flight) {
+        flight = { from: { ...at }, stops: [], index: 0, begin: now, length: 460 };
+        actor.dataset.flying = 'true';
+      } else flight.stops = [];
     }
 
     let pos;
@@ -152,17 +185,17 @@ export function installNibActor({ reduced, onScene, onLand }) {
     at = pos;
     // mesmo rolando depressa ele não sai da janela
     // no celular a tela fica presa no topo: ele espera logo abaixo dela, sem cobrir o painel
-    let floor = pos.size / 2 + 4;
-    const stage = !dive && scene.title && innerWidth <= 900 ? document.querySelector('.story-stage')?.getBoundingClientRect() : null;
-    if (stage && stage.top <= 1 && stage.bottom > 0) floor = stage.bottom + pos.size * .45;
+    const under = !dive && !parked ? ceiling(scene) : 0;
+    const floor = under ? under + pos.size * .45 : pos.size / 2 + 4;
     const x = clamp(pos.x, pos.size / 2, innerWidth - pos.size / 2), y = clamp(pos.y, floor, innerHeight - pos.size / 2);
     actor.style.transform = `translate3d(${x - pos.size / 2}px, ${y - pos.size / 2}px, 0) scale(${pos.size / 80})`;
     actor.style.opacity = document.querySelector('dialog[open]') ? '0' : '1';
     bubble.style.setProperty('--unscale', 80 / pos.size);
     // o balão não passa das bordas da janela
     const half = bubble.offsetWidth / 2;
-    bubble.style.setProperty('--shift', scene.title ? `${Math.max(0, 8 - (x - half)) + Math.min(0, innerWidth - 22 - (x + half))}px` : '0px');
-    bubble.dataset.side = scene.title ? 'top' : x > innerWidth - 300 ? 'left' : 'right';
+    const above = scene.title && !parked;
+    bubble.style.setProperty('--shift', above ? `${Math.max(0, 8 - (x - half)) + Math.min(0, innerWidth - 22 - (x + half))}px` : '0px');
+    bubble.dataset.side = above ? 'top' : x > innerWidth - 300 ? 'left' : 'right';
   }
 
   // passar o mouse num botão faz o Nib comentar
