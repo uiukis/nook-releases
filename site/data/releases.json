@@ -6,9 +6,9 @@
   "publishedAt": "2026-12-01T11:27:26Z",
   "checksums": "https://github.com/uiukis/nook-releases/releases/download/v0.14.0-beta/SHA256SUMS.txt",
   "macos": {
-    "version": "0.13.2-beta",
-    "download": "https://github.com/uiukis/nook-releases/releases/download/v0.13.2-beta/Nook-macOS.dmg",
-    "sha256": "64f3f9db545e102a2969ec942449d3904aec2dffbdb4106d4bda073ab23d4aed"
+    "version": "0.14.0-beta",
+    "download": "https://github.com/uiukis/nook-releases/releases/download/v0.14.0-beta/Nook-macOS.dmg",
+    "sha256": "6c356e54392b260d0948c64da8a0069857d8e6879a47ac09e1d38b0224b4efc8"
   },
   "windows": {
     "version": "0.14.0-beta",
