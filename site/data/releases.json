@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "repository": "uiukis/nook-releases",
-  "tag": "v0.15.1-beta",
-  "releaseUrl": "https://github.com/uiukis/nook-releases/releases/tag/v0.15.1-beta",
-  "publishedAt": "2026-12-04T19:15:53Z",
-  "checksums": "https://github.com/uiukis/nook-releases/releases/download/v0.15.1-beta/SHA256SUMS.txt",
+  "tag": "v0.15.2-beta",
+  "releaseUrl": "https://github.com/uiukis/nook-releases/releases/tag/v0.15.2-beta",
+  "publishedAt": "2026-12-04T20:46:07Z",
+  "checksums": "https://github.com/uiukis/nook-releases/releases/download/v0.15.2-beta/SHA256SUMS.txt",
   "macos": {
-    "version": "0.15.1-beta",
-    "download": "https://github.com/uiukis/nook-releases/releases/download/v0.15.1-beta/Nook-macOS.dmg",
-    "sha256": "d3d55b0b3de8f6cd93999ba10fa3f6b9e32ae79428f667b5b3c92ce3a3c3742c"
+    "version": "0.15.2-beta",
+    "download": "https://github.com/uiukis/nook-releases/releases/download/v0.15.2-beta/Nook-macOS.dmg",
+    "sha256": "a87dcad5b8191fb41b65f7b2eece017f0415eeb6eb2343807c15aed7b2ddab74"
   },
   "windows": {
-    "version": "0.15.1-beta",
-    "x64": "https://github.com/uiukis/nook-releases/releases/download/v0.15.1-beta/Nook-win-x64-Setup.exe",
-    "arm64": "https://github.com/uiukis/nook-releases/releases/download/v0.15.1-beta/Nook-win-arm64-Setup.exe",
+    "version": "0.15.2-beta",
+    "x64": "https://github.com/uiukis/nook-releases/releases/download/v0.15.2-beta/Nook-win-x64-Setup.exe",
+    "arm64": "https://github.com/uiukis/nook-releases/releases/download/v0.15.2-beta/Nook-win-arm64-Setup.exe",
     "sha256": {
-      "x64": "984560dbf4a66f5352dfe03b0c6b682d05481ce5847ab448b91c07a8e952e397",
-      "arm64": "7c66cdf17b8ea449a92b35d7e87a3336e71628c2236d420d8179b91972ecaaab"
+      "x64": "11aac64d80b1bee0991bdb5f6af3fb4483620dccfae25d57911b1307ff626574",
+      "arm64": "0dd2430831b82b2cf6ca60c02a81be410524934dcc9dc4d1ec296b6edeeee29c"
     }
   }
 }
