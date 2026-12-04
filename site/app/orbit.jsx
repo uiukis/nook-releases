@@ -46,7 +46,7 @@ export function OrbitSection({ children }) {
       <p>Fechada, cada conta tem dois traços que enchem com o que já foi usado, e o número conta o mesmo. Ao abrir, eles viram água; aponte para uma conta e o tubo se divide em duas janelas. Quando o agente trabalha, a água da barra ondula.</p>
       <div className="mood-buttons" role="group" aria-label="Estado do agente na Órbita">{states.map(([id, label]) => <button key={id} type="button" aria-pressed={state === id} onClick={() => { setState(id); setReplay(value => value + 1); }}>{label}</button>)}</div>
       <p className="orbit-hint">Passe o mouse ou toque na aba. Segure e arraste para mudar de lugar, ou use o botão direito para ela atravessar.</p>
-      <p className="orbit-note">No Windows, a leitura de cotas cobre o Codex.</p>
+      <p className="orbit-note">No Windows, a cota do Claude usa o login do Claude Code.</p>
     </div>
     <Stage state={state} replay={replay} />
   </section>;
