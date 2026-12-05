@@ -10,11 +10,11 @@ Os instaladores são públicos: não é necessário entrar no GitHub para baixar
 
 | Sistema | Download | Versão do app |
 | --- | --- | --- |
-| Windows 10 (2004+) ou Windows 11, Intel/AMD | [Instalador x64](https://github.com/uiukis/nook-releases/releases/download/v0.15.2-beta/Nook-win-x64-Setup.exe) | 0.15.2-beta |
-| Windows em ARM64 | [Instalador ARM64](https://github.com/uiukis/nook-releases/releases/download/v0.15.2-beta/Nook-win-arm64-Setup.exe) | 0.15.2-beta |
-| macOS 14+, Apple Silicon ou Intel | [Nook-macOS.dmg](https://github.com/uiukis/nook-releases/releases/download/v0.15.2-beta/Nook-macOS.dmg) | 0.15.2-beta |
+| Windows 10 (2004+) ou Windows 11, Intel/AMD | [Instalador x64](https://github.com/uiukis/nook-releases/releases/download/v0.15.3-beta/Nook-win-x64-Setup.exe) | 0.15.3-beta |
+| Windows em ARM64 | [Instalador ARM64](https://github.com/uiukis/nook-releases/releases/download/v0.15.3-beta/Nook-win-arm64-Setup.exe) | 0.15.3-beta |
+| macOS 14+, Apple Silicon ou Intel | [Nook-macOS.dmg](https://github.com/uiukis/nook-releases/releases/download/v0.15.3-beta/Nook-macOS.dmg) | 0.15.3-beta |
 
-[O que mudou nesta versão](https://github.com/uiukis/nook-releases/releases/tag/v0.15.2-beta) · [Somas SHA-256 dos downloads](https://github.com/uiukis/nook-releases/releases/download/v0.15.2-beta/SHA256SUMS.txt)
+[O que mudou nesta versão](https://github.com/uiukis/nook-releases/releases/tag/v0.15.3-beta) · [Somas SHA-256 dos downloads](https://github.com/uiukis/nook-releases/releases/download/v0.15.3-beta/SHA256SUMS.txt)
 
 ## Instalar no Windows
 
