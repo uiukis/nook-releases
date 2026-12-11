@@ -27,8 +27,10 @@
   .story-stage { order: -1; position: sticky; top: 0; height: auto; z-index: 14; padding: 8px 0 10px; background: var(--paper); gap: 0; }
   .story-screen { height: 250px; border-width: 6px; border-radius: 18px; }
   .story-menubar, .story-hint { display: none; }
-  .story-chapter { min-height: 92vh; justify-content: flex-start; padding: 70px 0 40px; scroll-margin-top: 260px; }
-  .story-chapter h2 { margin-top: 54px; font-size: 36px; }
+  /* no celular a tela presa no topo já ocupa um terço da altura: capítulos sem vão vazio entre eles */
+  .story-chapter { min-height: calc(100svh - 270px); justify-content: flex-start; padding: 64px 0 48px; scroll-margin-top: 250px; }
+  .story-chapter + .story-chapter { border-top: 1px solid #ffffff12; }
+  .story-chapter h2 { margin-top: 30px; font-size: 36px; }
 }
 
 /* Um Nib só: os outros lugares guardam o espaço, mas não desenham um segundo. */

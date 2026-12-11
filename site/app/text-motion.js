@@ -31,7 +31,8 @@ export function installTextMotion({gsap,reduced}) {
    scrubbed.push({heading,letters,side:chapter.matches(':nth-child(even)')?1:-1,p:-1});
    return;
   }
-  const side=chapter?(chapter.matches(':nth-child(even)')?30:-30):0;
+  // no celular a coluna encosta na borda: deslizar de lado cortaria a primeira letra, então sobe
+  const side=chapter&&innerWidth>900?(chapter.matches(':nth-child(even)')?30:-30):0;
   gsap.set(words,{opacity:reduced()?1:0,x:reduced()?0:side,y:reduced()||side?0:14});
   items.push({heading,words,side,done:reduced()});
  });

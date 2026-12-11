@@ -187,7 +187,10 @@ export function installNibActor({ reduced, onScene, onLand }) {
     // no celular a tela fica presa no topo: ele espera logo abaixo dela, sem cobrir o painel
     const under = !dive && !parked ? ceiling(scene) : 0;
     const floor = under ? under + pos.size * .45 : pos.size / 2 + 4;
-    const x = clamp(pos.x, pos.size / 2, innerWidth - pos.size / 2), y = clamp(pos.y, floor, innerHeight - pos.size / 2);
+    // Num assento (herói, agente, companhia, final) ele é parte da seção: rola junto e pode sair da janela.
+    // Preso à borda de baixo, o Nib grande cobria o cartão de tarefa no celular.
+    const seated = scene.seat && !dive;
+    const x = clamp(pos.x, pos.size / 2, innerWidth - pos.size / 2), y = seated ? pos.y : clamp(pos.y, floor, innerHeight - pos.size / 2);
     actor.style.transform = `translate3d(${x - pos.size / 2}px, ${y - pos.size / 2}px, 0) scale(${pos.size / 80})`;
     actor.style.opacity = document.querySelector('dialog[open]') ? '0' : '1';
     bubble.style.setProperty('--unscale', 80 / pos.size);
