@@ -1,5 +1,6 @@
 import './site.css';
 import './day.css';
+import './notch.css';
 import './opening.css';
 import './sections.css';
 import './orbit.css';

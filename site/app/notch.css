@@ -1,0 +1,47 @@
+/* O notch, preso no topo da janela. Fechado ele é desenhado em pontos do app e aumentado por --k. */
+@font-face { font-family: 'Nook Round'; src: url('../public/fonts/nook-round-600.woff2') format('woff2'); font-weight: 1 649; font-display: swap; }
+@font-face { font-family: 'Nook Round'; src: url('../public/fonts/nook-round-700.woff2') format('woff2'); font-weight: 650 1000; font-display: swap; }
+.story-notch { --k: 1.15; --round: ui-rounded, 'SF Pro Rounded', 'Nook Round', sans-serif; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  position: absolute; top: 0; left: 50%; z-index: 7; translate: -50% 0; width: min(var(--closed, 300) * var(--k) * 1px, 100% - 32px); height: calc((36 + var(--line, 0)) * var(--k) * 1px); background: #000; color: #f0f0f5; border-radius: 0 0 calc(14px * var(--k)) calc(14px * var(--k)); transition: width .5s cubic-bezier(.3, 1.35, .5, 1), height .5s cubic-bezier(.3, 1.25, .5, 1), border-radius .3s; }
+.story-notch[data-tall=true] { border-radius: 0 0 calc(22px * var(--k)) calc(22px * var(--k)); }
+/* os cantos de cima abrem para a borda da tela, como no app */
+.story-notch::before, .story-notch::after { content: ''; position: absolute; top: 0; width: calc(6px * var(--k)); aspect-ratio: 1; background: radial-gradient(circle farthest-side at 0 100%, transparent 96%, #000); }
+.story-notch::before { right: 100%; } .story-notch::after { left: 100%; scale: -1 1; }
+.story-notch[data-open='true'] { width: var(--notch-w); height: calc(var(--notch-w) * var(--panel, 212) / 660); border-radius: 0 0 30px 30px; }
+.story-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.story-face { position: absolute; inset: 0 auto auto 0; width: calc(100% / var(--k)); height: calc(100% / var(--k)); scale: var(--k); transform-origin: 0 0; padding: 0; background: none; color: inherit; text-align: left; white-space: nowrap; transition: opacity .2s .1s; }
+.nf-row { position: absolute; inset: 0 0 auto; height: 36px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.nf-left { display: flex; align-items: center; gap: 7px; min-width: 0; } .nf-right { display: flex; align-items: center; gap: 6px; flex: none; }
+.nf-left > *, .nf-right > :not(.nf-nib) { animation: nf-swap .26s both cubic-bezier(.2, .8, .2, 1); }
+@keyframes nf-swap { from { opacity: 0; filter: blur(5px); transform: translateY(-5px); } }
+.nf-ring { position: relative; display: grid; place-items: center; width: 23px; height: 23px; flex: none; } .nf-ring > svg:first-child { position: absolute; inset: 0; fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.nf-ring > :not(:first-child) { position: relative; } .nf-rec { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.nf-label { font: 600 11.5px/1.3 var(--round); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+.nf-note { font: 600 10.5px/1.3 var(--round); font-variant-numeric: tabular-nums; }
+.nf-pill { font: 600 10.5px/13px var(--round); color: #fff; padding: 3px 9px; border-radius: 20px; background: #ffffff1f; flex: none; }
+.nf-ib { width: 22px; height: 22px; display: grid; place-items: center; color: #9da2af; flex: none; }
+.nf-cover { width: 22px; height: 22px; border-radius: 6px; flex: none; background: radial-gradient(circle at 50% 56%, #ffd9a8 21%, transparent 22%), linear-gradient(#0000 74%, #5b2f9c 74%), linear-gradient(160deg, #f2728f, #8a52e0); }
+.nf-bars { width: 16px; height: 14px; display: flex; align-items: center; justify-content: center; gap: 2px; } .nf-bars i { width: 2.5px; height: 3px; border-radius: 2px; background: #c7b8ed; }
+.nf-bars.on i { height: 13px; animation: nf-bar .9s ease-in-out infinite alternate; } .nf-bars.on i:nth-child(2) { animation-duration: .74s; animation-delay: -.4s; } .nf-bars.on i:nth-child(3) { animation-duration: .62s; animation-delay: -.7s; } .nf-bars.on i:nth-child(4) { animation-duration: .54s; animation-delay: -.2s; }
+@keyframes nf-bar { from { scale: 1 .3; } }
+.nf-spin { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, currentColor 18%, transparent); border-top-color: currentColor; } .nf-right > .nf-spin { animation: nf-spin 1.1s linear infinite; }
+@keyframes nf-spin { to { rotate: 360deg; } }
+.nf-nib { width: 22.7px; height: 22.7px; flex: none; margin: 0 2px 0 1px; }
+.nf-ask, .nf-track { position: absolute; inset: 36px 16px auto; height: 36px; display: flex; align-items: center; gap: 10px; animation: nf-swap .3s .12s both; }
+.nf-ask code { font: 11px var(--mono); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .nf-ask .risk { color: #ec9caa; } .nf-ask .nf-pill { font-size: 11px; padding: 4px 11px; background: #ffffff1a; }
+/* a faixa nova sai da barra e desce para o cartão */
+.nf-track { inset: 36px 14px auto; height: 64px; animation: none; }
+.nf-track .nf-cover { width: 46px; height: 46px; border-radius: 10px; background: radial-gradient(circle at 70% 30%, #fdf3d0 12%, transparent 13%), linear-gradient(#0000 62%, #1c2c6b 62%), linear-gradient(135deg, #2b3f8f, #7fd0c8); animation: track-drop .6s cubic-bezier(.3, 1.3, .5, 1) both; transform-origin: 0 50%; }
+.nf-names { flex: 1; animation: track-drop .6s .05s cubic-bezier(.3, 1.3, .5, 1) both; transform-origin: 0 50%; } .nf-names b { display: block; font: 600 12.5px/16px var(--round); } .nf-names small { font: 400 11px/14px var(--sans); color: #9da2af; }
+@keyframes track-drop { from { transform: translateY(-50px) scale(.48); } }
+.story-panel { position: absolute; left: 0; top: 0; width: var(--notch-w); height: calc(var(--notch-w) * 384 / 660); opacity: 0; visibility: hidden; transition: opacity .14s, visibility 0s .14s; }
+.story-panel iframe { display: block; width: 100%; height: 100%; border: 0; color-scheme: light; }
+/* o app fecha ao tirar o mouse; aqui há um botão, fora do desenho dele */
+.story-close { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; width: 46px; height: 22px; padding: 0; display: grid; place-items: center; border-radius: 11px; background: #0009; color: #fff; opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
+.story-close::after { content: ''; position: absolute; inset: -6px -10px -14px; }
+.story-notch[data-open='true'] .story-close { opacity: 1; visibility: visible; transition: opacity .25s .4s; }
+.story-notch[data-open='true'] .story-face { opacity: 0; pointer-events: none; transition-delay: 0s; }
+.story-notch[data-open='true'] .story-panel { opacity: 1; visibility: visible; transition: opacity .25s .16s; }
+.story-face:focus-visible { outline-offset: -4px; }
+@media (max-width: 900px) { .story-notch { --k: 1.08; } }
+@media (prefers-reduced-motion: reduce) { .story-notch, .story-notch * { animation: none !important; } }

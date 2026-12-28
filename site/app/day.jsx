@@ -6,6 +6,7 @@ import { Landscape } from './landscape';
 import { AnimatedHeading } from './heading';
 import { NibGlyph } from './nib';
 import { Wordmark } from './wordmark';
+import { faceHTML, faceOf } from './notch-faces';
 
 const byId = Object.fromEntries(features.map(feature => [feature.id, feature]));
 
@@ -41,15 +42,11 @@ export function Day({ basePath, DownloadButton }) {
         <span className="day-clock" aria-hidden="true">6:50</span><DownloadButton>Baixar beta</DownloadButton>
       </header>
       <div className="hero-notch story-notch" data-open="false">
-        <button className="story-face" type="button" aria-expanded="false">
-          <span className="story-row"><span className="story-left"><i aria-hidden="true" /><span>Entre janelas</span></span><span className="story-right">tocando</span></span>
-          <span className="story-track"><i /><span><strong>Maré alta</strong><small>Luma</small></span></span>
-          <span className="story-ask"><code>npm run test -- --watch=false</code><b>Revisar</b></span>
-        </button>
-        <div className="story-panel">
-          <iframe className="demo-frame" src={basePath + '/preview/?embed=1#music'} title="Demonstração do recurso atual do Nook" />
-          <button className="story-close" type="button" aria-label="Recolher o notch"><ChevronUp size={16} aria-hidden="true" /></button>
+        <div className="story-clip">
+          <button className="story-face" type="button" aria-expanded="false" dangerouslySetInnerHTML={{ __html: faceHTML(faceOf('music')) }} />
+          <div className="story-panel"><iframe className="demo-frame" src={basePath + '/preview/?embed=1#music'} title="Demonstração do recurso atual do Nook" /></div>
         </div>
+        <button className="story-close" type="button" aria-label="Recolher o notch"><ChevronUp size={16} aria-hidden="true" /></button>
       </div>
 
       <section className="hero" data-active="true" aria-labelledby="hero-title">

@@ -1,11 +1,15 @@
-// Monta public/preview/index.html: o painel do Nook como o app desenha hoje, falando o mesmo protocolo
-// de mensagens que a página já usava (nook-demo-command / nook-demo-state).
-// Fonte: scripts/demo/engine.html (estilos e telas) + scripts/demo/news.js (telas novas) + scripts/demo/embed.js (protocolo).
+// Monta public/preview/index.html: o painel do Nook com as telas, medidas e ícones do app para Mac.
+// Fonte: scripts/demo/ (panel.html, panel.css, views.js, panel.js) + o que a página também usa (ícones, marcas e o Nib).
+// Mensagens: a página manda nook-demo-command; o painel responde nook-demo-state, com a altura da tela aberta.
 import {readFile,writeFile} from 'node:fs/promises';
-const engine=await readFile(new URL('./demo/engine.html',import.meta.url),'utf8');
-const embed=await readFile(new URL('./demo/embed.js',import.meta.url),'utf8');
-const news=await readFile(new URL('./demo/news.js',import.meta.url),'utf8');
-const brands=(await readFile(new URL('../app/brand-marks.js',import.meta.url),'utf8')).replaceAll('export const','const');
-if(!engine.includes('/*EMBED*/')||!engine.includes('/*BRANDS*/'))throw Error('Missing embed or brand marker in demo engine.');
-const out=engine.replace('/*BRANDS*/',()=>brands).replace('/*EMBED*/',()=>news+embed);
-await writeFile(new URL('../public/preview/index.html',import.meta.url),out);
+const read=path=>readFile(new URL(path,import.meta.url),'utf8');
+const plain=code=>code.replace(/^import .*$/gm,'').replace(/^export /gm,'');
+const [html,css,views,panel,icons,brands,moves,nib]=await Promise.all(['./demo/panel.html','./demo/panel.css','./demo/views.js','./demo/panel.js','../app/nook-icons.js','../app/brand-marks.js','../app/nib-moves.js','../app/nib-draw.js'].map(read));
+const script=[
+  plain(icons),plain(brands),
+  `const {along,plan}=(()=>{${plain(moves)}\nreturn {along,plan}})();`,
+  `const startNib=(()=>{${plain(nib)}\nreturn startNib})();`,
+  views,panel,
+].join('\n');
+if(!html.includes('/*CSS*/')||!html.includes('/*SCRIPT*/'))throw Error('Missing css or script marker in the demo page.');
+await writeFile(new URL('../public/preview/index.html',import.meta.url),html.replace('/*CSS*/',()=>css).replace('/*SCRIPT*/',()=>script));

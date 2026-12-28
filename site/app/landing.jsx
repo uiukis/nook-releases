@@ -35,19 +35,11 @@ export function Landing({releases, basePath}) {
   useEffect(() => mountStory(), []);
   return <>
     <div className="intro-overlay" aria-label="Abertura do Nook" data-intro-state="pending">
-      <div className="intro-stage" aria-hidden="true">
-        <div className="intro-glow" /><div className="intro-floor"><i className="intro-ring" /><i className="intro-ring" /></div>
-        <div className="intro-word"><span>N</span><span>o</span><span className="intro-slot" /><span>k</span></div>
-        <div className="intro-line">{'Seu dia. No seu notch.'.split(' ').map((word, i) => <span key={i}>{word}</span>)}</div>
-      </div>
+      <div className="intro-night" aria-hidden="true" />
+      <div className="intro-clock" aria-hidden="true">22:10</div>
       <button className="skip-intro" type="button">Pular abertura <ArrowRight size={16} aria-hidden="true" /></button>
     </div>
-    <div className="intro-notch" aria-hidden="true" hidden>
-      <div className="intro-face" data-face="music"><span className="l"><i />Entre janelas</span><span className="r">tocando<span className="intro-bars"><b /><b /><b /><b /></span></span></div>
-      <div className="intro-face" data-face="ask"><span className="l"><i />Claude pede</span><span className="r">api</span><code>npm run test -- --watch=false</code><em>Revisar</em></div>
-      <div className="intro-face" data-face="done"><span className="l"><i />api pronto</span><span className="r">2 min</span></div>
-    </div>
-    <noscript><style>{'.intro-overlay,.intro-notch{display:none!important}'}</style></noscript>
+    <noscript><style>{'.intro-overlay{display:none!important}'}</style></noscript>
     <div className="nib-traveler" aria-hidden="true"><NibGlyph /><span className="nib-cargo"><FileImage size={24} /></span></div>
     <div className="site-content"><a className="skip" href="#chapter-home">Pular para os recursos</a>
       <main>

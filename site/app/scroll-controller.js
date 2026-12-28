@@ -3,26 +3,28 @@ import {MotionPathPlugin} from 'gsap/dist/MotionPathPlugin';
 import {NookMotion} from './nook-motion';
 import {moments,momentOf} from './moments';
 import {runIntro} from './opening';
+import {faceHTML,faceOf} from './notch-faces';
 import {installNibActor} from './nib-actor';
 import {installTextMotion} from './text-motion';
 import {installInteractionMotion,bindDialogMotion} from './product-motion';
 
-// O notch fechado de cada capítulo, no desenho novo: o que está acontecendo à esquerda, o número à direita.
+// O notch fechado de cada recurso. Onde o app não tem uma faixa própria, ele mostra a barra viva: cota, hora e uso.
 const FACES={
- home:['7:40','24°','#c7b8ed',240],day:['Dia','2 abertas','#94d5b5',270],talk:['Nib','ouvindo','#c7b8ed',260],make:['Manhã','9:00','#c7b8ed',260],
- music:['Entre janelas','tocando','#c7b8ed',300],files:['Estante','3 itens','#c7b8ed',280],usage:['Claude','59% livre','#94d5b5',290],
- agents:['api · Claude','59% livre','#94d5b5',320],clipboard:['Copiado','git rebase','#c7b8ed',310],tools:['Foco','25:00','#94d5b5',260],
- system:['Memória','9,8 GB','#94d5b5',280],mole:['Limpeza','182 GB livres','#c7b8ed',320],approvals:['Claude pede','api','#e6c18b',340],
+ home:'idle',day:{default:'idle',reminders:['reminder',{name:'Ligar pro João'}],timers:'timer'},make:{default:'idle',record:'recording'},
+ agents:{default:'agent',waiting:'waits',done:'done',empty:'idle'},approvals:{default:'ask',risk:['ask',{risk:true}],empty:'idle'},
+ usage:{default:'quota',warning:['quota',{low:true}]},files:'idle',clipboard:'idle',talk:'idle',
+ music:{default:'music',paused:['music',{off:true}],empty:'idle'},tools:{default:'focus',calendar:'meeting'},system:'idle',mole:'idle',
 };
+const TIMES=Object.fromEntries(moments.flatMap(moment=>moment.features.map(id=>[id,moment.time.padStart(5,'0')])));
 
 // No topo da página o notch passa por estas situações sozinho, e o Nib reage a cada uma.
 const SCENES=[
- {left:'Entre janelas',right:'tocando',tone:'#c7b8ed',width:300,mood:'dance',say:'essa é boa',screen:'music'},
- {left:'Tocando agora',right:'',tone:'#c7b8ed',width:330,more:'track',mood:'dance',say:'opa, trocou!',screen:'music'},
- {left:'api · Claude',right:'59% livre',tone:'#94d5b5',width:330,mood:'working',say:'tô acompanhando',screen:'agents'},
- {left:'Claude pede',right:'api',tone:'#e6c18b',width:380,more:'ask',mood:'waiting',say:'precisa de você!',screen:'approvals'},
- {left:'Codex',right:'7% livre',tone:'#ec9caa',width:300,mood:'worried',say:'tá acabando…',screen:'usage',scenario:'warning'},
- {left:'api pronto',right:'2 min',tone:'#94d5b5',width:280,mood:'done',say:'prontinho!',screen:'agents',scenario:'done'},
+ {face:'music',say:'essa é boa',screen:'music'},
+ {face:'track',say:'opa, trocou!',screen:'music'},
+ {face:'agent',say:'tô acompanhando',screen:'agents'},
+ {face:'ask',say:'precisa de você!',screen:'approvals'},
+ {face:['quota',{low:true}],say:'tá acabando…',screen:'usage',scenario:'warning'},
+ {face:'done',say:'prontinho!',screen:'agents',scenario:'done'},
 ];
 
 export function mountStory(){
@@ -41,23 +43,18 @@ export function mountStory(){
  const scenarios=new Map();
  let active,shown='music',moodMotion=null,disposed=false,raf=0,openTimer=0,sceneTimer=0,sceneIndex=0;
 
- function paint({left,right,tone,width,more=''}){
-  notch.querySelector('.story-left span').textContent=left;
-  notch.querySelector('.story-right').textContent=right;
-  notch.style.setProperty('--tone',tone);
-  notch.style.setProperty('--closed',width+'px');
-  notch.dataset.more=more;
-  face.setAttribute('aria-label',`${left} ${right}. Abrir o notch`);
+ let painted='';
+ function paint(spec){
+  const next=faceOf(...[].concat(spec)),html=faceHTML(next);
+  notch.style.setProperty('--closed',next.width);notch.style.setProperty('--line',next.line);
+  notch.dataset.tall=String(next.line>0);
+  face.setAttribute('aria-label',next.say+'. Abrir o notch');
+  if(html!==painted){painted=html;face.innerHTML=html;}
+  return next;
  }
  function paintFace(id,scenario){
-  let [left,right,tone,width]=FACES[id];
-  if(id==='music'&&scenario==='paused')right='pausada';
-  if(id==='music'&&scenario==='empty')[left,right]=['Nada tocando',''];
-  if(id==='usage'&&scenario==='warning')[right,tone]=['7% livre','#ec9caa'];
-  if(id==='day'&&scenario==='timers')[left,right,tone]=['Macarrão','3:12','#e6c18b'];
-  if(id==='make'&&scenario==='record')[left,right,tone]=['Gravando','0:07','#ec9caa'];
-  if(id==='agents'&&scenario==='waiting')[right,tone]=['te espera','#e6c18b'];
-  paint({left,right,tone,width});
+  const choice=FACES[id],[kind,options]=[].concat(typeof choice==='object'?choice[scenario]??choice.default:choice);
+  paint([kind,{time:TIMES[id],...options}]);
  }
  function setOpen(open){
   clearTimeout(openTimer);
@@ -74,7 +71,7 @@ export function mountStory(){
  }
  function playScene(){
   const scene=SCENES[sceneIndex];
-  paint(scene);home.dataset.mood=scene.mood;actor.say(scene.say);
+  home.dataset.mood=paint(scene.face).nib;actor.say(scene.say);
  }
  // As situações só se revezam no topo da página, com o notch fechado e depois da abertura.
  function rotate(){
@@ -143,7 +140,9 @@ export function mountStory(){
   setOpen(true);
  }));
  listen(window,'message',event=>{
-  if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='nook-demo-state')return;
+  if(event.origin!==location.origin||event.source!==frame.contentWindow||!event.data?.type?.startsWith('nook-demo-'))return;
+  if(event.data.type==='nook-demo-close'){setOpen(false);face.focus();return;}
+  if(event.data.height)notch.style.setProperty('--panel',event.data.height);
   // quem troca de aba dentro do painel vê o notch fechado acompanhar
   if(active&&FACES[event.data.screen])paintFace(event.data.screen,event.data.scenario);
  });
@@ -169,9 +168,9 @@ export function mountStory(){
   listen(button,'pointerenter',enter);listen(button,'pointerleave',leave);listen(button,'focus',enter);listen(button,'blur',leave);
  });
 
- setOpen(false);paint(SCENES[0]);activate(null);
+ setOpen(false);paint(SCENES[0].face);activate(null);
  document.fonts.ready.then(()=>{if(!disposed)schedule();});
- const stopIntro=runIntro({gsap,home,traveler,reduced,textMotion,onDone:()=>{textMotion.refresh();home.dataset.mood=SCENES[0].mood;rotate();schedule();}});
+ const stopIntro=runIntro({gsap,home,traveler,stage,paint,reduced,textMotion,onDone:()=>{textMotion.refresh();home.dataset.mood=paint(SCENES[0].face).nib;rotate();schedule();}});
  return ()=>{
   disposed=true;clearTimeout(openTimer);clearInterval(sceneTimer);stopIntro();actor.stop();textMotion.dispose();stopInteractions();stopDownloadMotion();cleanup.forEach(fn=>fn());
   if(raf)cancelAnimationFrame(raf);moodMotion?.kill();hoverMotions.forEach(motion=>motion.revert());
