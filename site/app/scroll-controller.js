@@ -8,6 +8,7 @@ import {installInteractionMotion,bindDialogMotion} from './product-motion';
 
 // O notch fechado de cada capítulo, no desenho novo: o que está acontecendo à esquerda, o número à direita.
 const FACES={
+ home:['14:32','24°','#c7b8ed',240],day:['Dia','2 abertas','#94d5b5',270],talk:['Nib','ouvindo','#c7b8ed',260],make:['Manhã','9:00','#c7b8ed',260],
  music:['Entre janelas','tocando','#c7b8ed',300],files:['Estante','3 itens','#c7b8ed',280],usage:['Claude','59% livre','#94d5b5',290],
  agents:['api · Claude','59% livre','#94d5b5',320],clipboard:['Copiado','git rebase','#c7b8ed',310],tools:['Foco','25:00','#94d5b5',260],
  system:['Memória','9,8 GB','#94d5b5',280],mole:['Limpeza','182 GB livres','#c7b8ed',320],approvals:['Claude pede','api','#e6c18b',340],
@@ -38,6 +39,8 @@ export function mountStory(){
   if(id==='music'&&scenario==='paused')right='pausada';
   if(id==='music'&&scenario==='empty')[left,right]=['Nada tocando',''];
   if(id==='usage'&&scenario==='warning')[right,tone]=['7% livre','#ec9caa'];
+  if(id==='day'&&scenario==='timers')[left,right,tone]=['Macarrão','3:12','#e6c18b'];
+  if(id==='make'&&scenario==='record')[left,right,tone]=['Gravando','0:07','#ec9caa'];
   if(id==='agents'&&scenario==='waiting')[right,tone]=['te espera','#e6c18b'];
   stage.querySelector('.story-left span').textContent=left;
   stage.querySelector('.story-right').textContent=right;

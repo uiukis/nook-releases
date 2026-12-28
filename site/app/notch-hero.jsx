@@ -8,6 +8,7 @@ import styles from './notch-hero.module.css';
 // Um Mac com o notch vivo: ele muda de largura com a situação, abre no painel de verdade e o Nib acompanha.
 const scenes = [
   { id: 'music', label: 'Música', width: 300, left: 'Entre janelas', right: 'tocando', tone: '#c7b8ed', mood: 'dance', say: 'Essa é boa.', screen: 'music' },
+  { id: 'track', label: 'Nova faixa', width: 330, left: 'Tocando agora', right: '', tone: '#c7b8ed', mood: 'dance', say: 'Opa, trocou!', track: ['Maré alta', 'Luma'], screen: 'music' },
   { id: 'agent', label: 'Agente', width: 330, left: 'api · Claude', right: '59% livre', tone: '#94d5b5', mood: 'working', say: 'Tô acompanhando.', screen: 'agents' },
   { id: 'ask', label: 'Permissão', width: 380, left: 'Claude pede', right: 'api', tone: '#e6c18b', mood: 'waiting', say: 'Precisa de você!', extra: 'npm run test -- --watch=false', screen: 'approvals' },
   { id: 'quota', label: 'Cota baixa', width: 300, left: 'Codex', right: '7% livre', tone: '#ec9caa', mood: 'worried', say: 'Tá acabando…', screen: 'usage', state: 'warning' },
@@ -77,12 +78,13 @@ export function NotchHero({ basePath }) {
     <div className={styles.screen} ref={screen}>
       <div className={styles.menubar} aria-hidden="true"><span>Finder&emsp;Arquivo&emsp;Editar</span><span>sex. 14:32</span></div>
 
-      <div className={'hero-notch ' + styles.notch} style={{ '--w': scene.width + 'px', '--h': scene.extra ? '84px' : '40px' }}>
+      <div className={'hero-notch ' + styles.notch} style={{ '--w': scene.width + 'px', '--h': scene.extra ? '84px' : scene.track ? '96px' : '40px' }}>
         <button type="button" className={styles.face} onClick={() => expand(true)} aria-label={`Abrir o notch: ${scene.left}, ${scene.right}`} aria-expanded={open} tabIndex={open ? -1 : 0}>
           <span className={styles.row} key={scene.id}>
             <span className={styles.left}><i style={{ borderColor: scene.tone }} />{scene.left}</span>
             <span className={styles.right} style={{ color: scene.tone }}>{scene.right}</span>
           </span>
+          {scene.track && <span className={styles.track} key="track"><i /><span><strong>{scene.track[0]}</strong><small>{scene.track[1]}</small></span></span>}
           {scene.extra && <span className={styles.extra}><code>{scene.extra}</code><b>Revisar</b></span>}
         </button>
         <div className={styles.panel}>

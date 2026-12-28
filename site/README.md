@@ -27,9 +27,9 @@ Também é possível executar **Sync release downloads → Run workflow** no Git
 
 ## Demonstração
 
-`public/preview/index.html` é uma simulação do painel redesenhado, com nove telas, os estados de cada uma e uma folha de ajustes simplificada. Ela é gerada por `node scripts/build-demo.mjs` a partir de `scripts/demo/`; não edite o HTML gerado. Os estados de erro, carregamento, vazio, permissões e ações são exemplos. Nenhuma conta é conectada e nenhum comando de sistema é executado. As diferenças de disponibilidade entre macOS e Windows estão descritas no site.
+`public/preview/index.html` é uma simulação do painel redesenhado, com as telas do app, os estados de cada uma e uma folha de ajustes simplificada. Ela é gerada por `node scripts/build-demo.mjs` a partir de `scripts/demo/`; não edite o HTML gerado. Os estados de erro, carregamento, vazio, permissões e ações são exemplos. Nenhuma conta é conectada e nenhum comando de sistema é executado. As diferenças de disponibilidade entre macOS e Windows estão descritas no site.
 
-`app/notch-hero.jsx` é o Mac do topo: um notch que muda de largura conforme a situação e abre na demonstração. O desenho do Nib está em `app/nib-draw.js`, igual ao aprovado na prévia do app. `app/landing.jsx` contém a landing e seus nove capítulos. O texto rola de um lado e uma tela de Mac fica parada do outro (`app/story.css`), com um único notch e um único iframe que nunca mudam de lugar. `app/nib-actor.js` é o único Nib da página: sai do topo, pula nas palavras dos títulos, abre o notch ao chegar e ocupa os lugares das seções seguintes. `app/scroll-controller.js` liga o capítulo na tela ao notch.
+`app/notch-hero.jsx` é o Mac do topo: um notch que muda de largura conforme a situação e abre na demonstração. O desenho do Nib está em `app/nib-draw.js`, igual ao aprovado na prévia do app. `app/landing.jsx` contém a landing e seus capítulos, um por item de `app/story-features.json`. O texto rola de um lado e uma tela de Mac fica parada do outro (`app/story.css`), com um único notch e um único iframe que nunca mudam de lugar. `app/nib-actor.js` é o único Nib da página: sai do topo, pula nas palavras dos títulos, abre o notch ao chegar e ocupa os lugares das seções seguintes. `app/scroll-controller.js` liga o capítulo na tela ao notch.
 
 
 ## Direção visual e recursos

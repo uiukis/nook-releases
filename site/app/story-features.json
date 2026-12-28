@@ -29,6 +29,52 @@
     ]
   },
   {
+    "id": "home",
+    "label": "Início",
+    "title": "O dia inteiro numa olhada.",
+    "text": "A hora, a previsão, o que vem a seguir, a música e os avisos que você perdeu. É a primeira coisa que aparece quando o notch abre.",
+    "details": [
+      "Clima da sua cidade, agora e nas próximas horas",
+      "Avisos guardados até você ver"
+    ],
+    "win": "Igual no Windows. As reuniões do calendário aparecem só no Mac.",
+    "states": [
+      [
+        "default",
+        "Dia cheio"
+      ],
+      [
+        "free",
+        "Dia livre"
+      ]
+    ]
+  },
+  {
+    "id": "day",
+    "label": "Dia",
+    "title": "Escreva do jeito que você fala.",
+    "text": "“Ligar pro João em 20 min” vira lembrete. “Beber água 8x” vira hábito. O que você precisa fazer hoje fica a um passar de mouse.",
+    "details": [
+      "Tarefas, hábitos e lembretes",
+      "Vários timers ao mesmo tempo, com nome"
+    ],
+    "win": "Igual no Mac e no Windows. Tudo fica guardado no seu computador.",
+    "states": [
+      [
+        "default",
+        "Tarefas e hábitos"
+      ],
+      [
+        "reminders",
+        "Lembretes"
+      ],
+      [
+        "timers",
+        "Vários timers"
+      ]
+    ]
+  },
+  {
     "id": "files",
     "label": "Estante",
     "title": "Soltou. Guardou. Achou.",
@@ -116,6 +162,85 @@
     ]
   },
   {
+    "id": "approvals",
+    "label": "Permissões",
+    "title": "Você decide. Com o contexto na mão.",
+    "text": "O Claude Code pediu permissão? Leia o comando, confira o projeto e permita, negue ou continue no terminal.",
+    "details": [
+      "Comando e contexto completos",
+      "Pedidos sensíveis em destaque"
+    ],
+    "win": "Disponível em Mac e Windows. O notch fechado não aprova comandos.",
+    "states": [
+      [
+        "default",
+        "Pedido pendente"
+      ],
+      [
+        "risk",
+        "Pedido sensível"
+      ],
+      [
+        "empty",
+        "Nada pendente"
+      ]
+    ]
+  },
+  {
+    "id": "talk",
+    "label": "Nib",
+    "title": "Fala com o Nib. Ele resolve.",
+    "text": "Peça por voz ou por escrito: abrir um app, marcar um lembrete, traduzir o texto que você selecionou, deixar uma mensagem pronta no WhatsApp.",
+    "details": [
+      "A voz é entendida no próprio computador",
+      "As respostas da IA usam a sua chave da Anthropic"
+    ],
+    "win": "Mac e Windows. Diga “Ei, Nib” ou use o atalho. O Nook escreve a mensagem, e quem envia é você.",
+    "states": [
+      [
+        "default",
+        "Conversa"
+      ],
+      [
+        "voice",
+        "Por voz"
+      ],
+      [
+        "text",
+        "Texto selecionado"
+      ],
+      [
+        "whats",
+        "WhatsApp"
+      ]
+    ]
+  },
+  {
+    "id": "make",
+    "label": "Criar",
+    "title": "Um botão faz a manhã inteira.",
+    "text": "Junte passos numa rotina e deixe rodar na hora certa. Organize ideias num mapa mental ou grave a tela sem abrir outro programa.",
+    "details": [
+      "Rotinas na hora marcada ou num clique",
+      "Mapa mental e gravação da tela"
+    ],
+    "win": "Igual no Mac e no Windows.",
+    "states": [
+      [
+        "default",
+        "Rotina"
+      ],
+      [
+        "map",
+        "Mapa mental"
+      ],
+      [
+        "record",
+        "Gravar a tela"
+      ]
+    ]
+  },
+  {
     "id": "clipboard",
     "label": "Histórico",
     "title": "Copiou de novo? Não precisa.",
@@ -173,16 +298,20 @@
     "id": "system",
     "label": "Sistema",
     "title": "Quando o computador pede um respiro.",
-    "text": "Confira a memória, o consumo e os processos. Fica mais fácil entender o que está pesando no seu dia.",
+    "text": "Confira a memória, a placa de vídeo, os discos e a rede. E mexa no que importa ali mesmo: volume de cada programa, modo de energia e modo jogo.",
     "details": [
-      "Memória e processos",
-      "CPU e ações por aplicativo no Mac"
+      "Processador, memória, placa de vídeo, discos e rede",
+      "Volume por programa, energia e modo jogo"
     ],
-    "win": "No Windows, leitura de memória e processos. Nada é encerrado automaticamente.",
+    "win": "No Windows, nenhum programa é encerrado automaticamente.",
     "states": [
       [
         "default",
         "Tudo tranquilo"
+      ],
+      [
+        "controls",
+        "Controles"
       ],
       [
         "warning",
@@ -197,46 +326,21 @@
   {
     "id": "mole",
     "label": "Limpeza",
-    "title": "Um pouco mais de espaço pra você.",
-    "text": "No Mac, encontre as ações do Mole e veja como está o disco. Você revisa o que vai acontecer e continua no terminal.",
+    "title": "Faxina sem sair do notch.",
+    "text": "Veja o que vai sair e quanto espaço volta. Confirmou, o Nook limpa ali mesmo, sem abrir o terminal.",
     "details": [
-      "Oito ações do Mole no Mac",
-      "Confirmação antes de alterar dados"
+      "Prévia antes, confirmação sempre",
+      "Pastas grandes, instaladores e o que abre com o sistema"
     ],
-    "win": "No Windows, a aba Armazenamento abre as ferramentas nativas do sistema.",
+    "win": "No Mac, a limpeza usa o Mole. No Windows, o próprio Nook faz.",
     "states": [
       [
         "default",
-        "Mole conectado"
+        "Prévia da limpeza"
       ],
       [
-        "missing",
-        "Sem o Mole"
-      ]
-    ]
-  },
-  {
-    "id": "approvals",
-    "label": "Permissões",
-    "title": "Você decide. Com o contexto na mão.",
-    "text": "O Claude Code pediu permissão? Leia o comando, confira o projeto e permita, negue ou continue no terminal.",
-    "details": [
-      "Comando e contexto completos",
-      "Pedidos sensíveis em destaque"
-    ],
-    "win": "Disponível em Mac e Windows. O notch fechado não aprova comandos.",
-    "states": [
-      [
-        "default",
-        "Pedido pendente"
-      ],
-      [
-        "risk",
-        "Pedido sensível"
-      ],
-      [
-        "empty",
-        "Nada pendente"
+        "disk",
+        "O que ocupa espaço"
       ]
     ]
   }

@@ -1,5 +1,5 @@
 /* ---------- o painel dentro da página ---------- */
-const SCREENS={music:'music',files:'shelf',usage:'usage',agents:'agents',clipboard:'clip',tools:'tools',system:'sys',mole:'mole',approvals:'approval'};
+const SCREENS={home:'home',day:'day',talk:'talk',make:'make',music:'music',files:'shelf',usage:'usage',agents:'agents',clipboard:'clip',tools:'tools',system:'sys',mole:'mole',approvals:'approval'};
 const BACK=Object.fromEntries(Object.entries(SCREENS).map(([a,b])=>[b,a]));
 const allClips=D.clips.slice(), allFiles=D.files.slice(), allProcs=D.procs.slice();
 let scenario='default', settings=false;
@@ -13,7 +13,7 @@ function apply(screen,value){
   scenario=value||'default';
   const tab=SCREENS[screen]||'music';
   S.tab=tab;S.topic=tab;S.variant='normal';
-  D.playing=true;D.lyrics=false;D.clips=allClips.slice();D.files=allFiles.slice();D.procs=allProcs.slice();D.query='';D.clip=0;D.sess=0;D.multi=false;
+  D.playing=true;D.lyrics=false;D.clips=allClips.slice();D.files=allFiles.slice();D.procs=allProcs.slice();D.query='';D.clip=0;D.sess=0;D.multi=false;D.cleaned=D.sure=D.recording=D.ran=D.asked2=false;
   const v=scenario;
   if(tab==='music'){if(v==='paused')D.playing=false;if(v==='lyrics')D.lyrics=true;if(v==='empty')S.variant='empty'}
   if(tab==='shelf'){if(v==='drop')S.variant='drag';if(v==='empty')S.variant='empty';if(v==='capture')D.files=[...allFiles.slice(0,2),['Nova captura.png','PNG','24 h']]}
@@ -23,13 +23,14 @@ function apply(screen,value){
   if(tab==='clip'){if(v==='image')D.clip=4;if(v==='empty')D.clips=[];if(v==='disabled')S.variant='off'}
   if(tab==='tools')S.variant=v==='empty'?'noevent':'normal';
   if(tab==='sys'){if(v==='warning')S.variant='pressure';if(v==='empty')D.procs=[]}
-  if(tab==='mole'&&v==='missing')S.variant='missing';
+  if(tab==='sys'&&v==='controls')S.variant='controls';
+  if(['home','day','talk','make','mole'].includes(tab)&&v!=='default')S.variant=v;
   if(tab==='approval')S.variant={risk:'risky',empty:'empty'}[v]||'normal';
 }
 const MAIN_TABS=[['music','Música'],['agents','Agentes'],['usage','Cotas'],['shelf','Estante']];
-const SUB_TABS={clip:'Histórico',tools:'Ferramentas',sys:'Sistema',mole:'Limpeza',approval:'Permissão',more:'Mais'};
+const SUB_TABS={home:'Início',day:'Dia',talk:'Nib',make:'Criar',clip:'Histórico',tools:'Ferramentas',sys:'Sistema',mole:'Limpeza',approval:'Permissão',more:'Mais'};
 let armT2,lastIndex=0;
-const TAB_ORDER=['music','agents','usage','shelf','clip','tools','sys','mole','approval','more'];
+const TAB_ORDER=['music','agents','usage','shelf','clip','tools','sys','mole','approval','home','day','talk','make','more'];
 /* o conteúdo entra pelo lado da aba e os blocos chegam um depois do outro */
 function enter(side){
   const pane=document.querySelector('#notch .pane');
