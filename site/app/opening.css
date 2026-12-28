@@ -1,14 +1,8 @@
-.intro-overlay{position:fixed;inset:0;z-index:100;background:#151618;overflow:hidden;animation:intro-failsafe 1ms 8s forwards}
-.intro-overlay[hidden]{display:none!important}.intro-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#151618}
-.skip-intro{position:absolute;right:max(28px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d6c5f63b;border-radius:10px;background:#201c27;color:#e2d8f2;font-size:12px}
+.intro-overlay{position:fixed;inset:0;z-index:100;background:#100e1f;overflow:hidden;animation:intro-failsafe 1ms 8s forwards}
+.intro-overlay[hidden]{display:none!important}
+.skip-intro{position:absolute;right:max(28px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d6c5f63b;border-radius:10px;background:#201c27;color:#e2d8f2;font-size:14px}
 .skip-intro:hover{background:#30263e}.skip-intro:focus-visible{outline:2px solid #d6c5f6;outline-offset:4px}
-.download-meta{display:flex;justify-content:center;gap:24px;padding-top:18px;font-size:11px;color:var(--muted)}.download-meta a:hover{color:var(--accent)}
-.mobile-chapter-next{bottom:18px}.nib-home:disabled{cursor:default}.chapter-nav a{min-height:36px}
-.hero-compatibility{display:flex;gap:16px;font-size:12px}.hero-compatibility span{display:inline-flex;align-items:center;gap:6px}
-.text-action{display:inline-flex;align-items:center;gap:10px}.text-action svg{order:1}.download-dialog{font-family:Instrument,Arial,sans-serif}
 @keyframes intro-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
-@media(max-width:760px){.scroll-story .site-header{height:118px;padding-top:34px}.skip-intro{right:20px;bottom:22px}.mobile-chapter-next{bottom:18px}.chapter-details{padding-bottom:26px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro-overlay,.intro-notch{display:none!important}}
 /* a nova abertura: unidades de uma tela 1920 x 1080 reduzidas por --s */
 .intro-stage{position:absolute;inset:0;pointer-events:none;--s:.5}
 .intro-glow{position:absolute;left:50%;top:calc(var(--top) + 640px * var(--s));width:calc(1000px * var(--s));height:calc(520px * var(--s));transform:translate(-50%,-50%);background:radial-gradient(closest-side,#c7b8ed2b,transparent);opacity:0}
@@ -35,6 +29,8 @@ body[data-intro=playing] .nib-traveler,body[data-intro=preparing] .nib-traveler{
 body[data-intro=preparing] .nib-traveler{opacity:0}
 /* o notch do topo só mostra o conteúdo depois que o da abertura chega nele */
 body:not([data-intro=done]) .hero-notch{visibility:hidden}
-
 /* grande, o halo do Nib encostaria na borda de baixo do desenho: esmaece antes */
 body[data-intro=playing] .nib-traveler canvas{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.intro-notch{will-change:width,height}
+@media(max-width:760px){.skip-intro{right:20px;bottom:22px}}
+@media(prefers-reduced-motion:reduce){.intro-overlay,.intro-notch{display:none!important}}

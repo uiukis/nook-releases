@@ -29,14 +29,17 @@ Também é possível executar **Sync release downloads → Run workflow** no Git
 
 `public/preview/index.html` é uma simulação do painel redesenhado, com as telas do app, os estados de cada uma e uma folha de ajustes simplificada. Ela é gerada por `node scripts/build-demo.mjs` a partir de `scripts/demo/`; não edite o HTML gerado. Os estados de erro, carregamento, vazio, permissões e ações são exemplos. Nenhuma conta é conectada e nenhum comando de sistema é executado. As diferenças de disponibilidade entre macOS e Windows estão descritas no site.
 
-`app/notch-hero.jsx` é o Mac do topo: um notch que muda de largura conforme a situação e abre na demonstração. O desenho do Nib está em `app/nib-draw.js`, igual ao aprovado na prévia do app. `app/landing.jsx` contém a landing e seus capítulos, um por item de `app/story-features.json`. O texto rola de um lado e uma tela de Mac fica parada do outro (`app/story.css`), com um único notch e um único iframe que nunca mudam de lugar. `app/nib-actor.js` é o único Nib da página: sai do topo, pula nas palavras dos títulos, abre o notch ao chegar e ocupa os lugares das seções seguintes. `app/scroll-controller.js` liga o capítulo na tela ao notch.
+A página é um dia. `app/day.jsx` monta um palco do tamanho da janela que fica parado enquanto a rolagem passa: a barra de menus, um único notch com um único iframe, a paisagem e os textos. `app/moments.js` lista os cinco momentos (hora, título e recursos de cada um) e `app/story-features.json` guarda o texto de cada recurso. A trilha invisível `.day-track` dá a altura da rolagem e os endereços `#chapter-*`.
 
+`app/scroll-controller.js` liga a posição da rolagem ao notch, ao momento e às situações do topo. `app/nib-actor.js` é o único Nib da página: sai do topo, pula nas palavras dos títulos e ocupa os lugares das seções seguintes. O desenho dele está em `app/nib-draw.js`, igual ao aprovado na prévia do app.
 
-## Direção visual e recursos
+Um recurso novo precisa de entrada em `story-features.json`, `moments.js`, `FACES` (`scroll-controller.js`) e na lista `DAY` do `nib-actor.js`. O campo `tag` marca o que é premium ou ainda não saiu: quando a versão com essas novidades for publicada, tire as marcas "Na próxima versão", as marcas `soon` de `app/everything.jsx` e a frase sobre a próxima versão.
 
-O design aprovado combina a composição da primeira proposta com o fundo carvão da terceira e o lilás `#d6c5f6` da primeira. O Nib pequeno ocupa o palco inicial; as funcionalidades aparecem no notch dentro de cada seção conforme a página é percorrida. Cada capítulo tem situações de exemplo e controles reais da simulação.
+## Direção visual
 
-Bricolage Grotesque e Instrument Sans são locais, sob OFL em `public/fonts/`. Manrope e o papel de parede anterior permanecem como recursos do projeto. O logotipo e os desenhos do Nib fazem parte da identidade do Nook. Veja também os avisos de terceiros na raiz.
+A luz muda com a hora. As cores do céu, do sol e das quatro serras são variáveis por `data-moment` em `app/day.css`; as serras estão em `app/ridges.js`. Depois da noite vêm a Órbita (noite), o Nib (lilás `#d6c5f6`), os planos e os sistemas (claro) e o final, que amanhece de novo.
+
+Bricolage Grotesque e Instrument Sans são locais, sob OFL em `public/fonts/`. O logotipo e os desenhos do Nib fazem parte da identidade do Nook. Veja também os avisos de terceiros na raiz.
 
 ## Abertura em HyperFrames
 

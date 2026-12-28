@@ -1,347 +1,300 @@
 [
-  {
-    "id": "music",
-    "label": "Música",
-    "title": "O próximo play está logo ali.",
-    "text": "Troque de faixa, ajuste o volume e volte para o que estava fazendo. Sem caçar a janela do player.",
-    "details": [
-      "Player, posição e volume",
-      "Letras e saída de áudio no Mac"
-    ],
-    "win": "No Windows, controles de mídia dos players compatíveis.",
-    "states": [
-      [
-        "default",
-        "Tocando agora"
-      ],
-      [
-        "paused",
-        "Em pausa"
-      ],
-      [
-        "lyrics",
-        "Com letra"
-      ],
-      [
-        "empty",
-        "Sem música"
-      ]
-    ]
-  },
-  {
-    "id": "home",
-    "label": "Início",
-    "title": "O dia inteiro numa olhada.",
-    "text": "A hora, a previsão, o que vem a seguir, a música e os avisos que você perdeu. É a primeira coisa que aparece quando o notch abre.",
-    "details": [
-      "Clima da sua cidade, agora e nas próximas horas",
-      "Avisos guardados até você ver"
-    ],
-    "win": "Igual no Windows. As reuniões do calendário aparecem só no Mac.",
-    "states": [
-      [
-        "default",
-        "Dia cheio"
-      ],
-      [
-        "free",
-        "Dia livre"
-      ]
-    ]
-  },
-  {
-    "id": "day",
-    "label": "Dia",
-    "title": "Escreva do jeito que você fala.",
-    "text": "“Ligar pro João em 20 min” vira lembrete. “Beber água 8x” vira hábito. O que você precisa fazer hoje fica a um passar de mouse.",
-    "details": [
-      "Tarefas, hábitos e lembretes",
-      "Vários timers ao mesmo tempo, com nome"
-    ],
-    "win": "Igual no Mac e no Windows. Tudo fica guardado no seu computador.",
-    "states": [
-      [
-        "default",
-        "Tarefas e hábitos"
-      ],
-      [
-        "reminders",
-        "Lembretes"
-      ],
-      [
-        "timers",
-        "Vários timers"
-      ]
-    ]
-  },
-  {
-    "id": "files",
-    "label": "Estante",
-    "title": "Soltou. Guardou. Achou.",
-    "text": "Aquele PDF, uma captura, a imagem que você vai mandar. Arraste para o notch e tenha tudo à mão, sem mover os originais.",
-    "details": [
-      "Arraste de entrada e saída",
-      "Prévia e acesso aos arquivos"
-    ],
-    "win": "No Windows, abra os arquivos ou encontre-os no Explorer.",
-    "states": [
-      [
-        "default",
-        "Com arquivos"
-      ],
-      [
-        "drop",
-        "Soltando arquivo"
-      ],
-      [
-        "capture",
-        "Nova captura"
-      ],
-      [
-        "empty",
-        "Vazia"
-      ]
-    ]
-  },
-  {
-    "id": "usage",
-    "label": "Cotas",
-    "title": "Saiba quanto ainda dá pra criar.",
-    "text": "Suas janelas de uso, o próximo horário de renovação e aquela conta que está perto do limite. Em uma olhada.",
-    "details": [
-      "Claude, Codex, Grok Build e Antigravity",
-      "Limites, renovação e histórico"
-    ],
-    "win": "No Windows, a cota do Claude usa o login do Claude Code; o histórico é só do Mac.",
-    "states": [
-      [
-        "default",
-        "Uso das contas"
-      ],
-      [
-        "warning",
-        "Perto do limite"
-      ],
-      [
-        "error",
-        "Falha de leitura"
-      ],
-      [
-        "loading",
-        "Atualizando"
-      ]
-    ]
-  },
-  {
-    "id": "agents",
-    "label": "Agentes",
-    "title": "Deixa trabalhando. O Nook avisa.",
-    "text": "Veja o que o Codex está fazendo, quando o Claude precisa de você e qual projeto acabou de ficar pronto.",
-    "details": [
-      "Atividade e contexto por projeto",
-      "Trabalhando, esperando e concluído"
-    ],
-    "win": "Mac e Windows acompanham Claude Code, Codex, Grok Build e Antigravity.",
-    "states": [
-      [
-        "default",
-        "Trabalhando"
-      ],
-      [
-        "waiting",
-        "Esperando você"
-      ],
-      [
-        "done",
-        "Tudo pronto"
-      ],
-      [
-        "empty",
-        "Sem sessões"
-      ]
-    ]
-  },
-  {
-    "id": "approvals",
-    "label": "Permissões",
-    "title": "Você decide. Com o contexto na mão.",
-    "text": "O Claude Code pediu permissão? Leia o comando, confira o projeto e permita, negue ou continue no terminal.",
-    "details": [
-      "Comando e contexto completos",
-      "Pedidos sensíveis em destaque"
-    ],
-    "win": "Disponível em Mac e Windows. O notch fechado não aprova comandos.",
-    "states": [
-      [
-        "default",
-        "Pedido pendente"
-      ],
-      [
-        "risk",
-        "Pedido sensível"
-      ],
-      [
-        "empty",
-        "Nada pendente"
-      ]
-    ]
-  },
-  {
-    "id": "talk",
-    "label": "Nib",
-    "title": "Fala com o Nib. Ele resolve.",
-    "text": "Peça por voz ou por escrito: abrir um app, marcar um lembrete, traduzir o texto que você selecionou, deixar uma mensagem pronta no WhatsApp.",
-    "details": [
-      "A voz é entendida no próprio computador",
-      "As respostas da IA usam a sua chave da Anthropic"
-    ],
-    "win": "Mac e Windows. Diga “Ei, Nib” ou use o atalho. O Nook escreve a mensagem, e quem envia é você.",
-    "states": [
-      [
-        "default",
-        "Conversa"
-      ],
-      [
-        "voice",
-        "Por voz"
-      ],
-      [
-        "text",
-        "Texto selecionado"
-      ],
-      [
-        "whats",
-        "WhatsApp"
-      ]
-    ]
-  },
-  {
-    "id": "make",
-    "label": "Criar",
-    "title": "Um botão faz a manhã inteira.",
-    "text": "Junte passos numa rotina e deixe rodar na hora certa. Organize ideias num mapa mental ou grave a tela sem abrir outro programa.",
-    "details": [
-      "Rotinas na hora marcada ou num clique",
-      "Mapa mental e gravação da tela"
-    ],
-    "win": "Igual no Mac e no Windows.",
-    "states": [
-      [
-        "default",
-        "Rotina"
-      ],
-      [
-        "map",
-        "Mapa mental"
-      ],
-      [
-        "record",
-        "Gravar a tela"
-      ]
-    ]
-  },
-  {
-    "id": "clipboard",
-    "label": "Histórico",
-    "title": "Copiou de novo? Não precisa.",
-    "text": "Encontre no histórico, confira a prévia e use mais uma vez. Um lugar para voltar àquilo que você acabou de copiar.",
-    "details": [
-      "Busca, prévia e copiar novamente",
-      "Textos, imagens e cores no Mac"
-    ],
-    "win": "No Windows, histórico de textos em memória. A captura começa quando você ativa.",
-    "states": [
-      [
-        "default",
-        "Histórico"
-      ],
-      [
-        "image",
-        "Imagem"
-      ],
-      [
-        "empty",
-        "Vazio"
-      ],
-      [
-        "disabled",
-        "Desativado"
-      ]
-    ]
-  },
-  {
-    "id": "tools",
-    "label": "Foco",
-    "title": "Um tempo só pra fazer acontecer.",
-    "text": "Escolha um tempo de foco e vá. O contador fica por perto, sem virar mais uma janela pedindo atenção.",
-    "details": [
-      "Timer com pausa e retomada",
-      "Calendário e avisos do terminal no Mac"
-    ],
-    "win": "Windows tem timer de foco e atalho para o Relógio.",
-    "states": [
-      [
-        "default",
-        "Hora de focar"
-      ],
-      [
-        "calendar",
-        "Calendário"
-      ],
-      [
-        "empty",
-        "Agenda livre"
-      ]
-    ]
-  },
-  {
-    "id": "system",
-    "label": "Sistema",
-    "title": "Quando o computador pede um respiro.",
-    "text": "Confira a memória, a placa de vídeo, os discos e a rede. E mexa no que importa ali mesmo: volume de cada programa, modo de energia e modo jogo.",
-    "details": [
-      "Processador, memória, placa de vídeo, discos e rede",
-      "Volume por programa, energia e modo jogo"
-    ],
-    "win": "No Windows, nenhum programa é encerrado automaticamente.",
-    "states": [
-      [
-        "default",
-        "Tudo tranquilo"
-      ],
-      [
-        "controls",
-        "Controles"
-      ],
-      [
-        "warning",
-        "Memória cheia"
-      ],
-      [
-        "empty",
-        "Sem processos"
-      ]
-    ]
-  },
-  {
-    "id": "mole",
-    "label": "Limpeza",
-    "title": "Faxina sem sair do notch.",
-    "text": "Veja o que vai sair e quanto espaço volta. Confirmou, o Nook limpa ali mesmo, sem abrir o terminal.",
-    "details": [
-      "Prévia antes, confirmação sempre",
-      "Pastas grandes, instaladores e o que abre com o sistema"
-    ],
-    "win": "No Mac, a limpeza usa o Mole. No Windows, o próprio Nook faz.",
-    "states": [
-      [
-        "default",
-        "Prévia da limpeza"
-      ],
-      [
-        "disk",
-        "O que ocupa espaço"
-      ]
-    ]
-  }
+ {
+  "id": "home",
+  "label": "Início",
+  "title": "O dia inteiro numa olhada.",
+  "text": "A hora, a previsão, o que vem a seguir, a música e os avisos que você perdeu. É a primeira coisa que aparece quando o notch abre.",
+  "states": [
+   [
+    "default",
+    "Dia cheio"
+   ],
+   [
+    "free",
+    "Dia livre"
+   ]
+  ],
+  "note": "Igual no Mac e no Windows. As reuniões do calendário aparecem só no Mac.",
+  "tag": "Na próxima versão"
+ },
+ {
+  "id": "day",
+  "label": "Dia",
+  "title": "Escreva do jeito que você fala.",
+  "text": "“Ligar pro João em 20 min” vira lembrete. “Beber água 8x” vira hábito. O que você precisa fazer hoje fica a um passar de mouse.",
+  "states": [
+   [
+    "default",
+    "Tarefas e hábitos"
+   ],
+   [
+    "reminders",
+    "Lembretes"
+   ],
+   [
+    "timers",
+    "Vários timers"
+   ]
+  ],
+  "note": "Igual no Mac e no Windows. Tudo fica guardado no seu computador.",
+  "tag": "Na próxima versão"
+ },
+ {
+  "id": "make",
+  "label": "Criar",
+  "title": "Um botão faz a manhã inteira.",
+  "text": "Junte passos numa rotina e deixe rodar na hora certa. Organize ideias num mapa mental ou grave a tela sem abrir outro programa.",
+  "states": [
+   [
+    "default",
+    "Rotina"
+   ],
+   [
+    "map",
+    "Mapa mental"
+   ],
+   [
+    "record",
+    "Gravar a tela"
+   ]
+  ],
+  "note": "Igual no Mac e no Windows.",
+  "tag": "Premium, em breve"
+ },
+ {
+  "id": "agents",
+  "label": "Agentes",
+  "title": "Deixa trabalhando. O Nook avisa.",
+  "text": "Veja o que o Codex está fazendo, quando o Claude precisa de você e qual projeto acabou de ficar pronto.",
+  "states": [
+   [
+    "default",
+    "Trabalhando"
+   ],
+   [
+    "waiting",
+    "Esperando você"
+   ],
+   [
+    "done",
+    "Tudo pronto"
+   ],
+   [
+    "empty",
+    "Sem sessões"
+   ]
+  ],
+  "note": "Claude Code, Codex, Grok Build e Antigravity, no Mac e no Windows."
+ },
+ {
+  "id": "approvals",
+  "label": "Permissões",
+  "title": "Você decide. Com o contexto na mão.",
+  "text": "O Claude Code pediu permissão? Leia o comando, confira o projeto e permita, negue ou continue no terminal.",
+  "states": [
+   [
+    "default",
+    "Pedido pendente"
+   ],
+   [
+    "risk",
+    "Pedido sensível"
+   ],
+   [
+    "empty",
+    "Nada pendente"
+   ]
+  ],
+  "note": "Disponível em Mac e Windows. O notch fechado não aprova comandos."
+ },
+ {
+  "id": "usage",
+  "label": "Cotas",
+  "title": "Saiba quanto ainda dá pra criar.",
+  "text": "Suas janelas de uso, o próximo horário de renovação e aquela conta que está perto do limite. Em uma olhada.",
+  "states": [
+   [
+    "default",
+    "Uso das contas"
+   ],
+   [
+    "warning",
+    "Perto do limite"
+   ],
+   [
+    "error",
+    "Falha de leitura"
+   ],
+   [
+    "loading",
+    "Atualizando"
+   ]
+  ],
+  "note": "Claude, Codex, Grok Build e Antigravity. O histórico é só do Mac."
+ },
+ {
+  "id": "files",
+  "label": "Estante",
+  "title": "Soltou. Guardou. Achou.",
+  "text": "Aquele PDF, uma captura, a imagem que você vai mandar. Arraste para o notch e tenha tudo à mão, sem mover os originais.",
+  "states": [
+   [
+    "default",
+    "Com arquivos"
+   ],
+   [
+    "drop",
+    "Soltando arquivo"
+   ],
+   [
+    "capture",
+    "Nova captura"
+   ],
+   [
+    "empty",
+    "Vazia"
+   ]
+  ],
+  "note": "No Windows, abra os arquivos ou encontre-os no Explorer."
+ },
+ {
+  "id": "clipboard",
+  "label": "Histórico",
+  "title": "Copiou de novo? Não precisa.",
+  "text": "Encontre no histórico, confira a prévia e use mais uma vez. Um lugar para voltar àquilo que você acabou de copiar.",
+  "states": [
+   [
+    "default",
+    "Histórico"
+   ],
+   [
+    "image",
+    "Imagem"
+   ],
+   [
+    "empty",
+    "Vazio"
+   ],
+   [
+    "disabled",
+    "Desativado"
+   ]
+  ],
+  "note": "Textos, imagens e cores no Mac. No Windows, textos, e só depois que você ativa."
+ },
+ {
+  "id": "talk",
+  "label": "Nib",
+  "title": "Fala com o Nib. Ele resolve.",
+  "text": "Peça por voz ou por escrito: abrir um app, marcar um lembrete, traduzir o texto que você selecionou, deixar uma mensagem pronta no WhatsApp.",
+  "states": [
+   [
+    "default",
+    "Conversa"
+   ],
+   [
+    "voice",
+    "Por voz"
+   ],
+   [
+    "text",
+    "Texto selecionado"
+   ],
+   [
+    "whats",
+    "WhatsApp"
+   ]
+  ],
+  "note": "A voz é entendida no próprio computador. O Nook escreve a mensagem, e quem envia é você.",
+  "tag": "Premium, em breve"
+ },
+ {
+  "id": "music",
+  "label": "Música",
+  "title": "O próximo play está logo ali.",
+  "text": "Troque de faixa, ajuste o volume e volte para o que estava fazendo. Sem caçar a janela do player.",
+  "states": [
+   [
+    "default",
+    "Tocando agora"
+   ],
+   [
+    "paused",
+    "Em pausa"
+   ],
+   [
+    "lyrics",
+    "Com letra"
+   ],
+   [
+    "empty",
+    "Sem música"
+   ]
+  ],
+  "note": "Letra e saída de áudio só no Mac. No Windows, funciona com os players compatíveis."
+ },
+ {
+  "id": "tools",
+  "label": "Foco",
+  "title": "Um tempo só pra fazer acontecer.",
+  "text": "Escolha um tempo de foco e vá. O contador fica por perto, sem virar mais uma janela pedindo atenção.",
+  "states": [
+   [
+    "default",
+    "Hora de focar"
+   ],
+   [
+    "calendar",
+    "Calendário"
+   ],
+   [
+    "empty",
+    "Agenda livre"
+   ]
+  ],
+  "note": "Calendário e avisos do terminal no Mac. No Windows, timer de foco e atalho para o Relógio."
+ },
+ {
+  "id": "system",
+  "label": "Sistema",
+  "title": "Quando o computador pede um respiro.",
+  "text": "Confira a memória, a placa de vídeo, os discos e a rede. E mexa no que importa ali mesmo: volume de cada programa, modo de energia e modo jogo.",
+  "states": [
+   [
+    "default",
+    "Tudo tranquilo"
+   ],
+   [
+    "controls",
+    "Controles"
+   ],
+   [
+    "warning",
+    "Memória cheia"
+   ],
+   [
+    "empty",
+    "Sem processos"
+   ]
+  ],
+  "note": "No Windows, nenhum programa é encerrado automaticamente."
+ },
+ {
+  "id": "mole",
+  "label": "Limpeza",
+  "title": "Faxina sem sair do notch.",
+  "text": "Veja o que vai sair e quanto espaço volta. Confirmou, o Nook limpa ali mesmo, sem abrir o terminal.",
+  "states": [
+   [
+    "default",
+    "Prévia da limpeza"
+   ],
+   [
+    "disk",
+    "O que ocupa espaço"
+   ]
+  ],
+  "note": "No Mac, a limpeza usa o Mole. No Windows, o próprio Nook faz.",
+  "tag": "Premium, em breve"
+ }
 ]
