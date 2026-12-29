@@ -1,18 +1,21 @@
-/* A abertura é a própria página de madrugada: a noite passa, o relógio corre e o dia nasce na paisagem do topo. */
-.intro-overlay{position:fixed;inset:0;z-index:100;overflow:hidden;color:#fff;animation:intro-failsafe 1ms 8s forwards}
-.intro-overlay[hidden]{display:none!important}
-.intro-night{position:absolute;inset:0;background:#0c0b1c}
-.intro-clock{position:absolute;left:max(56px,(100% - 1360px)/2);bottom:112px;font:800 clamp(92px,min(17vw,31svh),260px)/.87 var(--display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-.skip-intro{position:absolute;right:max(28px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:#0006;color:#fff;font-size:14px}
+/* A abertura é a própria página de madrugada. A noite é uma camada por cima da paisagem do amanhecer e só
+   muda de opacidade: o navegador não repinta a tela inteira a cada quadro e nada é trocado no fim. */
+.intro-sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.intro-glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(70% 40% at 62% 46%,#ffb27a,#ff8f8a77 45%,transparent 78%)}
+body[data-intro=done] .intro-sky[hidden]{display:none}
+body:not([data-intro=done]) .nib-home canvas{visibility:hidden}
+.intro-overlay{position:fixed;inset:0;z-index:100;pointer-events:none}
+.intro-overlay[hidden]{display:none}
+.skip-intro{pointer-events:auto;position:absolute;right:max(28px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:#0006;color:#fff;font-size:14px}
 .skip-intro:hover{background:#000a}.skip-intro:focus-visible{outline:2px solid #fff;outline-offset:4px}
-@keyframes intro-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
-/* o amanhecer é mais lento que a troca de luz da rolagem */
-body[data-intro=preparing] .day-stage,body[data-intro=preparing] .day-stage *{transition:none!important}
-body[data-intro=playing] .day-stage{transition-duration:1.9s}body[data-intro=playing] .day-stage .stars{transition-duration:1.3s}
-body[data-intro=playing] .day-stage .sun{transition:none}
-body:not([data-intro=done]) .timeline{opacity:0}.timeline{transition:opacity .4s}
-/* o Nib da abertura passa na frente da noite */
+/* tudo começa escondido já no HTML, antes de o código carregar; se ele falhar, aparece sozinho */
+body:not([data-intro=done]) :is(.hero-copy,.site-header,.timeline,.hero-notch){opacity:0;transition:none;animation:intro-failsafe 1ms 8s forwards}
+@keyframes intro-failsafe{to{opacity:1}}
+/* a câmera começa olhando para o céu, com as serras lá embaixo */
+body:not([data-intro=done]) .landscape .ridges{transform:translateY(50%)}
+.intro-sky .stars{height:185%}
+body:not([data-intro=done]) .story-notch{transform-origin:50% 0}
 body[data-intro=playing] .nib-traveler,body[data-intro=preparing] .nib-traveler{z-index:110}
-body[data-intro=preparing] .nib-traveler{opacity:0}
-@media(max-width:900px){.intro-clock{left:20px;bottom:92px;font-size:min(29vw,23svh)}.skip-intro{right:20px;bottom:22px}}
-@media(prefers-reduced-motion:reduce){.intro-overlay{display:none!important}}
+.story-notch[data-nib-out] .nf-nib{visibility:hidden}
+@media(max-width:760px){.skip-intro{right:20px;bottom:22px}}
+@media(prefers-reduced-motion:reduce){.intro-overlay,.intro-sky{display:none}body:not([data-intro=done]) .landscape .ridges{transform:none}body:not([data-intro=done]) :is(.hero-copy,.site-header,.timeline,.hero-notch){opacity:1}}

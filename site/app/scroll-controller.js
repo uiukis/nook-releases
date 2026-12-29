@@ -39,9 +39,11 @@ export function mountStory(){
  const reduced=()=>forcedReduced||media.matches;
  document.documentElement.toggleAttribute('data-reduce-motion',forcedReduced);
  gsap.registerPlugin(MotionPathPlugin);
+ // O painel é outra página inteira: só carrega depois da abertura, para não disputar com ela.
+ const loadPanel=()=>{if(!frame.src)frame.src=frame.dataset.src;};
  const send=(command,screen)=>frame.contentWindow?.postMessage({type:'nook-demo-command',command,screen},location.origin);
  const scenarios=new Map();
- let active,shown='music',moodMotion=null,disposed=false,raf=0,openTimer=0,sceneTimer=0,sceneIndex=0;
+ let active,shown='music',moodMotion=null,disposed=false,raf=0,loadTimer=0,openTimer=0,sceneTimer=0,sceneIndex=0;
 
  let painted='';
  function paint(spec){
@@ -57,6 +59,7 @@ export function mountStory(){
   paint([kind,{time:TIMES[id],...options}]);
  }
  function setOpen(open){
+  if(open)loadPanel();
   clearTimeout(openTimer);
   if(open&&notch.dataset.open==='true')return;
   notch.dataset.open=String(open);
@@ -68,6 +71,9 @@ export function mountStory(){
   const scenario=scenarios.get(id)??(id==='files'?'capture':null);
   paintFace(id,scenario);send('screen',id);
   if(scenario)send('scenario',scenario);
+ }
+ function sendScene(){
+  const scene=SCENES[sceneIndex];send('screen',scene.screen);if(scene.scenario)send('scenario',scene.scenario);
  }
  function playScene(){
   const scene=SCENES[sceneIndex];
@@ -124,12 +130,12 @@ export function mountStory(){
  });
 
  listen(face,'click',()=>{
-  if(!active){const scene=SCENES[sceneIndex];send('screen',scene.screen);if(scene.scenario)send('scenario',scene.scenario);}
+  if(!active)sendScene();
   setOpen(true);
  });
  listen(notch.querySelector('.story-close'),'click',()=>setOpen(false));
  listen(window,'keydown',event=>{if(event.key==='Escape'&&notch.dataset.open==='true'&&!document.querySelector('dialog[open]'))setOpen(false);});
- listen(frame,'load',()=>{if(active)screen(active);});
+ listen(frame,'load',()=>{if(active)screen(active);else if(notch.dataset.open==='true')sendScene();});
  listen(home,'click',()=>document.querySelector('#chapter-home').scrollIntoView({behavior:reduced()?'instant':'smooth'}));
  document.querySelectorAll('.scenario-buttons').forEach(group=>listen(group,'click',event=>{
   const button=event.target.closest('[data-scenario]');if(!button)return;
@@ -170,9 +176,9 @@ export function mountStory(){
 
  setOpen(false);paint(SCENES[0].face);activate(null);
  document.fonts.ready.then(()=>{if(!disposed)schedule();});
- const stopIntro=runIntro({gsap,home,traveler,stage,paint,reduced,textMotion,onDone:()=>{textMotion.refresh();home.dataset.mood=paint(SCENES[0].face).nib;rotate();schedule();}});
+ const stopIntro=runIntro({gsap,home,traveler,stage,paint,reduced,textMotion,onDone:()=>{home.dataset.mood=paint(SCENES[0].face).nib;loadTimer=setTimeout(loadPanel,900);rotate();schedule();}});
  return ()=>{
-  disposed=true;clearTimeout(openTimer);clearInterval(sceneTimer);stopIntro();actor.stop();textMotion.dispose();stopInteractions();stopDownloadMotion();cleanup.forEach(fn=>fn());
+  disposed=true;clearTimeout(openTimer);clearTimeout(loadTimer);clearInterval(sceneTimer);stopIntro();actor.stop();textMotion.dispose();stopInteractions();stopDownloadMotion();cleanup.forEach(fn=>fn());
   if(raf)cancelAnimationFrame(raf);moodMotion?.kill();hoverMotions.forEach(motion=>motion.revert());
  };
 }

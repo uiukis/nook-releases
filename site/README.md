@@ -45,9 +45,11 @@ Bricolage Grotesque e Instrument Sans são locais, sob OFL em `public/fonts/`. O
 
 ## Abertura
 
-A página abre às 22:10: a paisagem do topo está de noite, o Nib dorme e o notch mostra a barra viva. O relógio corre até 6:50, a lua se põe, o sol nasce, o lembrete do notch acorda o Nib, a música começa e ele pula para o lugar dele. O roteiro está em `app/opening.js`. O céu, o notch e o Nib são os da própria página, então nada é trocado no fim.
+A página abre às 22:10, de perto: o notch aparece grande, com o Nib dormindo dentro, e a câmera olha para o céu. O relógio corre até 6:50, a lua se põe, a câmera desce até o vale, o sol nasce, o lembrete acorda o Nib e ele pula do notch para o lugar dele na página. O roteiro está em `app/opening.js`.
 
-Dura cerca de 4,5 s, com limite de 5,2 s. Pode ser pulada por botão ou Escape; movimento reduzido, economia de dados e deep links entram direto no conteúdo, e redimensionar também libera. As aberturas anteriores continuam em `nook-intro/` e não são carregadas pelo site.
+O céu do amanhecer, o notch e o Nib são os da própria página. A noite é uma camada (`.intro-sky`) que só muda de opacidade, e o resto anda por `transform`, para não repintar a tela inteira. No fim todos já estão no lugar: ao mudar algo aqui, confira que nada se move quando `body[data-intro]` vira `done`. Não aplique `transform` em `.hero-nib-scene`: isso muda a referência de posição do Nib e ele voa para o topo da janela.
+
+Dura 3,6 s, com limite de 5,2 s. Botão, Escape, redimensionar ou começar a rolar encerram, e a cena termina de assentar em meio segundo. Movimento reduzido, economia de dados e deep links entram direto no conteúdo. O painel de demonstração só carrega depois da abertura. As aberturas anteriores continuam em `nook-intro/` e não são carregadas pelo site.
 
 Todo o material do Nook permanece com os direitos reservados indicados na raiz. A publicação do site e dos instaladores não concede uma licença de código aberto para os aplicativos.
 

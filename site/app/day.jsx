@@ -35,7 +35,8 @@ function Moment({ moment }) {
 export function Day({ basePath, DownloadButton }) {
   return <div className="day" id="top">
     <div className="day-stage light" data-moment="hero">
-      <Landscape />
+      <Landscape glow />
+      <div className="intro-sky light" data-moment="noite" aria-hidden="true"><Landscape /></div>
       <header className="site-header" role="banner">
         <a className="wordmark" href="#top" aria-label="Nook, início"><Wordmark /></a>
         <nav aria-label="Navegação principal"><a href="#chapter-home">Recursos</a><a href="#plans">Planos</a><a href="#platforms">Mac e Windows</a></nav>
@@ -44,7 +45,7 @@ export function Day({ basePath, DownloadButton }) {
       <div className="hero-notch story-notch" data-open="false">
         <div className="story-clip">
           <button className="story-face" type="button" aria-expanded="false" dangerouslySetInnerHTML={{ __html: faceHTML(faceOf('music')) }} />
-          <div className="story-panel"><iframe className="demo-frame" src={basePath + '/preview/?embed=1#music'} title="Demonstração do recurso atual do Nook" /></div>
+          <div className="story-panel"><iframe className="demo-frame" data-src={basePath + '/preview/?embed=1#music'} title="Demonstração do recurso atual do Nook" /></div>
         </div>
         <button className="story-close" type="button" aria-label="Recolher o notch"><ChevronUp size={16} aria-hidden="true" /></button>
       </div>

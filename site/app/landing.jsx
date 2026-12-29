@@ -35,11 +35,9 @@ export function Landing({releases, basePath}) {
   useEffect(() => mountStory(), []);
   return <>
     <div className="intro-overlay" aria-label="Abertura do Nook" data-intro-state="pending">
-      <div className="intro-night" aria-hidden="true" />
-      <div className="intro-clock" aria-hidden="true">22:10</div>
       <button className="skip-intro" type="button">Pular abertura <ArrowRight size={16} aria-hidden="true" /></button>
     </div>
-    <noscript><style>{'.intro-overlay{display:none!important}'}</style></noscript>
+    <noscript><style>{'.intro-overlay,.intro-sky{display:none!important}.landscape .ridges{transform:none!important}.hero-copy,.site-header,.timeline,.hero-notch{opacity:1!important;animation:none!important}'}</style></noscript>
     <div className="nib-traveler" aria-hidden="true"><NibGlyph /><span className="nib-cargo"><FileImage size={24} /></span></div>
     <div className="site-content"><a className="skip" href="#chapter-home">Pular para os recursos</a>
       <main>

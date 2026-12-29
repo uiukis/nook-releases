@@ -1,108 +1,104 @@
 import {NookMotion} from './nook-motion';
 
-// "A noite passa": a página abre às 22:10, com o Nib dormindo na serra e o notch quase apagado. O relógio corre até
-// 6:50, a lua se põe e o sol nasce na paisagem de verdade do topo. O lembrete do notch acorda o Nib, a música começa
-// e ele pula para o lugar dele. Nada é trocado no fim: o céu, o notch e o Nib da abertura são os da página.
+// "O notch acorda o dia": de perto, o notch às 22:10 com o Nib dormindo dentro dele. O relógio corre até 6:50 enquanto a
+// noite clareia e a câmera desce do céu até o vale; o lembrete toca, o Nib pula para fora e a página está em volta.
+// O céu do amanhecer, o notch e o Nib são os da página. No fim todos já estão no lugar e só se apaga o que é da abertura.
 const NIGHT=22*60+10,DAWN=30*60+50; // minutos, do dia anterior até 6:50
-const clockAt=minutes=>{const m=Math.floor(minutes)%1440;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');};
+const clockAt=minutes=>{const m=Math.floor(minutes)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
 
 export function runIntro({gsap,home,traveler,stage,paint,reduced,onDone,textMotion}) {
-  const overlay=document.querySelector('.intro-overlay'),night=overlay.querySelector('.intro-night'),clock=overlay.querySelector('.intro-clock');
-  const skip=overlay.querySelector('.skip-intro'),content=document.querySelector('.site-content'),sun=stage.querySelector('.sun'),notch=stage.querySelector('.story-notch');
+  const $=selector=>stage.querySelector(selector);
+  const overlay=document.querySelector('.intro-overlay'),skip=overlay.querySelector('.skip-intro'),content=document.querySelector('.site-content');
+  const night=$('.intro-sky'),glow=$('.intro-glow'),moon=night.querySelector('.sun'),sun=stage.querySelector(':scope > .landscape .sun');
+  const ridges=stage.querySelectorAll('.ridges'),notch=$('.story-notch'),copy=$('.hero-copy'),side=$('.hero-side'),header=$('.site-header'),timebar=$('.timeline');
   const nib=traveler.querySelector('canvas'),squash=traveler.querySelector('.nib-glyph');
-  const media=matchMedia('(prefers-reduced-motion: reduce)'),previousOverflow=document.body.style.overflow;
-  const elements={header:'.site-header',copy:'.hero-copy',stage:'.hero-nib-scene',home,traveler};
-  let finished=false,disposed=false,timer=null,timeline=null;
+  const moved=[moon,sun,glow,...ridges,notch,copy,side,header,timebar,squash];
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  let finished=false,ended=false,rest=0,disposed=false,timer=null,timeline=null,leap=null,fade=null;
   const started=performance.now();
-  const context=gsap.context(()=>{});
-  const release=()=>{content.inert=false;document.body.style.overflow=previousOverflow;};
-  const mood=name=>{nib.dataset.nib=name;};
-  function tidy(){
-    overlay.hidden=true;stage.dataset.moment='hero';mood('idle');
-    gsap.set([sun,notch],{clearProps:'left,top,y,backgroundColor'});
-    gsap.set(squash,{clearProps:'transform,transformOrigin'});
-  }
   function complete(){
     if(disposed||finished)return;finished=true;
-    clearTimeout(timer);timeline?.pause();
+    clearTimeout(timer);timeline?.kill();leap?.kill();stopListening();
     document.body.dataset.intro='done';document.body.dataset.introElapsedMs=String(Math.round(performance.now()-started));
-    gsap.set(['.site-header','.hero-copy','.hero-nib-scene'],{clearProps:'opacity,transform,clipPath'});
-    gsap.set(home,{opacity:1});tidy();textMotion?.showHero();textMotion?.refresh();
-    home.disabled=false;home.setAttribute('aria-hidden','false');release();onDone();
+    delete notch.dataset.nibOut;overlay.hidden=true;content.inert=false;
+    // no fim normal tudo já está no lugar e isto não muda um pixel; pulada no meio, a cena termina de assentar depressa
+    const settled=()=>{gsap.set(moved,{clearProps:'opacity,transform'});night.hidden=true;};
+    if(ended||!timeline)settled();
+    else fade=gsap.timeline({onComplete:settled})
+      .to([night,glow],{opacity:0,duration:.35,ease:'power1.out'},0).to([copy,side,header,timebar],{opacity:1,y:0,duration:.35},0)
+      .to([...ridges,glow],{y:0,duration:.5,ease:'power3.out'},0).to(sun,{y:rest,duration:.5,ease:'power3.out'},0)
+      .to(notch,{y:0,scale:1,duration:.5,ease:'power3.out'},0).set(squash,{clearProps:'transform'},0);
+    textMotion?.showHero();textMotion?.refresh();onDone();
   }
 
   function build(){
-    const width=document.documentElement.clientWidth,height=innerHeight,small=width<900;
-    const target=(()=>{gsap.set('.hero-nib-scene',{y:0,scale:1});const box=home.getBoundingClientRect();gsap.set('.hero-nib-scene',{y:18,scale:.98});return box;})();
-    const size=Math.min(small?150:230,height*.25),bed={x:width*(small?.5:.68)-size/2,y:height*(small?.42:.6)-size/2};
+    const width=document.documentElement.clientWidth,height=innerHeight;
+    const near=Math.min(2.2,(width-24)/notch.offsetWidth),end=home.getBoundingClientRect();
     const time={minutes:NIGHT};let shown='';
-    const tick=()=>{
-      const now=clockAt(time.minutes);if(now===shown)return;shown=now;clock.textContent=now;
-      const face=notch.querySelector('.nf-clock');if(face)face.textContent=now.padStart(5,'0');
+    const tick=()=>{const now=clockAt(time.minutes),clock=notch.querySelector('.nf-clock');if(clock&&now!==shown)clock.textContent=shown=now;};
+    // o Nib sai de onde está desenhado no notch, no mesmo tamanho, e cai no lugar dele na página
+    const jump=()=>{
+      const box=notch.querySelector('.nf-nib').getBoundingClientRect();
+      nib.dataset.nib='excited';notch.dataset.nibOut='';
+      const from=box.width/80,to=end.width/80,peak=box.top+height*.03;
+      leap=gsap.timeline()
+        .set(traveler,{x:box.left,y:box.top,scale:from,opacity:1,rotation:0,transformOrigin:'0 0'})
+        .to(traveler,{x:end.left,scale:to,duration:.62,ease:'sine.out'},0)
+        .to(traveler,{y:peak,duration:.14,ease:'sine.out'},0).to(traveler,{y:end.top,duration:.48,ease:'power2.in'},.14)
+        .fromTo(squash,{scaleX:.88,scaleY:1.14,transformOrigin:'50% 85%'},{scaleX:1.16,scaleY:.8,duration:.09,ease:'power2.out',immediateRender:false},.6)
+        .to(squash,{scaleX:1,scaleY:1,duration:.45,ease:'elastic.out(1,.5)'},.69);
     };
     const tl=gsap.timeline({paused:true});
-    gsap.set(traveler,{x:bed.x,y:bed.y,scale:size/80,opacity:0,rotation:0,transformOrigin:'0 0'});
-    gsap.set(squash,{transformOrigin:'50% 85%'});
-    gsap.set(sun,{left:'78%',top:'22%'});
-    mood('sleeping');
+    // o GSAP guarda aqui o `translate` de -50% do CSS, então tudo é relativo ao lugar de repouso
+    const drop=ridges[0].getBoundingClientRect().height/2;rest=Number(gsap.getProperty(sun,'y'));
+    const moonY=Number(gsap.getProperty(moon,'y')),moonX=Number(gsap.getProperty(moon,'x'));
+    gsap.set(ridges,{y:drop});gsap.set(sun,{y:rest+drop+height*.16});gsap.set(glow,{y:drop});
+    gsap.set(copy,{opacity:1});
 
-    /* 1 · noite: a cena aparece, o notch desce apagado, o Nib dorme */
-    tl.to(night,{opacity:0,duration:.45,ease:'power1.out'},0);
-    tl.to(traveler,{opacity:1,duration:.4},.05);
-    tl.from(notch,{y:-60,duration:.5,ease:'back.out(1.5)'},.12);
-    /* 2 · o relógio corre, a lua se põe, o sol nasce atrás das serras */
-    tl.to(time,{minutes:DAWN,duration:1.75,ease:'power2.inOut',onUpdate:tick},.6);
-    tl.to(sun,{left:'94%',top:'78%',duration:.85,ease:'power2.in'},.6);
-    tl.call(()=>{stage.dataset.moment='hero';},null,1.05);
-    tl.set(sun,{left:'50%',top:'80%'},1.46);
-    tl.to(sun,{left:'66%',top:small?'25%':'37%',duration:1.35,ease:'power3.out'},1.48);
-    /* 3 · o lembrete do notch acorda o Nib */
-    // sair do sono já é um bocejo e uma espreguiçada (nib-moves.js)
-    tl.call(()=>paint(['reminder',{name:'Bom dia'}]),null,2.36);
-    tl.call(mood,['idle'],2.44);
-    tl.to(traveler,{y:bed.y-size*.1,duration:.14,ease:'power2.out',yoyo:true,repeat:1},2.4);
-    /* 4 · a música começa e a página se arruma em volta */
-    tl.call(()=>paint('music'),null,3.60);
-    tl.call(mood,['dance'],3.60);
-    tl.to(clock,{opacity:0,y:-34,duration:.28,ease:'power2.in'},3.42);
-    tl.set(elements.copy,{opacity:1,y:0},3.64);
-    tl.fromTo('.hero-side',{opacity:0,y:14},{opacity:1,y:0,duration:.45,ease:'power3.out',clearProps:'opacity,transform'},3.90);
-    if(textMotion?.heroWords?.length)tl.add(NookMotion.text(gsap,textMotion.heroWords).paused(false),3.66);
-    tl.to(skip,{opacity:0,duration:.2},3.60);
-    tl.to(elements.stage,{opacity:1,y:0,scale:1,duration:.3},3.70);
-    tl.to(elements.header,{opacity:1,y:0,duration:.45,ease:'power2.out'},3.85);
-    tl.to(traveler,{motionPath:{path:[{x:(bed.x+target.left)/2,y:Math.max(small?96:104,Math.min(bed.y,target.top)-height*.06)},{x:target.left,y:target.top}],curviness:1.2},scale:target.width/80,duration:.7,ease:'power2.inOut'},3.62);
-    tl.call(complete,null,4.50);
+    /* 1 · de perto: o notch desce de noite, com o Nib dormindo */
+    tl.fromTo(notch,{y:-120,scale:near,opacity:1},{y:0,duration:.55,ease:'back.out(1.25)'},.05);
+    /* 2 · o relógio corre e o céu acompanha */
+    tl.to(time,{minutes:DAWN,duration:1.4,ease:'power1.inOut',onUpdate:tick},.55);
+    tl.to(moon,{x:moonX+width*.09,y:moonY+height*.62,duration:1.25,ease:'power1.in'},.4);
+    tl.to(night,{opacity:0,duration:1.2,ease:'sine.inOut'},.7);
+    tl.to(glow,{opacity:.85,duration:.8,ease:'sine.inOut'},.85).to(glow,{opacity:0,duration:.95,ease:'sine.inOut'},1.65);
+    tl.to([...ridges,glow],{y:0,duration:2.1,ease:'power2.inOut'},.85);
+    tl.to(sun,{y:rest,duration:1.5,ease:'power2.out'},1.5);
+    /* 3 · toca o lembrete e o Nib pula para fora */
+    tl.call(()=>paint(['reminder',{name:'Bom dia'}]),null,1.97);
+    tl.call(jump,null,2.4);
+    /* 4 · a câmera se afasta e a página está em volta */
+    tl.to(notch,{scale:1,duration:.75,ease:'power3.inOut'},2.35);
+    if(textMotion?.heroWords?.length)tl.add(NookMotion.text(gsap,textMotion.heroWords).paused(false),2.4);
+    tl.fromTo(side,{opacity:0,y:14},{opacity:1,y:0,duration:.45,ease:'power3.out'},2.65);
+    tl.fromTo([header,timebar],{opacity:0},{opacity:1,duration:.45,ease:'power1.out'},2.75);
+    tl.to(skip,{opacity:0,duration:.2},2.4);
+    tl.call(()=>{nib.dataset.nib='dance';delete notch.dataset.nibOut;paint('music');},null,3.2);
+    tl.call(()=>{ended=true;complete();},null,3.6);
     return tl;
   }
 
-  const skipIntro=()=>complete();
-  const key=event=>{if(event.key==='Escape'&&document.body.dataset.intro!=='done'){event.preventDefault();skipIntro();}};
-  const preference=()=>{if(media.matches)skipIntro();};
-  const resize=()=>{if(document.body.dataset.intro!=='done')skipIntro();};
-  skip.addEventListener('click',skipIntro);window.addEventListener('keydown',key);window.addEventListener('resize',resize);media.addEventListener('change',preference);
+  const key=event=>{if(event.key==='Escape'){event.preventDefault();complete();}};
+  const preference=()=>{if(media.matches)complete();};
+  // quem já quer rolar não espera: a página não fica presa, e a barra de rolagem não some nem volta
+  const scrolled=()=>{if(scrollY>4)complete();};
+  const listeners=[[skip,'click',complete],[window,'keydown',key],[window,'resize',complete],[window,'wheel',complete],[window,'touchmove',complete],[window,'scroll',scrolled],[media,'change',preference]];
+  const stopListening=()=>listeners.forEach(([target,event,handler])=>target.removeEventListener(event,handler));
   const bypass=reduced()||navigator.connection?.saveData||(location.hash&&location.hash!=='#top')||scrollY>32;
   if(bypass)complete();
   else{
-    // Fast Refresh pode remontar depois de uma abertura anterior: volta ao estado do CSS.
-    gsap.set([night,skip,clock],{clearProps:'opacity,transform'});
-    overlay.hidden=false;content.inert=true;document.body.style.overflow='hidden';
-    document.body.dataset.intro='preparing';overlay.dataset.introState='preparing';
-    stage.dataset.moment='noite';paint(['asleep',{time:'22:10'}]);
-    context.add(()=>NookMotion.prepareAssembly(gsap,elements));
-    timer=setTimeout(skipIntro,5200);
+    listeners.forEach(([target,event,handler])=>target.addEventListener(event,handler,{passive:event==='wheel'||event==='touchmove'}));
+    night.hidden=false;overlay.hidden=false;gsap.set([night,glow,skip],{clearProps:'opacity'});
+    content.inert=true;gsap.set(traveler,{opacity:0});
+    document.body.dataset.intro='preparing';paint(['asleep',{time:'22:10'}]);
+    timer=setTimeout(complete,5200);
     document.fonts.ready.then(()=>{
       if(disposed||finished)return;
-      context.add(()=>{timeline=build();});
-      void stage.offsetWidth; // a noite entra sem transição; só o amanhecer anima
-      document.body.dataset.intro='playing';overlay.dataset.introState='playing';
-      timeline.play(0);
+      timeline=build();document.body.dataset.intro='playing';timeline.play(0);
     });
   }
   return ()=>{
-    disposed=true;clearTimeout(timer);timeline?.kill();context.revert();
-    gsap.set(['.site-header','.hero-copy','.hero-nib-scene'],{clearProps:'opacity,transform,clipPath'});
-    skip.removeEventListener('click',skipIntro);window.removeEventListener('keydown',key);window.removeEventListener('resize',resize);media.removeEventListener('change',preference);
-    tidy();release();
+    disposed=true;clearTimeout(timer);timeline?.kill();leap?.kill();fade?.kill();stopListening();
+    gsap.set(moved,{clearProps:'opacity,transform'});overlay.hidden=true;content.inert=false;
   };
 }
