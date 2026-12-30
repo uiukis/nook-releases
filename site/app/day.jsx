@@ -54,7 +54,7 @@ export function Day({ basePath, DownloadButton }) {
         <div className="hero-nib-scene"><button type="button" className="nib-home" data-mood="idle" aria-label="Seguir o Nib até os recursos"><NibGlyph /></button></div>
         <div className="hero-copy">
           <AnimatedHeading as="h1" id="hero-title">Seu dia.<br />{' '}No seu notch.</AnimatedHeading>
-          <div className="hero-side"><p>Música, tarefas, arquivos e agentes de IA no topo da tela. Role a página e veja um dia inteiro passar por ele.</p>
+          <div className="hero-side"><p>Música, arquivos, foco e agentes de IA no topo da tela. Role a página e veja um dia inteiro passar por ele.</p>
             <div className="hero-actions"><DownloadButton /><span className="hero-compatibility"><span><AppleLogo size={15} aria-hidden="true" />macOS</span><span><WindowsLogo size={14} aria-hidden="true" />Windows</span></span></div></div>
         </div>
       </section>

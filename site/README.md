@@ -35,7 +35,7 @@ A página é um dia. `app/day.jsx` monta um palco do tamanho da janela que fica 
 
 `app/scroll-controller.js` liga a posição da rolagem ao notch, ao momento e às situações do topo. `app/nib-actor.js` é o único Nib da página: sai do topo, pula nas palavras dos títulos e ocupa os lugares das seções seguintes. O desenho dele está em `app/nib-draw.js`, igual ao aprovado na prévia do app.
 
-Um recurso novo precisa de entrada em `story-features.json`, `moments.js`, `FACES` (`scroll-controller.js`) e na lista `DAY` do `nib-actor.js`. O campo `tag` marca o que é premium ou ainda não saiu: quando a versão com essas novidades for publicada, tire as marcas "Na próxima versão", as marcas `soon` de `app/everything.jsx` e a frase sobre a próxima versão.
+Um recurso novo precisa de entrada em `story-features.json`, `moments.js`, `FACES` (`scroll-controller.js`) e na lista `DAY` do `nib-actor.js`. O campo `tag` marca o que é premium ou ainda não saiu: quando a versão com essas novidades for publicada, tire as marcas "Na próxima versão", o trecho "Na próxima versão" do recurso `system`, as marcas `soon` de `app/everything.jsx` e a frase sobre a próxima versão.
 
 ## Direção visual
 

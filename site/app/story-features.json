@@ -258,7 +258,7 @@
   "id": "system",
   "label": "Sistema",
   "title": "Quando o computador pede um respiro.",
-  "text": "Confira a memória, a placa de vídeo, os discos e a rede. E mexa no que importa ali mesmo: volume de cada programa, modo de energia e modo jogo.",
+  "text": "Confira a memória, o processador e os programas que mais pesam. Na próxima versão, também a placa de vídeo, os discos, a rede, o volume, o modo de energia e o modo jogo.",
   "states": [
    [
     "default",
