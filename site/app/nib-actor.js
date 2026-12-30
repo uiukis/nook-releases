@@ -1,23 +1,34 @@
 // O único Nib da página. Ele sai do topo, pula sobre as palavras dos títulos e ocupa os lugares onde
 // antes havia outros Nibs desenhados (esses viram só "assentos": ficam no layout, invisíveis).
+import { momentOf } from './moments';
+
 const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-// [onde dispara, tipo, assento ou título, humor, fala]
+// Os recursos do dia, na ordem da página: o Nib fica no título do momento e comenta cada um.
+const DAY = [
+  { id: 'home', mood: 'idle', say: 'bom dia por aqui' },
+  { id: 'day', mood: 'done', say: 'menos uma, bora' },
+  { id: 'make', mood: 'working', say: 'deixa que eu faço' },
+  { id: 'agents', mood: 'working', say: 'eu aviso quando terminar' },
+  { id: 'approvals', mood: 'waiting', say: 'sem o seu ok, nada roda' },
+  { id: 'usage', mood: 'worried', say: 'de olho nas suas cotas' },
+  { id: 'files', mood: 'done', say: 'guardei essa pra você', cargo: true },
+  { id: 'clipboard', mood: 'idle', say: 'copiou? tá comigo' },
+  { id: 'talk', mood: 'waiting', say: 'pode falar, tô ouvindo' },
+  { id: 'music', mood: 'dance', say: 'solta o play, eu danço' },
+  { id: 'tools', mood: 'sleeping', say: 'foco... psiu' },
+  { id: 'system', mood: 'worried', say: 'tem coisa pesando aí' },
+  { id: 'mole', mood: 'working', say: 'faxina, e você confirma' },
+].map(item => ({ ...item, at: '#chapter-' + item.id, title: `[data-moment-panel=${momentOf[item.id]}] h2`, line: .4 }));
+
+// [onde dispara, assento ou título, humor, fala]
 const SCENES = [
   { id: 'hero', seat: '.nib-home' },
-  { id: 'music', title: '#chapter-music h2', mood: 'dance', say: 'solta o play, eu danço' },
-  { id: 'files', title: '#chapter-files h2', mood: 'done', say: 'guardei essa pra você', cargo: true },
-  { id: 'usage', title: '#chapter-usage h2', mood: 'worried', say: 'de olho nas suas cotas' },
-  { id: 'agents', title: '#chapter-agents h2', mood: 'working', say: 'eu aviso quando terminar' },
-  { id: 'clipboard', title: '#chapter-clipboard h2', mood: 'idle', say: 'copiou? tá comigo' },
-  { id: 'tools', title: '#chapter-tools h2', mood: 'sleeping', say: 'foco... psiu' },
-  { id: 'system', title: '#chapter-system h2', mood: 'worried', say: 'tem coisa pesando aí' },
-  { id: 'mole', title: '#chapter-mole h2', mood: 'working', say: 'faxina, mas você confirma' },
-  { id: 'approvals', title: '#chapter-approvals h2', mood: 'waiting', say: 'sem o seu ok, nada roda' },
-  { id: 'agente', at: '#agente', seat: '[data-nib-seat=agent]' },
-  { id: 'nib', at: '#nib', seat: '.big-nib' },
+  ...DAY,
   { id: 'orbit', at: '#orbit', title: '#orbit h2', mood: 'idle', say: 'as cotas, na beirada' },
+  { id: 'nib', at: '#nib', seat: '.big-nib' },
+  { id: 'plans', at: '#plans', title: '#plans h2', mood: 'done', say: 'o do dia a dia é grátis' },
   { id: 'platforms', at: '#platforms', title: '#platforms h2', mood: 'idle', say: 'Mac ou Windows, eu vou' },
   { id: 'downloads', at: '#downloads', seat: '.closing-nib' },
 ];
@@ -57,25 +68,14 @@ export function installNibActor({ reduced, onScene, onLand }) {
     const line = firstLine(item);
     return line.length ? onWord(line[line.length - 1], sizeFor()) : null;
   }
-  // no celular a tela de demonstração fica presa no topo e esconde o que passa por baixo
-  function ceiling(item) {
-    const stage = item.title && innerWidth <= 900 ? document.querySelector('.story-stage')?.getBoundingClientRect() : null;
-    return stage && stage.top <= 1 && stage.bottom > 0 ? stage.bottom : 0;
-  }
-  // Quando o lugar dele sai por cima, ele não vai junto por cima do texto: espera num canto livre.
-  function parking(item) {
-    const chapter = item.title?.startsWith('#chapter-');
-    const top = ceiling(item);
-    if (chapter && innerWidth <= 900 && top) return { x: innerWidth - 30, y: top - 24, size: 40 };
-    const screen = chapter && innerWidth > 900 ? document.querySelector('.story-screen')?.getBoundingClientRect() : null;
-    // sentado na quina de cima da tela de demonstração
-    if (screen && screen.top >= 40 && screen.top < innerHeight * .6) return { x: screen.right - 46, y: screen.top - 18, size: 58 };
-    return { x: innerWidth - 42, y: innerHeight - 38, size: 48 };
+  // Quando o lugar dele sai por cima, ele não vai junto por cima do texto: espera na margem, se houver uma.
+  function parking() {
+    return innerWidth >= 1100 ? { x: innerWidth - 32, y: innerHeight - 36, size: 44 } : { x: innerWidth - 40, y: innerHeight + 60, size: 44, out: true };
   }
   function target(item) {
     const spot = perch(item);
     if (!spot) return null;
-    return spot.y < ceiling(item) + spot.size * .42 ? { ...parking(item), parked: true } : spot;
+    return spot.y < spot.size * .42 ? { ...parking(), parked: true } : spot;
   }
   const seatMood = item => {
     const node = document.querySelector(item.seat);
@@ -85,8 +85,8 @@ export function installNibActor({ reduced, onScene, onLand }) {
   function current() {
     let found = SCENES[0];
     for (const item of SCENES.slice(1)) {
-      const node = document.querySelector(item.at || '#chapter-' + item.id);
-      if (node && node.getBoundingClientRect().top < innerHeight * .5) found = item;
+      const node = document.querySelector(item.at);
+      if (node && node.getBoundingClientRect().top < innerHeight * (item.line || .5)) found = item;
     }
     return found;
   }
@@ -98,6 +98,7 @@ export function installNibActor({ reduced, onScene, onLand }) {
     const stops = line.length > 2 ? [line[0], line[Math.floor(line.length / 2)], line[line.length - 1]] : line;
     flight = { from: { ...at }, stops, index: 0, begin: now, length: 520 };
     scene = next;
+    actor.dataset.scene = next.id;
     parked = away;
     hint = null;
     bubble.dataset.on = 'false';
@@ -162,7 +163,7 @@ export function installNibActor({ reduced, onScene, onLand }) {
       const goal = dive || (hop && flight.index < flight.stops.length - 1 ? onWord(hop, sizeFor()) : target(scene)) || at;
       const u = reduced() ? 1 : clamp((now - flight.begin) / flight.length, 0, 1), k = ease(u);
       const lift = Math.sin(Math.PI * u) * clamp(Math.abs(goal.x - flight.from.x) * .22 + 40, 46, 150);
-      pos = { x: flight.from.x + (goal.x - flight.from.x) * k, y: flight.from.y + (goal.y - flight.from.y) * k - lift, size: flight.from.size + (goal.size - flight.from.size) * k };
+      pos = { x: flight.from.x + (goal.x - flight.from.x) * k, y: flight.from.y + (goal.y - flight.from.y) * k - lift, size: flight.from.size + (goal.size - flight.from.size) * k, out: goal.out };
       cargo.style.opacity = scene.cargo ? String(1 - clamp((u - .7) * 4, 0, 1) * (flight.index >= flight.stops.length - 1 ? 1 : 0)) : '0';
       if (u >= 1) {
         if (hop) bounce(hop);
@@ -184,12 +185,10 @@ export function installNibActor({ reduced, onScene, onLand }) {
     }
     at = pos;
     // mesmo rolando depressa ele não sai da janela
-    // no celular a tela fica presa no topo: ele espera logo abaixo dela, sem cobrir o painel
-    const under = !dive && !parked ? ceiling(scene) : 0;
-    const floor = under ? under + pos.size * .45 : pos.size / 2 + 4;
+    const floor = pos.size / 2 + 4;
     // Num assento (herói, agente, companhia, final) ele é parte da seção: rola junto e pode sair da janela.
     // Preso à borda de baixo, o Nib grande cobria o cartão de tarefa no celular.
-    const seated = scene.seat && !dive;
+    const seated = (scene.seat && !dive) || pos.out;
     const x = clamp(pos.x, pos.size / 2, innerWidth - pos.size / 2), y = seated ? pos.y : clamp(pos.y, floor, innerHeight - pos.size / 2);
     actor.style.transform = `translate3d(${x - pos.size / 2}px, ${y - pos.size / 2}px, 0) scale(${pos.size / 80})`;
     actor.style.opacity = document.querySelector('dialog[open]') ? '0' : '1';
@@ -212,10 +211,16 @@ export function installNibActor({ reduced, onScene, onLand }) {
   document.addEventListener('pointerover', over);
   raf = requestAnimationFrame(tick);
 
-  return () => {
+  // a situação do notch no topo da página também vira fala
+  const say = text => {
+    if (!started || flight || scene.id !== 'hero') return;
+    bubble.textContent = text; bubble.dataset.on = 'true'; quietAt = performance.now() + 2500;
+  };
+  const stop = () => {
     cancelAnimationFrame(raf);
     document.removeEventListener('pointerover', over);
     document.body.classList.remove('nib-actor-on');
     bubble.remove();
   };
+  return { say, stop };
 }

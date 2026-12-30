@@ -163,7 +163,7 @@
  }
  function companion(gsap,{character,shadow,particles,bar},mood){
   const tl=gsap.timeline({paused:true});tl.set(character,{x:0,y:0,scale:1,rotation:0},0);tl.set(particles,{x:0,y:0,opacity:0,rotation:0},0);
-  tl.fromTo(bar,{scaleX:mood==='done'?1:.18},{scaleX:mood==='sleeping'?.12:1,duration:mood==='working'?1.3:.45,ease:'power2.out'},0);
+  if(bar)tl.fromTo(bar,{scaleX:mood==='done'?1:.18},{scaleX:mood==='sleeping'?.12:1,duration:mood==='working'?1.3:.45,ease:'power2.out'},0);
   if(mood==='done'){
    tl.to(character,{y:-42,rotation:-9,duration:.3,ease:'power2.out'},0).to(character,{y:0,rotation:0,duration:.42,ease:'bounce.out'},.3);
    particles.forEach((particle,i)=>{const angle=(i/particles.length)*Math.PI*2;tl.fromTo(particle,{x:0,y:0,opacity:1},{x:Math.cos(angle)*130,y:Math.sin(angle)*100-50,opacity:0,rotation:i*47,duration:.8,ease:'power2.out'},.22);});

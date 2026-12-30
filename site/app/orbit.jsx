@@ -21,7 +21,6 @@ function Stage({ state, replay }) {
 
   return <div className="orbit-side">
     <div className="orbit-stage">
-      <div className="orbit-lines" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i key={i} />)}</div>
       <canvas ref={canvas} className="orbit-canvas" role="img"
         aria-label={'Aba de cotas na beirada da tela. ' + ACCOUNTS.map(account => `${account.name}: ${[account.short, account.long].map(window => `${window.title} ${100 - window.left}% usado, ${caption(window)}`).join('; ')}`).join('. ')}
         onPointerDown={event => tide.current.down(event)} onPointerMove={event => tide.current.move(event)}
@@ -43,9 +42,9 @@ export function OrbitSection({ children }) {
   return <section className="orbit-section shell" id="orbit" aria-labelledby="orbit-title">
     <div className="orbit-copy">
       {Children.toArray(children)}
-      <p>Fechada, cada conta tem dois traços que enchem com o que já foi usado, e o número conta o mesmo. Ao abrir, eles viram água; aponte para uma conta e o tubo se divide em duas janelas. Quando o agente trabalha, a água da barra ondula.</p>
+      <p>Fechada, a aba mostra quanto cada conta já usou. Aberta, a cota vira água: aponte para uma conta e veja as duas janelas dela.</p>
       <div className="mood-buttons" role="group" aria-label="Estado do agente na Órbita">{states.map(([id, label]) => <button key={id} type="button" aria-pressed={state === id} onClick={() => { setState(id); setReplay(value => value + 1); }}>{label}</button>)}</div>
-      <p className="orbit-hint">Passe o mouse ou toque na aba. Segure e arraste para mudar de lugar, ou use o botão direito para ela atravessar.</p>
+      <p className="orbit-hint">Passe o mouse ou toque na aba. Segure e arraste para mudar de lugar.</p>
       <p className="orbit-note">No Windows, a cota do Claude usa o login do Claude Code.</p>
     </div>
     <Stage state={state} replay={replay} />
