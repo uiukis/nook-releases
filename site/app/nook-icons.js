@@ -87,6 +87,8 @@ export const nookIcons = {
   folder: ['<path d="M2.5 6.5a2.5 2.5 0 012.5-2.5h4.2l2.2 2.2H19a2.5 2.5 0 012.5 2.5V17a2.5 2.5 0 01-2.5 2.5H5A2.5 2.5 0 012.5 17z"/>', 'fill'],
   chevron: ['<path d="M15 4.5L7.5 12l7.5 7.5"/>'],
   hourglass: ['<path d="M6 3h12M6 21h12M7.5 3v3.5c0 3 4.5 3.5 4.5 5.5s-4.5 2.5-4.5 5.5V21M16.5 3v3.5c0 3-4.5 3.5-4.5 5.5s4.5 2.5 4.5 5.5V21"/>'],
+  translate: ['<path d="M3 6h10M8 3.500V6M11 6c-.8 4-3.500 7-7.500 9M5.500 9c1.200 2.800 3.500 4.600 6 5.500M12.500 21l4.300-11 4.300 11M14 17.300h5.600"/>'],
+  keyboard: ['<rect x="2" y="5.500" width="20" height="13" rx="2.800"/><path d="M6 9.700h.1M10 9.700h.1M14 9.700h.1M18 9.700h.1M8 14.500h8"/>'],
   file: ['<path d="M6.5 2.8h7l5 5v11.4a2 2 0 01-2 2h-10a2 2 0 01-2-2V4.8a2 2 0 012-2zM13.3 3v5h5M8 12.5h7.5M8 16h7.5"/>'],
 };
 // size é o tamanho da letra no app; o símbolo ocupa um pouco mais que ela
