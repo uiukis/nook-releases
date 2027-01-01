@@ -10,7 +10,8 @@ import { Day } from './day';
 import { Landscape } from './landscape';
 import { AnimatedHeading } from './heading';
 import { Wordmark } from './wordmark';
-import { Everything } from './everything';
+import { Explorer } from './explorer';
+import { reached, waiting } from './catalog';
 
 const repo = 'https://github.com/uiukis/nook-releases';
 const moods = [['idle', 'De boa'], ['working', 'Trabalhando'], ['waiting', 'Precisa de você'], ['done', 'Tudo pronto'], ['sleeping', 'Descansando']];
@@ -41,7 +42,7 @@ export function Landing({releases, basePath}) {
     <div className="nib-traveler" aria-hidden="true"><NibGlyph /><span className="nib-cargo"><FileImage size={24} /></span></div>
     <div className="site-content"><a className="skip" href="#chapter-home">Pular para os recursos</a>
       <main>
-        <Day basePath={basePath} DownloadButton={DownloadButton} />
+        <Day releases={releases} basePath={basePath} DownloadButton={DownloadButton} />
         <OrbitSection><AnimatedHeading id="orbit-title">Suas cotas na beirada da tela.</AnimatedHeading></OrbitSection>
         <section className="nib-section" id="nib" aria-labelledby="nib-title"><div className="shell">
           <div className="nib-copy"><AnimatedHeading id="nib-title">Seu dia tem companhia.</AnimatedHeading><p>Este é o Nib. Enquanto os agentes trabalham, ele acompanha. Precisou de você? Ele chama. Terminou? Dá pra ver na carinha dele.</p>
@@ -50,11 +51,11 @@ export function Landing({releases, basePath}) {
             <div className="companion-effects" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div><div className="nib-shadow" /><div className="nib-bubble" role="status">Pode deixar comigo.</div></div>
         </div></section>
         <div className="daylight">
-          <Everything><AnimatedHeading id="plans-title">Tudo o que cabe num notch.</AnimatedHeading></Everything>
+          <Explorer releases={releases} basePath={basePath} title={<AnimatedHeading id="tudo-title">Tudo o que cabe num notch.</AnimatedHeading>} plansTitle={<AnimatedHeading id="plans-title">O dia a dia é grátis.</AnimatedHeading>} />
           <section className="platforms shell" id="platforms" aria-labelledby="platform-title"><AnimatedHeading id="platform-title">Mac ou Windows. Com ou sem notch.</AnimatedHeading><div className="platform-columns">
             <article><AppleLogo size={44} aria-hidden="true" /><h3>No Mac</h3><p>Notch físico ou virtual, player completo, cotas, calendário e todas as integrações do Nook.</p><span>macOS 14 ou superior</span><DownloadButton className="button button-outline">Baixar para Mac</DownloadButton></article>
-            <article><WindowsLogo size={40} aria-hidden="true" /><h3>No Windows</h3><p>Ilha nativa, agentes, música, cotas, Estante e timer de foco, tudo no topo da tela. Com instalador x64 e ARM64.</p><span>Windows 10 (2004+) ou 11</span><DownloadButton className="button button-outline">Baixar para Windows</DownloadButton></article>
-          </div><p className="honesty-note">A demonstração usa a interface do Mac com dados de exemplo e já mostra as telas da próxima versão.</p></section>
+            <article><WindowsLogo size={40} aria-hidden="true" /><h3>No Windows</h3><p>{reached(releases, '0.16', 'windows') ? 'Agentes, música, cotas, Estante, voz, rotinas e limpeza, tudo no topo da tela.' : 'Ilha nativa, agentes, música, cotas, Estante e timer de foco, tudo no topo da tela.'} Com instalador x64 e ARM64.</p><span>Windows 10 (2004+) ou 11</span><DownloadButton className="button button-outline">Baixar para Windows</DownloadButton></article>
+          </div><p className="honesty-note">A demonstração usa a interface do Mac com dados de exemplo{waiting(releases) && ' e já mostra as telas da próxima versão'}.</p></section>
         </div>
         <section className="closing light" id="downloads" data-moment="hero" aria-labelledby="closing-title"><Landscape /><div className="closing-copy"><span className="closing-nib"><NibGlyph /></span><AnimatedHeading id="closing-title">Abre espaço pro seu dia.</AnimatedHeading><DownloadButton /><p>Instaladores públicos. Sem conta, sem login.</p></div>
           <footer className="shell"><a className="wordmark" href="#top" aria-label="Nook, início"><Wordmark /></a><span>Feito por Wilker Quirino.</span><a href={repo}>Versões e suporte</a></footer></section>

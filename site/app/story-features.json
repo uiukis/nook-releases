@@ -15,7 +15,7 @@
    ]
   ],
   "note": "Igual no Mac e no Windows. As reuniões do calendário aparecem só no Mac.",
-  "tag": "Na próxima versão"
+  "since": "0.16"
  },
  {
   "id": "day",
@@ -37,7 +37,7 @@
    ]
   ],
   "note": "Igual no Mac e no Windows. Tudo fica guardado no seu computador.",
-  "tag": "Na próxima versão"
+  "since": "0.16"
  },
  {
   "id": "make",
@@ -59,7 +59,8 @@
    ]
   ],
   "note": "Igual no Mac e no Windows.",
-  "tag": "Premium, em breve"
+  "since": "0.16",
+  "premium": true
  },
  {
   "id": "agents",
@@ -130,7 +131,8 @@
     "Atualizando"
    ]
   ],
-  "note": "Claude, Codex, Grok Build e Antigravity. O histórico é só do Mac."
+  "note": "Claude, Codex, Grok Build e Antigravity, no Mac e no Windows.",
+  "noteNow": "Claude, Codex, Grok Build e Antigravity. O histórico é só do Mac."
  },
  {
   "id": "files",
@@ -180,7 +182,8 @@
     "Desativado"
    ]
   ],
-  "note": "Textos, imagens e cores no Mac. No Windows, textos, e só depois que você ativa."
+  "note": "Textos, imagens e cores. No Windows, começa quando você ativa.",
+  "noteNow": "Textos, imagens e cores no Mac. No Windows, textos, e só depois que você ativa."
  },
  {
   "id": "talk",
@@ -206,7 +209,8 @@
    ]
   ],
   "note": "A voz é entendida no próprio computador. O Nook escreve a mensagem, e quem envia é você.",
-  "tag": "Premium, em breve"
+  "since": "0.16",
+  "premium": true
  },
  {
   "id": "music",
@@ -231,7 +235,8 @@
     "Sem música"
    ]
   ],
-  "note": "Letra e saída de áudio só no Mac. No Windows, funciona com os players compatíveis."
+  "note": "No Windows, funciona com os players compatíveis.",
+  "noteNow": "Letra e saída de áudio só no Mac. No Windows, funciona com os players compatíveis."
  },
  {
   "id": "tools",
@@ -252,13 +257,14 @@
     "Agenda livre"
    ]
   ],
-  "note": "Calendário e avisos do terminal no Mac. No Windows, timer de foco e atalho para o Relógio."
+  "note": "Igual no Mac e no Windows. O calendário aparece só no Mac.",
+  "noteNow": "Calendário e avisos do terminal no Mac. No Windows, timer de foco e atalho para o Relógio."
  },
  {
   "id": "system",
   "label": "Sistema",
   "title": "Quando o computador pede um respiro.",
-  "text": "Confira a memória, o processador e os programas que mais pesam. Na próxima versão, também a placa de vídeo, os discos, a rede, o volume, o modo de energia e o modo jogo.",
+  "text": "Confira a memória, o processador, a placa de vídeo, os discos e a rede. O volume, o modo de energia e o modo jogo ficam logo ao lado.",
   "states": [
    [
     "default",
@@ -277,7 +283,8 @@
     "Sem processos"
    ]
   ],
-  "note": "No Windows, nenhum programa é encerrado automaticamente."
+  "note": "No Windows, nenhum programa é encerrado automaticamente.",
+  "now": "Confira a memória, o processador e os programas que mais pesam. Na próxima versão, também a placa de vídeo, os discos, a rede, o volume, o modo de energia e o modo jogo."
  },
  {
   "id": "mole",
@@ -295,6 +302,7 @@
    ]
   ],
   "note": "No Mac, a limpeza usa o Mole. No Windows, o próprio Nook faz.",
-  "tag": "Premium, em breve"
+  "since": "0.16",
+  "premium": true
  }
 ]
