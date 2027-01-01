@@ -35,13 +35,7 @@ A página é um dia. `app/day.jsx` monta um palco do tamanho da janela que fica 
 
 `app/scroll-controller.js` liga a posição da rolagem ao notch, ao momento e às situações do topo. `app/nib-actor.js` é o único Nib da página: sai do topo, pula nas palavras dos títulos e ocupa os lugares das seções seguintes. O desenho dele está em `app/nib-draw.js`, igual ao aprovado na prévia do app.
 
-Um recurso novo do dia precisa de entrada em `story-features.json`, `moments.js`, `FACES` (`scroll-controller.js`) e na lista `DAY` do `nib-actor.js`. O campo `since` diz em que versão ele sai.
-
-## Todas as funções
-
-`app/catalog.js` lista tudo o que o Nook faz, em seis assuntos. A seção `#tudo` (`app/explorer.jsx`), a busca e as listas Grátis e Premium saem desse arquivo: uma função nova é uma entrada nova nele. O campo `show` diz o que aparece na tela: um painel da demonstração num estado exato, com `mark` apontando o controle (`command: 'open'` em `scripts/demo/panel.js`), uma faixa do notch fechado (`notch-faces.js`) ou uma cena de `explorer-scenes.jsx`, para o que fica fora do painel (formatos, menu do mouse, Órbita, tela cheia e Configurações).
-
-As marcas "em breve", "Mac" e "só no Mac" não são escritas à mão: `since` e `win` são comparados com a versão publicada em `data/releases.json`. Quando a 0.16 for publicada e sincronizada, elas somem do site sozinhas, junto com os avisos sobre a próxima versão.
+Um recurso novo precisa de entrada em `story-features.json`, `moments.js`, `FACES` (`scroll-controller.js`) e na lista `DAY` do `nib-actor.js`. O campo `tag` marca o que é premium ou ainda não saiu: quando a versão com essas novidades for publicada, tire as marcas "Na próxima versão", o trecho "Na próxima versão" do recurso `system`, as marcas `soon` de `app/everything.jsx` e a frase sobre a próxima versão.
 
 ## Direção visual
 

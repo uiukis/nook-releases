@@ -28,7 +28,6 @@ const SCENES = [
   ...DAY,
   { id: 'orbit', at: '#orbit', title: '#orbit h2', mood: 'idle', say: 'as cotas, na beirada' },
   { id: 'nib', at: '#nib', seat: '.big-nib' },
-  { id: 'tudo', at: '#tudo', title: '#tudo h2', mood: 'idle', say: 'procura aí, eu mostro' },
   { id: 'plans', at: '#plans', title: '#plans h2', mood: 'done', say: 'o do dia a dia é grátis' },
   { id: 'platforms', at: '#platforms', title: '#platforms h2', mood: 'idle', say: 'Mac ou Windows, eu vou' },
   { id: 'downloads', at: '#downloads', seat: '.closing-nib' },

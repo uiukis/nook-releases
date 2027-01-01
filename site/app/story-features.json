@@ -15,7 +15,7 @@
    ]
   ],
   "note": "Igual no Mac e no Windows. As reuniões do calendário aparecem só no Mac.",
-  "since": "0.16"
+  "tag": "Na próxima versão"
  },
  {
   "id": "day",
@@ -37,7 +37,7 @@
    ]
   ],
   "note": "Igual no Mac e no Windows. Tudo fica guardado no seu computador.",
-  "since": "0.16"
+  "tag": "Na próxima versão"
  },
  {
   "id": "make",
@@ -59,8 +59,7 @@
    ]
   ],
   "note": "Igual no Mac e no Windows.",
-  "since": "0.16",
-  "premium": true
+  "tag": "Premium, em breve"
  },
  {
   "id": "agents",
@@ -207,8 +206,7 @@
    ]
   ],
   "note": "A voz é entendida no próprio computador. O Nook escreve a mensagem, e quem envia é você.",
-  "since": "0.16",
-  "premium": true
+  "tag": "Premium, em breve"
  },
  {
   "id": "music",
@@ -260,7 +258,7 @@
   "id": "system",
   "label": "Sistema",
   "title": "Quando o computador pede um respiro.",
-  "text": "Confira a memória, o processador, a placa de vídeo, os discos e a rede. O volume, o modo de energia e o modo jogo ficam logo ao lado.",
+  "text": "Confira a memória, o processador e os programas que mais pesam. Na próxima versão, também a placa de vídeo, os discos, a rede, o volume, o modo de energia e o modo jogo.",
   "states": [
    [
     "default",
@@ -279,8 +277,7 @@
     "Sem processos"
    ]
   ],
-  "note": "No Windows, nenhum programa é encerrado automaticamente.",
-  "now": "Confira a memória, o processador e os programas que mais pesam. Na próxima versão, também a placa de vídeo, os discos, a rede, o volume, o modo de energia e o modo jogo."
+  "note": "No Windows, nenhum programa é encerrado automaticamente."
  },
  {
   "id": "mole",
@@ -298,7 +295,6 @@
    ]
   ],
   "note": "No Mac, a limpeza usa o Mole. No Windows, o próprio Nook faz.",
-  "since": "0.16",
-  "premium": true
+  "tag": "Premium, em breve"
  }
 ]

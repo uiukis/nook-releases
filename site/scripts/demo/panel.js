@@ -26,29 +26,7 @@ function apply(screen,value){
   if(feature==='mole')D.mole=v==='disk'?'disk':'review';
   if(feature==='talk'){if(v==='text'){D.picked2=true;D.turns=[]}if(v!=='whats')D.whats=false}
 }
-/* a busca da página ("Tudo o que cabe num notch") abre uma tela num estado exato e aponta onde está a função */
-const THEMES={obsidiana:['#c7b8ed','#14151b','#08090c','#847391',7],oceano:['#9ecbf0','#0e1a26','#060b11','#3f7fb5',20],floresta:['#a9dcb8','#101d17','#060b09','#4b9a72',20],brasa:['#f0b59a','#201511','#0d0806','#b5633f',20],rosa:['#f0b3cf','#1f131a','#0c070a','#b0527f',20],grafite:['#d6d9e0','#18191b','#0a0a0b','#8a8d94',20]};
-let marked=null;
-function show(spec){
-  Object.assign(D,JSON.parse(fresh),spec.state);
-  tab=TABS[spec.tab]?spec.tab:'home';feature=FEATURE[tab]||feature;scenario=V.variant=spec.variant||'default';
-  const [accent,top,bottom,glow,strength]=THEMES[spec.theme]||THEMES.obsidiana,css=panel.style;
-  css.setProperty('--frost',accent);css.setProperty('--top',top);css.setProperty('--bottom',bottom);css.setProperty('--glow',`color-mix(in srgb,${glow} ${strength}%,transparent)`);
-  panel.classList.toggle('picture',Boolean(spec.picture));
-  marked=spec.mark||null;
-  draw(true);
-  clearTimeout(markTimer);$('mark').hidden=true;if(marked)markTimer=setTimeout(point,reduce?0:420);
-}
-let markTimer;
-function point(){
-  const found=marked?[...body.querySelectorAll(marked)].map(n=>n.getBoundingClientRect()).filter(r=>r.width):[],ring=$('mark');
-  ring.hidden=!found.length;if(!found.length)return;
-  const x=Math.min(...found.map(r=>r.left)),y=Math.min(...found.map(r=>r.top)),w=Math.max(...found.map(r=>r.right))-x,h=Math.max(...found.map(r=>r.bottom))-y,k=innerWidth/660;
-  ring.style.cssText=`left:${x-4*k}px;top:${y-4*k}px;width:${w+8*k}px;height:${h+8*k}px;border-radius:${Math.min(14*k,(h+8*k)/2)}px`;
-}
-/* o cartão de permissão cresce com o pedido */
-const tall=()=>HEIGHTS[tab]+(tab==='approvals'&&!D.answered&&['edit','question'].includes(V.variant)?44:0);
-const total=()=>38+8+tall()+16;
+const total=()=>38+8+HEIGHTS[tab]+16;
 function post(){if(parent!==window)parent.postMessage({type:'nook-demo-state',screen:tab===(PLACES[feature+'/'+scenario]||SCREENS[feature])?feature:FEATURE[tab]||null,tab,scenario,height:total(),nib:nibMood()},location.origin)}
 /* a ordem do app: permissão, agentes, música, cota (NibCompanion.choose) */
 const nibMood=()=>tab==='approvals'&&V.variant!=='empty'&&!D.answered?'waiting':tab==='shelf'&&V.variant==='drop'?'excited':tab==='sessions'&&V.variant!=='empty'?({1:'waiting',2:'done'}[D.sess]||'working'):tab==='usage'&&V.variant==='warning'?'worried':tab==='voice'?(D.voice==='listening'?'curious':'done'):D.playing&&V.variant!=='empty'&&['music','home'].includes(tab)?'dance':'idle';
@@ -65,7 +43,7 @@ function rise(){body.firstElementChild?.animate([{opacity:0,translate:'0 7px',fi
 let holdTimer;
 function draw(changed){
   const keep=['cliplist','proclist'].map(id=>[id,$(id)?.scrollTop||0]),typing=document.activeElement?.id;
-  body.innerHTML=`<div class="view" style="height:${tall()}px">${VIEWS[tab]()}</div><button class="unblur" data-act="blur">${I('eyeslash',11.5)}Painel borrado · clique para mostrar</button>`;
+  body.innerHTML=`<div class="view" style="height:${HEIGHTS[tab]}px">${VIEWS[tab]()}</div><button class="unblur" data-act="blur">${I('eyeslash',11.5)}Painel borrado · clique para mostrar</button>`;
   panel.classList.toggle('blurred',D.blur);panel.style.height=total()+'px';
   if(!changed){for(const [id,top] of keep)if($(id))$(id).scrollTop=top;if(typing&&$(typing)){const i=$(typing);i.focus();i.setSelectionRange?.(i.value.length,i.value.length)}}
   drawBar();
@@ -98,7 +76,7 @@ const ACTS={
   dropIdea(){const at=D.picked.split('.'),i=at.pop();mapNode(at.join('.')).kids.splice(+i,1);D.picked=at.join('.')},
   rec(){D.rec=!D.rec;if(!D.rec)D.recLast=true;D.recTime=0},recOption(id){D[id]=!D[id]},
   agentsPage(id){D.agentsPage=id},sess(i){D.sess=+i},past(i){D.past=+i},raw(){D.raw=!D.raw},
-  choice(i){D.choice=+i},allow(){if(V.variant==='question'&&D.choice==null)return;D.answered=V.variant==='question'?'Resposta enviada. O Claude continua o trabalho.':'Você permitiu uma vez. O Claude continua o trabalho.'},deny(){D.answered='Você negou. O Claude foi avisado.'},
+  allow(){D.answered='Você permitiu uma vez. O Claude continua o trabalho.'},deny(){D.answered='Você negou. O Claude foi avisado.'},
   quota(id){D.quota=id},used(id){D.used=id==='true'},readQuota(){D.checking=true;setTimeout(()=>{D.checking=false;if(tab==='usage')draw()},900)},fixQuota(){V.variant='default'},
   dropFile(i){drop(D.files,i)},clearFiles(){D.files=[]},
   clipsOn(){D.clipsOn=true},picking(){D.picking=!D.picking;D.picks=[]},clearClips(){D.clips=D.clips.filter(c=>c[4])},
@@ -124,7 +102,6 @@ const ENTER={
   newIdea:t=>{const n=mapNode(D.picked);(n.kids||=[]).push({t});n.folded=false},
   ask:()=>ACTS.send(),
 };
-addEventListener('pointerdown',()=>{marked=null;$('mark').hidden=true});
 addEventListener('click',e=>{
   const act=e.target.closest('[data-act]'),go=e.target.closest('[data-tab]');
   if(act&&(!go||go.contains(act))){
@@ -158,12 +135,11 @@ setInterval(()=>{
   if(again&&!body.contains(document.activeElement))draw();
 },1000);
 
-const fit=()=>{document.documentElement.style.setProperty('--fit',innerWidth/660);if(marked)point()};
+const fit=()=>document.documentElement.style.setProperty('--fit',innerWidth/660);
 addEventListener('resize',fit);fit();
 addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='nook-demo-command')return;
   const {command,screen}=event.data;
-  if(command==='open'){show(screen);return}
   if(command==='screen'){apply(screen,'default');draw(true)}
   else if(command==='scenario'){apply(feature,screen);draw(true)}
   else if(command==='enter'){if(!reduce)rise()}
