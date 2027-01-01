@@ -114,7 +114,7 @@ export function search(query) {
   const all = plain(query).split(' ').filter(Boolean), words = all.filter(word => !small.has(word));
   if (!(words.length ? words : all).length) return [];
   const used = words.length ? words : all;
-  const score = entry => used.reduce((sum, word) => sum + (starts(entry.name, word) ? 9 : starts(entry.name, stem(word)) ? 6 : starts(entry.rest, word) ? 3 : starts(entry.rest, stem(word)) ? 2 : -miss), 0);
+  const score = entry => used.reduce((sum, word) => sum + (entry.name === word ? 12 : starts(entry.name, word) ? 9 : starts(entry.name, stem(word)) ? 6 : starts(entry.rest, word) ? 3 : starts(entry.rest, stem(word)) ? 2 : -miss), 0);
   // primeiro o que tem todas as palavras; se nada tiver, o que tem alguma
   let miss = 20;
   let found = indexed.map(entry => [score(entry), entry.item]).filter(([value]) => value > 0);
