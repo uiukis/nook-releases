@@ -17,7 +17,7 @@ const D={playing:true,shuffle:false,repeat:false,lyrics:false,vol:62,pos:.38,tra
  procs:[['Xcode','#3f8ef0',3.1,84,3],['Google Chrome','#e9b949',2.6,23,18],['Claude','#d97757',1.4,42,7,'agent'],['Slack','#7b4a8f',.9,3,5],['WindowServer',null,.7,11,1,'lock']],
  mole:'home',cleaned:false,trash:[true,false],
  company:'Anthropic',model:'claude-opus-5-6',choosing:false,looking:'Anthropic',turns:[['me','Qual a diferença entre RAM e SSD?'],['nib','A RAM guarda o que está em uso agora: é muito rápida e se apaga quando o computador desliga. O SSD guarda seus arquivos e programas mesmo desligado, só que é mais lento.']],
- picked2:false,voice:'answered',wake:false,speaks:true,whats:true,raw:false,answered:null,city:'Curitiba, PR',
+ picked2:false,voice:'answered',wake:false,speaks:true,whats:true,raw:false,answered:null,choice:null,city:'Curitiba, PR',
 };
 const V={variant:'default'};
 const I=nookIcon;
@@ -136,13 +136,16 @@ VIEWS.sessions=()=>{
 
 VIEWS.approvals=()=>{
  if(V.variant==='empty'||D.answered)return empty('shield','Nenhum pedido pendente',D.answered||'As solicitações de permissão aparecem aqui para você revisar.');
- const risk=V.variant==='risk';
+ const risk=V.variant==='risk',edit=V.variant==='edit',ask=V.variant==='question';
  const mono=t=>`<div style="font:12px/17px var(--mono);color:#ffffffe0;white-space:pre-wrap">${t}</div>`;
  const command=risk?'<span class="crit">rm</span> -rf node_modules && npm install':'<span class="info">npm</span> run test -- --watch=false';
- return `<div class="col" style="height:100%;gap:7px"><div class="row" style="gap:9px;min-height:29px">${badge('claude',27)}<div class="col" style="gap:1px">${title('Claude quer rodar um comando')}<span class="row c3" style="gap:4px;font-size:10.5px">${I('terminal',9,2.4)}api · Bash</span></div><span class="g"></span>${risk?`<span class="tag" style="--t:var(--crit)">${I('warnfill',9)}apaga arquivos</span>`:''}</div>
- <div class="col g" style="border-radius:12px;background:#ffffff0b;${risk?'box-shadow:inset 0 0 0 1px #ec9caa99':''}"><div class="scroll col" style="padding:10px;gap:8px">${D.raw?mono(`{\n  "command": "${risk?'rm -rf node_modules && npm install':'npm run test -- --watch=false'}"\n}`):`${tx(risk?'Reinstala as dependências do projeto':'Roda os testes do projeto uma vez',11.5,'c2')}${mono(command)}`}</div><button data-act="raw" class="c2" style="font-size:10.5px;font-weight:600;padding:2px 10px 7px;align-self:flex-start">${D.raw?'Voltar ao resumo':'Ver tudo'}</button></div>
+ const line=(mark,text,color)=>`<div class="row ${color}" style="gap:6px;padding:1px 5px;font:11px/14px var(--mono);white-space:pre;${color==='c3'?'':`background:color-mix(in srgb,currentColor 9%,transparent)`}"><span style="width:8px">${mark}</span>${text}</div>`;
+ const diff=`<div class="row" style="gap:7px"><span class="c3">${I('file',11)}</span>${title('preco.js',12)}${note('~/Developer/site/')}</div><div>${line(' ','const total = itens.reduce(soma, 0);','c3')}${line('−','return total;','crit')}${line('+','return total - desconto;','ok')}</div>`;
+ const question=`${title('Em qual idioma ficam as mensagens de erro?',12,'flex:none')}${[['Português','Como o resto do app'],['Inglês','Como os registros do servidor']].map((o,i)=>`<button class="row" data-act="choice" data-id="${i}" style="gap:8px;padding:4px 9px;border-radius:9px;background:${D.choice===i?'color-mix(in srgb,var(--frost) 14%,transparent)':'#ffffff0a'}"><span class="${D.choice===i?'frost':'c3'}">${I(D.choice===i?'record':'circle',11)}</span>${tx(o[0],11.5,'c1',500)}${note(o[1])}</button>`).join('')}`;
+ return `<div class="col" style="height:100%;gap:7px"><div class="row" style="gap:9px;min-height:29px">${badge('claude',27)}<div class="col" style="gap:1px">${title(edit?'Claude quer editar preco.js':ask?'Claude tem uma pergunta':'Claude quer rodar um comando')}<span class="row c3" style="gap:4px;font-size:10.5px">${I(edit?'pencil':ask?'bubbles':'terminal',9,2.4)}${edit?'site · Edit':ask?'app-mobile · AskUserQuestion':'api · Bash'}</span></div><span class="g"></span>${risk?`<span class="tag" style="--t:var(--crit)">${I('warnfill',9)}apaga arquivos</span>`:''}</div>
+ <div class="col g" style="border-radius:12px;background:#ffffff0b;${risk?'box-shadow:inset 0 0 0 1px #ec9caa99':''}"><div class="scroll col" style="padding:10px;gap:8px">${edit&&!D.raw?diff:ask&&!D.raw?question:D.raw?mono(edit||ask?'{ … }':`{\n  "command": "${risk?'rm -rf node_modules && npm install':'npm run test -- --watch=false'}"\n}`):`${tx(risk?'Reinstala as dependências do projeto':'Roda os testes do projeto uma vez',11.5,'c2')}${mono(command)}`}</div><button data-act="raw" class="c2" style="font-size:10.5px;font-weight:600;padding:2px 10px 7px;align-self:flex-start">${D.raw?'Voltar ao resumo':'Ver tudo'}</button></div>
  <div class="col" style="gap:4px">${`<span class="meter" style="height:3px;flex:none"><i style="width:${D.hold/110*100}%;background:var(--warn)"></i></span>`}<span class="c3 n" style="font-size:10.5px" id="hold">Volta sozinho ao terminal em ${D.hold} s, sem aprovar nada.</span></div>
- <div class="row" style="gap:7px">${note('⌃⌥ N nega · ⌃⌥ Y permite')}<span class="g"></span>${pill('deny','Negar',{tint:'var(--crit)'})}${pill('demo','Terminal',{icon:'terminal'})}${pill('allow','Permitir uma vez',{go:true})}</div></div>`;
+ <div class="row" style="gap:7px">${note('⌃⌥ N nega · ⌃⌥ Y permite')}<span class="g"></span>${pill('deny','Negar',{tint:'var(--crit)'})}${pill('demo','Terminal',{icon:'terminal'})}${pill('allow',ask?'Responder':'Permitir uma vez',{go:true,off:ask&&D.choice==null})}</div></div>`;
 };
 D.hold=96;
 
