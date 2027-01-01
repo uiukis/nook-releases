@@ -7,7 +7,7 @@
 /* os cantos de cima abrem para a borda da tela, como no app */
 .story-notch::before, .story-notch::after { content: ''; position: absolute; top: 0; width: calc(6px * var(--k)); aspect-ratio: 1; background: radial-gradient(circle farthest-side at 0 100%, transparent 96%, #000); }
 .story-notch::before { right: 100%; } .story-notch::after { left: 100%; scale: -1 1; }
-.story-notch[data-open='true'] { width: var(--notch-w); height: calc(var(--notch-w) * var(--panel, 212) / 660); border-radius: 0 0 30px 30px; }
+.story-notch[data-open='true'] { width: var(--notch-w); height: calc(var(--notch-w) * var(--panel, 212) / 660); height: round(down, calc(var(--notch-w) * var(--panel, 212) / 660), 1px); border-radius: 0 0 30px 30px; }
 .story-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
 .story-face { position: absolute; inset: 0 auto auto 0; width: calc(100% / var(--k)); height: calc(100% / var(--k)); scale: var(--k); transform-origin: 0 0; padding: 0; background: none; color: inherit; text-align: left; white-space: nowrap; transition: opacity .2s .1s; }
 .nf-row { position: absolute; inset: 0 0 auto; height: 36px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }

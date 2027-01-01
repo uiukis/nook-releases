@@ -30,7 +30,9 @@ const level = left => {
 };
 
 // `options()` devolve o que a página decide a cada quadro: { keep, side, state }; `moved(side)` avisa a troca de lado.
-export function startTide(canvas, options, moved) {
+// Com `nib: false` a aba não chama o Nib da página: serve para uma segunda Órbita.
+export function startTide(canvas, options, moved, { nib = true } = {}) {
+  const callNib = spot => { if (nib) window.nookDive = spot; };
   const c = canvas.getContext('2d');
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('reduce-motion');
   const logos = {};
@@ -71,7 +73,7 @@ export function startTide(canvas, options, moved) {
     const t = ms / 1000, dt = Math.min(.05, t - last || .016);
     last = t;
     const rect = view();
-    if (!rect.width || rect.bottom < 0 || rect.top > innerHeight) { if (p === 0) { window.nookDive = null; return; } }
+    if (!rect.width || rect.bottom < 0 || rect.top > innerHeight) { if (p === 0) { callNib(null); return; } }
     const { keep, state } = options();
     // Atravessando sozinha: solta como gota, faz um arco e pousa do outro lado.
     if (crossing) {
@@ -346,7 +348,7 @@ export function startTide(canvas, options, moved) {
     }
     if (!open) { aimed = ''; hop = null; }
     nibAt = dive;
-    window.nookDive = onScreen ? dive : null;
+    callNib(onScreen ? dive : null);
   }
 
   const local = event => { const rect = view(); return [(event.clientX - rect.left) / S, (event.clientY - rect.top) / S]; };
@@ -408,7 +410,7 @@ export function startTide(canvas, options, moved) {
       crossing = { at: performance.now() / 1000, from, last: from === 'right' ? W - restWidth : 0 };
     },
     leave(event) { if (event.pointerType === 'mouse' && !press) { hover = false; pointed = null; } },
-    stop() { cancelAnimationFrame(raf); window.nookDive = null; },
+    stop() { cancelAnimationFrame(raf); callNib(null); },
   };
 
   raf = requestAnimationFrame(frame);

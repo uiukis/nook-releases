@@ -4,6 +4,7 @@ import './notch.css';
 import './opening.css';
 import './sections.css';
 import './orbit.css';
+import './explorer.css';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const metadata = {
