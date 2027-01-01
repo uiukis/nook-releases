@@ -132,7 +132,7 @@
    ]
   ],
   "note": "Claude, Codex, Grok Build e Antigravity, no Mac e no Windows.",
-    "noteNow": "Claude, Codex, Grok Build e Antigravity. O histórico é só do Mac."
+  "noteNow": "Claude, Codex, Grok Build e Antigravity. O histórico é só do Mac."
  },
  {
   "id": "files",
@@ -182,7 +182,8 @@
     "Desativado"
    ]
   ],
-  "note": "Textos, imagens e cores no Mac. No Windows, textos, e só depois que você ativa."
+  "note": "Textos, imagens e cores. No Windows, começa quando você ativa.",
+  "noteNow": "Textos, imagens e cores no Mac. No Windows, textos, e só depois que você ativa."
  },
  {
   "id": "talk",
@@ -234,8 +235,8 @@
     "Sem música"
    ]
   ],
-  "note": "A troca da saída de áudio é só do Mac. No Windows, funciona com os players compatíveis.",
-    "noteNow": "Letra e saída de áudio só no Mac. No Windows, funciona com os players compatíveis."
+  "note": "No Windows, funciona com os players compatíveis.",
+  "noteNow": "Letra e saída de áudio só no Mac. No Windows, funciona com os players compatíveis."
  },
  {
   "id": "tools",
@@ -257,7 +258,7 @@
    ]
   ],
   "note": "Igual no Mac e no Windows. O calendário aparece só no Mac.",
-    "noteNow": "Calendário e avisos do terminal no Mac. No Windows, timer de foco e atalho para o Relógio."
+  "noteNow": "Calendário e avisos do terminal no Mac. No Windows, timer de foco e atalho para o Relógio."
  },
  {
   "id": "system",

@@ -4,7 +4,6 @@
 //  show   o que a tela mostra: { tab, state, variant, mark } abre o painel e aponta a função; { face } é o notch fechado; { scene } é desenhado em explorer-scenes.jsx
 //  views  [nome, show] quando a função tem mais de uma cara
 //  since  versão em que chegou ao Mac; win, ao Windows, quando é outra; mac: true é só do Mac
-//  only   o que muda no Windows, quando a função está lá mas não é igual
 //  plus   o que a função ganha na próxima versão (some sozinho quando ela sai)
 //  find   outras palavras que alguém escreveria na busca
 // "Em breve" e "só no Mac" saem da comparação com a versão publicada (data/releases.json): não há marca para tirar à mão.
@@ -53,18 +52,18 @@ export const groups = [
   { id: 'arquivos', name: 'Arquivos e música', moment: 'tarde', items: [
     { id: 'estante', name: 'Estante', line: 'Solte um arquivo no notch e pegue depois, em outra janela. O original não sai do lugar.', where: 'Aba Estante', views: [['Guardados', { tab: 'shelf' }], ['Soltando', { tab: 'shelf', variant: 'drop' }]], since: '0.9', find: 'arrastar arquivo pdf guardar pasta airdrop' },
     { id: 'capturas', name: 'Capturas de tela', line: 'Tirou uma captura? Ela já aparece na Estante, pronta para arrastar.', where: 'Aba Estante', show: { tab: 'shelf', state: { files: [['Nova captura.png', 'PNG', 'sai em 24 h'], ['proposta.pdf', 'PDF', ''], ['dados.csv', 'CSV', '']] }, mark: '.tile:first-child' }, since: '0.15', win: next, find: 'print screenshot imagem foto' },
-    { id: 'copias', name: 'Histórico de cópias', line: 'Tudo o que você copiou, com busca e prévia. Senhas ficam de fora.', only: 'No Windows, só textos.', keys: 'V', show: { tab: 'clipboard' }, since: '0.9', find: 'copiar colar area de transferencia clipboard ctrl c' },
+    { id: 'copias', name: 'Histórico de cópias', line: 'Tudo o que você copiou, com busca e prévia. Senhas ficam de fora.', plus: 'imagens e cores no Windows', keys: 'V', show: { tab: 'clipboard' }, since: '0.9', find: 'copiar colar area de transferencia clipboard ctrl c' },
     { id: 'colar', name: 'Colar pelo número', line: 'Os nove últimos itens colam direto, sem abrir o notch.', keys: '1…9', show: { tab: 'clipboard', mark: '#cliplist .c3.no' }, since: '0.15', win: next, find: 'atalho teclado rapido copiar' },
-    { id: 'colarjuntos', name: 'Colar vários de uma vez', line: 'Escolha os itens na ordem que quiser e cole todos juntos, um por linha.', where: 'Histórico, em Selecionar', show: { tab: 'clipboard', state: { picking: true, picks: [1, 0, 3] } }, since: '0.15', mac: true, find: 'copiar multiplos lista juntos' },
+    { id: 'colarjuntos', name: 'Colar vários de uma vez', line: 'Escolha os itens na ordem que quiser e cole todos juntos, um por linha.', where: 'Histórico, em Selecionar', show: { tab: 'clipboard', state: { picking: true, picks: [1, 0, 3] } }, since: '0.15', win: next, find: 'copiar multiplos lista juntos' },
     { id: 'musica', name: 'Música', line: 'Capa, faixa e volume à mão, sem caçar a janela do player.', where: 'Aba Música', views: [['Player', { tab: 'music' }], ['No notch fechado', { face: 'music' }]], since: '0.9', find: 'ouvir spotify youtube apple tocar pausar volume som player' },
     { id: 'letra', name: 'Letra da música', line: 'O verso de agora e o próximo, acompanhando a voz.', where: 'Música, no botão de aspas', show: { tab: 'music', state: { lyrics: true }, mark: '[data-act=lyrics]' }, since: '0.15', win: next, find: 'karaoke cantar verso lyrics' },
     { id: 'troca', name: 'Cartão da faixa nova', line: 'Quando a música troca, a capa e o nome descem do notch por alguns segundos.', show: { face: 'track' }, since: next, find: 'mudou musica tocando agora capa' },
-    { id: 'airplay', name: 'Saída de áudio', line: 'Mande o som para a caixa ou para a TV sem abrir os Ajustes.', where: 'Música, no botão AirPlay', show: { tab: 'music', mark: '[aria-label^="Saída de áudio"]' }, since: '0.15', mac: true, find: 'airplay caixa de som fone tv bluetooth' },
+    { id: 'airplay', name: 'Saída de áudio', line: 'Mande o som para a caixa ou para a TV sem abrir os Ajustes.', where: 'Música, no botão AirPlay', show: { tab: 'music', mark: '[aria-label^="Saída de áudio"]' }, since: '0.15', win: next, find: 'airplay caixa de som fone tv bluetooth' },
     { id: 'gravar', name: 'Gravar a tela', line: 'Com o som do computador, o microfone e o ponteiro, se você quiser. O vídeo vai para a Estante.', where: 'Mais, em Gravar', views: [['Antes', { tab: 'record' }], ['Gravando', { face: 'recording' }]], since: next, premium: true, find: 'video filmar captura tela' },
   ] },
   { id: 'computador', name: 'Seu computador', moment: 'fim', items: [
     { id: 'uso', name: 'Memória e processador', line: 'O que está pesando agora, sem abrir o monitor do sistema.', where: 'Mais, em Sistema', views: [['Tranquilo', { tab: 'system' }], ['Memória cheia', { tab: 'system', variant: 'warning' }]], since: '0.9', find: 'cpu ram lento travando desempenho uso' },
-    { id: 'encerrar', name: 'Pausar ou encerrar programas', line: 'Ache quem mais usa o computador e pause ou feche na hora.', only: 'No Windows, só fechar.', where: 'Sistema, na lista de programas', show: { tab: 'system', mark: '#proclist [data-act=pauseProc],#proclist [data-act=quit]' }, since: '0.15', win: next, find: 'fechar matar travado processo app lento' },
+    { id: 'encerrar', name: 'Pausar ou encerrar programas', line: 'Ache quem mais usa o computador e pause ou feche na hora.', where: 'Sistema, na lista de programas', show: { tab: 'system', mark: '#proclist [data-act=pauseProc],#proclist [data-act=quit]' }, since: '0.15', win: next, find: 'fechar matar travado processo app lento' },
     { id: 'discos', name: 'Discos, placa de vídeo e rede', line: 'O espaço de cada disco, o uso da placa de vídeo, a velocidade da internet e a bateria do notebook.', where: 'Mais, em Sistema', show: { tab: 'system', mark: '.row.no>.block:has(>svg:not(.sf)),.row.no>.block:has(+.block>svg:not(.sf))' }, since: next, find: 'gpu hd ssd espaco internet velocidade download bateria temperatura' },
     { id: 'volume', name: 'Volume do computador', line: 'Aumente, diminua ou silencie sem sair do que está fazendo.', say: 'Volume 30%', where: 'Sistema, em Controles', show: { tab: 'system', state: { sysPage: 'controls' }, mark: '[data-vol=master]' }, since: next, find: 'som mudo alto baixo audio' },
     { id: 'volumeapp', name: 'Volume de cada programa', line: 'A música mais baixa, a chamada mais alta. No Mac, vale para o Spotify e o Música.', where: 'Sistema, em Controles', show: { tab: 'system', state: { sysPage: 'controls' }, mark: '[data-vol]:not([data-vol=master])' }, since: next, premium: true, find: 'som mixer audio separado app' },
@@ -102,7 +101,7 @@ export function availability(item, releases) {
   const mac = reached(releases, item.since), windows = !item.mac && reached(releases, item.win || item.since, 'windows');
   return { mac, windows, soon: !mac && !windows,
     tag: !mac && !windows ? 'em breve' : item.mac ? 'só no Mac' : !windows ? 'Mac' : '',
-    note: (item.mac ? (mac ? 'Só no Mac.' : 'Em breve, só no Mac.') : mac && windows ? 'No Mac e no Windows.' : mac ? 'No Mac. No Windows, em breve.' : 'Em breve, no Mac e no Windows.') + (windows && item.only ? ' ' + item.only : '') };
+    note: (item.mac ? (mac ? 'Só no Mac.' : 'Em breve, só no Mac.') : mac && windows ? 'No Mac e no Windows.' : mac ? 'No Mac. No Windows, em breve.' : 'Em breve, no Mac e no Windows.') };
 }
 
 const plain = text => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9…]+/g, ' ').trim();
