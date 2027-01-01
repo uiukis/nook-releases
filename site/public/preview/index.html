@@ -517,7 +517,7 @@ const D={playing:true,shuffle:false,repeat:false,lyrics:false,vol:62,pos:.38,tra
  procs:[['Xcode','#3f8ef0',3.1,84,3],['Google Chrome','#e9b949',2.6,23,18],['Claude','#d97757',1.4,42,7,'agent'],['Slack','#7b4a8f',.9,3,5],['WindowServer',null,.7,11,1,'lock']],
  mole:'home',cleaned:false,trash:[true,false],
  company:'Anthropic',model:'claude-opus-5-6',choosing:false,looking:'Anthropic',turns:[['me','Qual a diferença entre RAM e SSD?'],['nib','A RAM guarda o que está em uso agora: é muito rápida e se apaga quando o computador desliga. O SSD guarda seus arquivos e programas mesmo desligado, só que é mais lento.']],
- picked2:false,voice:'answered',wake:false,speaks:true,whats:true,raw:false,answered:null,choice:null,city:'Curitiba, PR',
+ picked2:false,voice:'answered',asked:['“Timer de 8 minutos para o macarrão”','Timer: Macarrão, 08:00.'],wake:false,speaks:true,whats:true,raw:false,answered:null,choice:null,city:'Curitiba, PR',
 };
 const V={variant:'default'};
 const I=nookIcon;
@@ -719,7 +719,7 @@ VIEWS.voice=()=>{
  const on=D.voice==='listening',done=D.voice==='answered';
  const o=(id,label,v)=>pill('voiceOption',label,{icon:v?'check':'circle',tint:v?'var(--frost)':'',id});
  return `<div class="row" style="gap:10px;height:100%;align-items:stretch"><div class="block col no" style="width:150px;align-items:center;justify-content:center;gap:8px"><button class="waves press ${on?'hearing':''}" data-act="voice" aria-label="Falar com o Nib"><i></i><i></i><i></i><span class="nib"><canvas data-nib="${on?'curious':done?'done':'idle'}" data-nib-id="voice"></canvas></span></button>${tx(on?'Ouvindo':done?'Pronto':'Toque para falar',11.5,'r '+(on?'frost':'c2'),600)}</div>
- <div class="g">${box(`${on||done?`${tx(on?'“Timer de 8 minutos para…”':'“Timer de 8 minutos para o macarrão”',14,'r c1',600,'line-height:18px')}${done?tx('Timer: Macarrão, 08:00.',12,'frost'):''}`:`${title('Peça ao Nib')}${tx('“Toca a próxima”&nbsp; “Me lembra de ligar pro João às 15h”&nbsp; “Volume 30%”&nbsp; “Foco de 25 minutos”&nbsp; “Manda mensagem pro João dizendo que já saí”',10.5,'c3',400,'line-height:14px')}`}<span class="g"></span><div class="row" style="gap:6px">${o('wake','Ouvir “Ei, Nib”',D.wake)}${o('speaks','Responder em voz alta',D.speaks)}${pill('demo','Tela cheia',{icon:'expand'})}</div>${note(D.wake?'O microfone fica aberto e a fala é reconhecida neste Mac. Nenhum áudio é guardado.':'⌃⌥ F fala com o Nib de qualquer lugar.','c3 ell')}`,'gap:7px')}</div></div>`;
+ <div class="g">${box(`${on||done?`${tx(on?'“Timer de 8 minutos para…”':D.asked[0],14,'r c1',600,'line-height:18px')}${done?tx(D.asked[1],12,'frost'):''}`:`${title('Peça ao Nib')}${tx('“Toca a próxima”&nbsp; “Me lembra de ligar pro João às 15h”&nbsp; “Volume 30%”&nbsp; “Foco de 25 minutos”&nbsp; “Manda mensagem pro João dizendo que já saí”',10.5,'c3',400,'line-height:14px')}`}<span class="g"></span><div class="row" style="gap:6px">${o('wake','Ouvir “Ei, Nib”',D.wake)}${o('speaks','Responder em voz alta',D.speaks)}${pill('demo','Tela cheia',{icon:'expand'})}</div>${note(D.wake?'O microfone fica aberto e a fala é reconhecida neste Mac. Nenhum áudio é guardado.':'⌃⌥ F fala com o Nib de qualquer lugar.','c3 ell')}`,'gap:7px')}</div></div>`;
 };
 
 VIEWS.whatsapp=()=>{

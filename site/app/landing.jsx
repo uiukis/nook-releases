@@ -11,7 +11,7 @@ import { Landscape } from './landscape';
 import { AnimatedHeading } from './heading';
 import { Wordmark } from './wordmark';
 import { Explorer } from './explorer';
-import { waiting } from './catalog';
+import { reached, waiting } from './catalog';
 
 const repo = 'https://github.com/uiukis/nook-releases';
 const moods = [['idle', 'De boa'], ['working', 'Trabalhando'], ['waiting', 'Precisa de você'], ['done', 'Tudo pronto'], ['sleeping', 'Descansando']];
@@ -54,7 +54,7 @@ export function Landing({releases, basePath}) {
           <Explorer releases={releases} basePath={basePath} title={<AnimatedHeading id="tudo-title">Tudo o que cabe num notch.</AnimatedHeading>} plansTitle={<AnimatedHeading id="plans-title">O dia a dia é grátis.</AnimatedHeading>} />
           <section className="platforms shell" id="platforms" aria-labelledby="platform-title"><AnimatedHeading id="platform-title">Mac ou Windows. Com ou sem notch.</AnimatedHeading><div className="platform-columns">
             <article><AppleLogo size={44} aria-hidden="true" /><h3>No Mac</h3><p>Notch físico ou virtual, player completo, cotas, calendário e todas as integrações do Nook.</p><span>macOS 14 ou superior</span><DownloadButton className="button button-outline">Baixar para Mac</DownloadButton></article>
-            <article><WindowsLogo size={40} aria-hidden="true" /><h3>No Windows</h3><p>Ilha nativa, agentes, música, cotas, Estante e timer de foco, tudo no topo da tela. Com instalador x64 e ARM64.</p><span>Windows 10 (2004+) ou 11</span><DownloadButton className="button button-outline">Baixar para Windows</DownloadButton></article>
+            <article><WindowsLogo size={40} aria-hidden="true" /><h3>No Windows</h3><p>{reached(releases, '0.16', 'windows') ? 'Agentes, música, cotas, Estante, voz, rotinas e limpeza, tudo no topo da tela.' : 'Ilha nativa, agentes, música, cotas, Estante e timer de foco, tudo no topo da tela.'} Com instalador x64 e ARM64.</p><span>Windows 10 (2004+) ou 11</span><DownloadButton className="button button-outline">Baixar para Windows</DownloadButton></article>
           </div><p className="honesty-note">A demonstração usa a interface do Mac com dados de exemplo{waiting(releases) && ' e já mostra as telas da próxima versão'}.</p></section>
         </div>
         <section className="closing light" id="downloads" data-moment="hero" aria-labelledby="closing-title"><Landscape /><div className="closing-copy"><span className="closing-nib"><NibGlyph /></span><AnimatedHeading id="closing-title">Abre espaço pro seu dia.</AnimatedHeading><DownloadButton /><p>Instaladores públicos. Sem conta, sem login.</p></div>

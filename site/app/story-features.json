@@ -131,7 +131,8 @@
     "Atualizando"
    ]
   ],
-  "note": "Claude, Codex, Grok Build e Antigravity. O histórico é só do Mac."
+  "note": "Claude, Codex, Grok Build e Antigravity, no Mac e no Windows.",
+    "noteNow": "Claude, Codex, Grok Build e Antigravity. O histórico é só do Mac."
  },
  {
   "id": "files",
@@ -233,7 +234,8 @@
     "Sem música"
    ]
   ],
-  "note": "Letra e saída de áudio só no Mac. No Windows, funciona com os players compatíveis."
+  "note": "A troca da saída de áudio é só do Mac. No Windows, funciona com os players compatíveis.",
+    "noteNow": "Letra e saída de áudio só no Mac. No Windows, funciona com os players compatíveis."
  },
  {
   "id": "tools",
@@ -254,7 +256,8 @@
     "Agenda livre"
    ]
   ],
-  "note": "Calendário e avisos do terminal no Mac. No Windows, timer de foco e atalho para o Relógio."
+  "note": "Igual no Mac e no Windows. O calendário aparece só no Mac.",
+    "noteNow": "Calendário e avisos do terminal no Mac. No Windows, timer de foco e atalho para o Relógio."
  },
  {
   "id": "system",

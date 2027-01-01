@@ -20,7 +20,7 @@ function Feature({ feature, releases }) {
     <p>{feature.now && !reached(releases, '0.16') ? feature.now : feature.text}</p>
     <div className="scenario-buttons" role="group" aria-label={'Situações de ' + feature.label}>{feature.states.map(([id, label]) =>
       <button key={id} type="button" data-scenario={id} data-for={feature.id} aria-pressed={id === 'default'}>{label}</button>)}</div>
-    <p className="feature-note">{tag && <strong>{tag}. </strong>}{feature.note}</p>
+    <p className="feature-note">{tag && <strong>{tag}. </strong>}{feature.noteNow && !reached(releases, '0.16', 'windows') ? feature.noteNow : feature.note}</p>
   </article>;
 }
 
