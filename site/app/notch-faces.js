@@ -31,9 +31,6 @@ const parts={
  timer:()=>({width:280,left:ring(.4,ok)+text('03:12'),right:note('Café'),nib:'idle',say:'Timer Café, 3 minutos'}),
  focus:()=>({width:260,left:ring(.62,ok)+text('15:30'),right:note('foco'),nib:'idle',say:'Foco, 15 minutos'}),
  meeting:()=>({width:340,left:ring(1,warn,nookIcon('calendar',9,2.6))+text('Conversa com a Ana'),right:note('em 12 min',warn),nib:'idle',say:'Conversa com a Ana em 12 minutos'}),
- command:({failed})=>({width:340,left:ring(1,failed?crit:ok,sign(failed?'x':'check',8))+text('npm run build'),right:note('3 min 12 s'),nib:failed?'worried':'done',say:failed?'Comando precisa de atenção: npm run build':'Comando concluído: npm run build'}),
- power:()=>({width:340,left:ring(.5,warn,nookIcon('power',9,2.8))+text('00:32'),right:note('desligar',warn)+pill('Cancelar'),nib:'waiting',say:'O computador desliga em 32 segundos'}),
- shortcuts:({time})=>({...parts.idle({time}),line:42,more:`<span class="nf-shortcuts">${['house','note','tray','checklist','timer','cpu'].map(name=>`<span>${nookIcon(name,13,2)}</span>`).join('')}</span>`}),
  recording:()=>({width:260,left:ring(1,crit,'<i class="nf-rec"></i>')+text('00:07'),right:pill('Parar','#ec9caa59'),nib:'idle',say:'Gravando a tela'}),
 };
 

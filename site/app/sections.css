@@ -24,7 +24,7 @@
 .plan-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
 .plan h4 { margin: 8px 0 16px; font: 700 19px var(--display); }
 .plan ul { list-style: none; padding: 0; display: grid; gap: 10px; }
- .plan li { display: flex; gap: 10px; font-size: 16px; line-height: 1.45; }
+.plan li { display: flex; gap: 10px; font-size: 16px; line-height: 1.45; }
 .plan li svg { margin-top: 4px; color: #7a5cc4; }
 .plan[data-plan=premium] li svg { color: var(--accent); }
 .plan li small { margin-left: 7px; padding: 1px 8px 2px; border-radius: 9px; background: #e6dafc; color: #4c3585; font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -62,4 +62,4 @@ footer a:last-child:hover { text-decoration: underline; text-underline-offset: 4
   footer { flex-wrap: wrap; gap: 8px 24px; } footer > span { order: 3; width: 100%; font-size: 14px; }
 }
 /* sobre o fundo claro o balão do Nib precisa ser escuro */
-.nib-traveler[data-scene=tudo] .nib-say, .nib-traveler[data-scene=plans] .nib-say, .nib-traveler[data-scene=platforms] .nib-say { background: #251a3d; color: #f6f2ff; }
+.nib-traveler[data-scene=plans] .nib-say, .nib-traveler[data-scene=platforms] .nib-say { background: #251a3d; color: #f6f2ff; }
